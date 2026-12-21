@@ -1,0 +1,5 @@
+- insert:
+    - id: cognition-profile
+      name: '@local/dsh-cognition-profile'
+      config:
+        exploreCompute: adaptive

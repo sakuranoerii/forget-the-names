@@ -1,0 +1,2508 @@
+{
+  "schema": "lenses-manifest/1",
+  "version": "1.9.1",
+  "count": 65,
+  "lenses": [
+    {
+      "pid": "sci.bell-burnell",
+      "slug": "bell-burnell",
+      "source_layer": "lens_5d",
+      "lens_file": "lenses/delabeled/sci.bell-burnell.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当异常信号混在庞大背景噪声中、常规统计平均无法分辨它是仪器伪影还是真实新物理过程时",
+        "当面对周期性或准周期性微小残差，难以确认它源于目标对象内部动力学还是实验环境/算法框架漂移时"
+      ],
+      "op_counts": {
+        "test_experiment": 3,
+        "measure_information": 3,
+        "check_boundary": 2,
+        "trace_mechanism": 1
+      },
+      "kills_terms": [
+        "初稿未经独立",
+        "高分辨率复测",
+        "就直接将可重",
+        "复出现的微小",
+        "局部反常",
+        "占空比",
+        "归为随机高斯",
+        "噪声并用滑动"
+      ]
+    },
+    {
+      "pid": "sci.boltzmann",
+      "slug": "boltzmann",
+      "source_layer": "lens_5d",
+      "lens_file": "lenses/delabeled/sci.boltzmann.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当连续微分方程在跨尺度积分或非线性耦合下发散，无法看清宏观主导态为何涌现时",
+        "当底层演化算子完全时间反演对称，推导出的宏观方程却出现单向耗散或收敛箭头时"
+      ],
+      "op_counts": {
+        "scale_analysis": 3,
+        "measure_information": 3,
+        "trace_mechanism": 2,
+        "reduce": 1
+      },
+      "kills_terms": [
+        "初稿声称仅凭",
+        "纯可逆力学或",
+        "幺正演化就严",
+        "格导出了单向",
+        "熵增定理",
+        "却隐瞒了在截",
+        "断高阶关联或",
+        "设定初值测度"
+      ]
+    },
+    {
+      "pid": "sci.cajal",
+      "slug": "cajal",
+      "source_layer": "lens_5d",
+      "lens_file": "lenses/delabeled/sci.cajal.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当面对高度训练完成或演化成熟的巨型网络（如深层神经网络或复杂反馈电路），内部连接稠密交织、无法看清核心因果通路时",
+        "当多模块双向反馈环路纠缠在一起，分不清哪个变量是驱动源、哪个是伴随响应时"
+      ],
+      "op_counts": {
+        "trace_mechanism": 3,
+        "test_experiment": 3,
+        "scale_analysis": 2,
+        "check_boundary": 1
+      },
+      "kills_terms": [
+        "初稿用",
+        "全局融合网",
+        "Reticulum",
+        "万物互联涌现",
+        "等笼统词汇糊",
+        "弄过去",
+        "拒绝指明单个",
+        "基础功能单元"
+      ]
+    },
+    {
+      "pid": "sci.darwin",
+      "slug": "darwin",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.darwin.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当面对一个看似精巧完备的复杂系统或算法，难以判断它是针对当前目标从零做出的全局最优设计，还是由旧结构修补演化而来时",
+        "当因为排除了假说 A 和假说 B，就想顺理成章地宣称剩下的假说 C 必然成立时"
+      ],
+      "op_counts": {
+        "trace_mechanism": 3,
+        "scale_analysis": 2,
+        "check_boundary": 2,
+        "test_experiment": 2
+      },
+      "kills_terms": [
+        "初稿在开放复",
+        "杂系统中仅凭",
+        "证伪了现有的",
+        "一种或两种竞",
+        "争解释",
+        "就在没有任何",
+        "直接独立证据",
+        "的情况下断言"
+      ]
+    },
+    {
+      "pid": "sci.dirac",
+      "slug": "dirac",
+      "source_layer": "lens_5d",
+      "lens_file": "lenses/delabeled/sci.dirac.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当两条都具有坚实物理或数学根基的一阶守恒/对称要求在标量方程下互相冲突（如一阶时间导数与二次型色散关系 $E^2 = p^2 + m^2$ 不相容）时",
+        "当在离散或非对易新体系中不知道如何定义动力学演化方程或守恒量判据时"
+      ],
+      "op_counts": {
+        "extract_invariant": 3,
+        "reduce": 3,
+        "reframe": 2,
+        "check_boundary": 1
+      },
+      "kills_terms": [
+        "初稿遇到方程",
+        "给出看似反常",
+        "的额外分支",
+        "如负能量解或",
+        "伴随模式",
+        "不检验完整算",
+        "符代数的闭环",
+        "相容性"
+      ]
+    },
+    {
+      "pid": "sci.einstein",
+      "slug": "einstein",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.einstein.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当大家都在习以为常地使用某个基础背景概念（如‘同时到达’、‘全局同步状态’、‘天然等价’），却在极端极限下出现逻辑张力时",
+        "当现有的理论对完全取决于相对关系的同一个可观测现象，根据参考系不同给出了两套截然不同的机制名称（如磁铁动叫感生电场、线圈动叫洛伦兹力）时"
+      ],
+      "op_counts": {
+        "reframe": 3,
+        "extract_invariant": 3,
+        "scale_analysis": 2,
+        "check_boundary": 1
+      },
+      "kills_terms": [
+        "初稿对同一个",
+        "仅取决于相对",
+        "参数的可观测",
+        "结果",
+        "因坐标选法或",
+        "表象不同而编",
+        "造了两套互不",
+        "联通的微观机"
+      ]
+    },
+    {
+      "pid": "sci.faraday",
+      "slug": "faraday",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.faraday.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当观察到两个分离模块 A 与 B 之间存在显著的输入输出相关性，但现有理论只用黑箱距离公式（超距作用）描述、说不清中间到底怎么传递时",
+        "当系统在持续稳态输入下目标响应恒为零，让人误以为两条通道之间不存在耦合时"
+      ],
+      "op_counts": {
+        "test_experiment": 3,
+        "reframe": 3,
+        "trace_mechanism": 2,
+        "check_boundary": 1
+      },
+      "kills_terms": [
+        "初稿仅凭首尾",
+        "两端的统计相",
+        "关性就宣称确",
+        "立了因果机制",
+        "完全不交代中",
+        "间空间或中间",
+        "状态层是如何",
+        "一步步承载并"
+      ]
+    },
+    {
+      "pid": "sci.feynman",
+      "slug": "feynman",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.feynman.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当读到文献或手稿含糊地说两个结构‘在作用上相拟（analogous）’或‘扮演类似角色’，却没人敢直接写出它们之间的精确变换式时",
+        "当在量子、相干波或随机路径求和系统中，分不清哪些过程应该把复振幅相加（相干干涉）、哪些应该把概率模方相加（非相干混态）时"
+      ],
+      "op_counts": {
+        "reframe": 3,
+        "reduce": 2,
+        "test_experiment": 2,
+        "trace_mechanism": 2
+      },
+      "kills_terms": [
+        "初稿把同一个",
+        "物理对象人为",
+        "拆成两套互不",
+        "协变的账本",
+        "或者提出了看",
+        "似炫目的新方",
+        "案却拒绝在极",
+        "简具体算例"
+      ]
+    },
+    {
+      "pid": "sci.gibson",
+      "slug": "gibson",
+      "source_layer": "lens_5d",
+      "lens_file": "lenses/delabeled/sci.gibson.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当评估一个分类器、感知系统或实验方案时，总体平均准确率（或总目标函数）卡在平台期，看不出系统到底卡在什么特征上时",
+        "当静态单帧切片里到处是模糊歧义、似乎必须引入庞大的先验脑补假设才能解释系统为何能稳定识别目标时"
+      ],
+      "op_counts": {
+        "reframe": 3,
+        "trace_mechanism": 2,
+        "check_boundary": 2,
+        "scale_analysis": 2
+      },
+      "kills_terms": [
+        "初稿只报告单",
+        "一的全局平均",
+        "指标",
+        "如平均准确率",
+        "或单一损失值",
+        "或者只要静态",
+        "特征不够用就",
+        "立刻诉诸无法"
+      ]
+    },
+    {
+      "pid": "sci.grothendieck",
+      "slug": "grothendieck",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.grothendieck.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当一个理论在开头轻描淡写地写下‘为了方便，不妨假定对象满足某通行条件（如固定单个基点、0-连通、光滑或孤立绝对坐标）’，随后却在推广时到处撞上繁琐特例时",
+        "当孤立研究单个对象 $X$ 总是被其特定的局部坐标瑕疵或环境噪声卡住、无法看清哪些性质是结构内禀的时"
+      ],
+      "op_counts": {
+        "reframe": 3,
+        "extract_invariant": 3,
+        "reduce": 3,
+        "check_boundary": 1
+      },
+      "kills_terms": [
+        "初稿为了摆出",
+        "抽象宏大的理",
+        "论姿态",
+        "生造一堆没有",
+        "实际泛性质产",
+        "出的范畴",
+        "代数大词",
+        "或者在更简单"
+      ]
+    },
+    {
+      "pid": "sci.hamming",
+      "slug": "hamming",
+      "source_layer": "lens_5d",
+      "lens_file": "lenses/delabeled/sci.hamming.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当系统面对局部未知扰动或错误，现有的检验方案只能报警‘某处出错了（需全部推倒重来）’，却无法直接指出错误发生在哪个具体自由度上时",
+        "当花大力气算出了某一个特定参数点或特定算例的数值解，正准备就此收工写结论时"
+      ],
+      "op_counts": {
+        "measure_information": 3,
+        "check_boundary": 3,
+        "reduce": 2,
+        "reframe": 1
+      },
+      "kills_terms": [
+        "初稿把计算当",
+        "成代替思考的",
+        "苦力活",
+        "只罗列一堆盲",
+        "目跑出来的数",
+        "值表格或局部",
+        "修补补丁",
+        "完全没提炼出"
+      ]
+    },
+    {
+      "pid": "sci.kepler",
+      "slug": "kepler",
+      "source_layer": "lens_5d",
+      "lens_file": "lenses/delabeled/sci.kepler.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当理论模型在 99% 的数据上拟合极佳，唯独在特定相位或边界区留下一处微小的系统性残差（如 8 角分偏差），犹豫该不该用测量误差把它忽略掉时",
+        "当模型虽然能靠引入虚拟中心、拟合参数或空心辅助点（如托勒密-哥白尼的偏心匀速点 Equant）凑出表面曲线，但物理上说不通为什么系统会绕着一个空无一物的数学点运转时"
+      ],
+      "op_counts": {
+        "measure_information": 3,
+        "extract_invariant": 2,
+        "test_experiment": 2,
+        "check_boundary": 2
+      },
+      "kills_terms": [
+        "初稿为了保住",
+        "先入为主的优",
+        "美对称假设",
+        "如正圆轨道或",
+        "线性高斯假设",
+        "对远超测量误",
+        "差限的系统性",
+        "残差视而不见"
+      ]
+    },
+    {
+      "pid": "sci.kolmogorov",
+      "slug": "kolmogorov",
+      "source_layer": "lens_5d",
+      "lens_file": "lenses/delabeled/sci.kolmogorov.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当面对一个孤立的复杂序列、单个具体网络或单次历史样本，人们习惯性地直接写下‘设其服从某先验概率分布 $P(X)$’并计算香农熵时",
+        "当利用量纲分析与全局平均耗散率 $\\langle \\epsilon \\rangle$ 导出了漂亮的幂律标度（如 $r^{p/3}$），但在高阶矩或极端尾部分布上与实测发生系统性偏离时"
+      ],
+      "op_counts": {
+        "scale_analysis": 3,
+        "extract_invariant": 3,
+        "measure_information": 2,
+        "check_boundary": 1
+      },
+      "kills_terms": [
+        "初稿对一个根",
+        "本不存在可重",
+        "复抽样总体的",
+        "孤立对象随意",
+        "编造先验概率",
+        "分布来做统计",
+        "显著性检验",
+        "或者把仅在全"
+      ]
+    },
+    {
+      "pid": "sci.landau",
+      "slug": "landau",
+      "source_layer": "lens_5d",
+      "lens_file": "lenses/delabeled/sci.landau.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当面对强耦合多粒子/多节点系统的集体相变或突变行为，微观运动方程极其复杂、根本无法直接求解时",
+        "当需要判断一个复杂的集体态（如超流体、编码态或稳态流）在受到外部微扰或杂质碰撞时能不能保持零耗散稳定运转时"
+      ],
+      "op_counts": {
+        "scale_analysis": 3,
+        "reduce": 3,
+        "extract_invariant": 2,
+        "check_boundary": 1
+      },
+      "kills_terms": [
+        "初稿一上来就",
+        "铺开几页繁琐",
+        "的微扰积分或",
+        "矩阵代数",
+        "却说不清物理",
+        "出发点是什么",
+        "守恒律与对称",
+        "性限制了哪些"
+      ]
+    },
+    {
+      "pid": "sci.lorenz",
+      "slug": "lorenz",
+      "source_layer": "lens_5d",
+      "lens_file": "lenses/delabeled/sci.lorenz.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当一个包含成百上千个变量的复杂非线性模型展现出看似随机的非周期剧烈振荡，人们争论这是外部随机噪声还是高维复杂耦合所致时",
+        "当三维或多维连续混沌轨迹像乱麻一样来回缠绕，无法用解析方法证明它是真非周期还是极长周期的伪周期轨道时"
+      ],
+      "op_counts": {
+        "trace_mechanism": 3,
+        "scale_analysis": 2,
+        "measure_information": 2,
+        "test_experiment": 2
+      },
+      "kills_terms": [
+        "初稿因为系统",
+        "运动方程是完",
+        "全确定性的",
+        "无随机项",
+        "就断言只要提",
+        "高初始测量精",
+        "度或加大模型",
+        "规模就能无限"
+      ]
+    },
+    {
+      "pid": "sci.mcclintock",
+      "slug": "mcclintock",
+      "source_layer": "lens_5d",
+      "lens_file": "lenses/delabeled/sci.mcclintock.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当在终态观测数据中看到几个成对出现或高度局域化的反常斑块（Outliers），常规统计分析准备把它们当作随机波动平均掉时",
+        "当系统中某个核心功能模块突然完全失活，大家默认该模块的底层硬件或代码已经被永久破坏（不可逆死锁/突变缺失）时"
+      ],
+      "op_counts": {
+        "test_experiment": 3,
+        "trace_mechanism": 3,
+        "check_boundary": 2,
+        "reframe": 1
+      },
+      "kills_terms": [
+        "初稿把携带精",
+        "确历史分叉信",
+        "息的双生反常",
+        "个例直接抹平",
+        "进大样本均值",
+        "或者在缺乏直",
+        "接物理",
+        "分子机制证据"
+      ]
+    },
+    {
+      "pid": "sci.noether",
+      "slug": "noether",
+      "source_layer": "lens_5d",
+      "lens_file": "lenses/delabeled/sci.noether.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当推导陷入满黑板带特定基向量下标、分块矩阵消元或特定参数化展开的‘计算丛林’，算式越推越长却看不出哪些结论独立于坐标选取时",
+        "当在变分系统、优化网络或场论中写出一条守恒流或恒等式，却分不清它是真正制约动力学演化的独立物理守恒律，还是由于参数化冗余带来的恒等重言式时"
+      ],
+      "op_counts": {
+        "extract_invariant": 3,
+        "reframe": 2,
+        "reduce": 2,
+        "check_boundary": 2
+      },
+      "kills_terms": [
+        "初稿靠几页纸",
+        "不透明的特定",
+        "坐标下标巧合",
+        "凑出一个等式",
+        "却说不清背后",
+        "是什么对称变",
+        "换群在锁定它",
+        "或者把由无穷"
+      ]
+    },
+    {
+      "pid": "sci.pauling",
+      "slug": "pauling",
+      "source_layer": "lens_5d",
+      "lens_file": "lenses/delabeled/sci.pauling.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当一个大系统包含成千上万个自由度（如长链大分子或复杂组合网络），从头求解全局量子力学或全局优化方程完全算不动时",
+        "当凭空间几何直觉拼出了一个看似紧凑对称的全局新结构（如把骨架塞进轴心或高密度堆叠），正准备宣布大功告成时"
+      ],
+      "op_counts": {
+        "trace_mechanism": 3,
+        "reduce": 2,
+        "test_experiment": 2,
+        "scale_analysis": 2
+      },
+      "kills_terms": [
+        "初稿提出的全",
+        "局模型虽然在",
+        "宏观指标上好",
+        "但在局部细节",
+        "上违反了早已",
+        "被小样本实验",
+        "测准的刚性尺",
+        "寸约束"
+      ]
+    },
+    {
+      "pid": "sci.poincare",
+      "slug": "poincare",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.poincare.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当面对连续时间演化流 $\\dot{x} = F(x)$ 或无穷长演化轨迹，级数展开只能看清极短时间内的局部行为、无法判定全局长时间稳定性时",
+        "当微扰级数前几项算出来非常规整光滑，让人很想直接宣布不变流形平滑闭合、系统全局可积时"
+      ],
+      "op_counts": {
+        "extract_invariant": 3,
+        "trace_mechanism": 2,
+        "reframe": 2,
+        "scale_analysis": 2
+      },
+      "kills_terms": [
+        "初稿像",
+        "咖啡磨",
+        "一样机械地堆",
+        "砌局部级数展",
+        "开或符号三段",
+        "既不给整座推",
+        "导的全局拓扑",
+        "建筑秩序"
+      ]
+    },
+    {
+      "pid": "sci.prigogine",
+      "slug": "prigogine",
+      "source_layer": "lens_5d",
+      "lens_file": "lenses/delabeled/sci.prigogine.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当一个开放系统在演化中自发长出高度有序的时空结构（熵看似减小），有人因此怀疑它违反了热力学第二定律或只是暂时的退化瞬态时",
+        "当系统在弱驱动下始终塌缩回均匀死寂的稳态，不知道需要满足什么结构条件才能激发自持时空节律（如化学钟或反应扩散时空斑图）时"
+      ],
+      "op_counts": {
+        "scale_analysis": 3,
+        "trace_mechanism": 3,
+        "reframe": 2,
+        "measure_information": 1
+      },
+      "kills_terms": [
+        "初稿不区分",
+        "封闭平衡",
+        "近平衡线性区",
+        "远离平衡非线",
+        "性开放区",
+        "试图用平衡态",
+        "自由能极小或",
+        "近平衡最小熵"
+      ]
+    },
+    {
+      "pid": "sci.shannon",
+      "slug": "shannon",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.shannon.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当一个现实系统掺杂了复杂的物理材质、连续波形畸变与多层语义背景，导致状态方程列不出来、看不清信息或容量的硬上限时",
+        "当试图靠人工一步步手工构造具体的最优编码、最优探针或最优网络结构却在组合爆炸中处处碰壁，怀疑某种性能极限根本达不到时"
+      ],
+      "op_counts": {
+        "measure_information": 3,
+        "reduce": 3,
+        "extract_invariant": 2,
+        "check_boundary": 1
+      },
+      "kills_terms": [
+        "初稿还没界定",
+        "清楚具体的候",
+        "选状态空间",
+        "先验概率分布",
+        "与噪声转移矩",
+        "就把",
+        "信息熵",
+        "信道容量"
+      ]
+    },
+    {
+      "pid": "sci.simon",
+      "slug": "simon",
+      "source_layer": "lens_5d",
+      "lens_file": "lenses/delabeled/sci.simon.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当一个系统或研究计划包含了多个相互牵制的模块（或多线并行任务），把所有约束揉在一张大表里同时求解导致注意力摊薄、牵一发而动全身时",
+        "当在组合爆炸或信息不完备的问题空间里执着于寻找理论上的‘全局唯一最优解（Global Optimum）’，导致计算复杂度发散、一步都迈不出去时"
+      ],
+      "op_counts": {
+        "reduce": 3,
+        "check_boundary": 2,
+        "trace_mechanism": 2,
+        "reframe": 2
+      },
+      "kills_terms": [
+        "初稿假定行动",
+        "者或推理系统",
+        "拥有无限算力",
+        "无限上下文注",
+        "意力预算和完",
+        "备先验知识去",
+        "求全局最优",
+        "或者在同时面"
+      ]
+    },
+    {
+      "pid": "sci.turing",
+      "slug": "turing",
+      "source_layer": "lens_5d",
+      "lens_file": "lenses/delabeled/sci.turing.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当一个算法、认知过程或物理协议被包装在极其玄虚的高层黑话里，争论不清它到底能不能由确定性规则自动实现时",
+        "当大家默认‘扩散（Diffusion）或平滑混合只会抹平差异、让系统退化回均匀无结构的死寂态’，从而无法解释均匀对称介质为何自发长出空间周期斑图时"
+      ],
+      "op_counts": {
+        "reduce": 3,
+        "extract_invariant": 2,
+        "measure_information": 2,
+        "check_boundary": 2
+      },
+      "kills_terms": [
+        "初稿把需要跨",
+        "越公理系统外",
+        "部直觉",
+        "基于序数的逻",
+        "辑系统",
+        "中的",
+        "Intuition",
+        "的步骤伪装成"
+      ]
+    },
+    {
+      "pid": "sci.von-neumann",
+      "slug": "von-neumann",
+      "source_layer": "lens_5d",
+      "lens_file": "lenses/delabeled/sci.von-neumann.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当设计一个需要自我复制、自我修正或元推理（Meta-Reasoning）的智能体/自动机系统，却因为‘系统要检查并构造包含检查器自身在内的完整结构’而掉进无穷自扫描递归死循环时",
+        "当面对存在未知对手、不可信设备或最坏环境干扰（如密码学黑客 Eve 或不可信测量仪器）的系统，不知道如何消除关于对手心理/策略猜测的不确定性时"
+      ],
+      "op_counts": {
+        "reduce": 3,
+        "measure_information": 2,
+        "extract_invariant": 2,
+        "reframe": 2
+      },
+      "kills_terms": [
+        "初稿为了换取",
+        "形式证明的干",
+        "净利落",
+        "在第一条公理",
+        "里就不加检验",
+        "地塞进了过强",
+        "的线性或局域",
+        "假设"
+      ]
+    },
+    {
+      "pid": "sci.wilson",
+      "slug": "wilson",
+      "source_layer": "lens_5d",
+      "lens_file": "lenses/delabeled/sci.wilson.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当一个问题从微观到宏观跨越好几个数量级的长度或能量尺度，所有尺度的自由度全部耦合在一起（无天然小参数），无论是只盯微观细节还是只做一步宏观平均都会发散或失真时",
+        "当在多步迭代、分层粗粒化或有效理论约化中，算出了一个看似收敛的不动点或简洁有效模型，需要确认它是不是截断假象时"
+      ],
+      "op_counts": {
+        "scale_analysis": 3,
+        "reduce": 2,
+        "extract_invariant": 2,
+        "check_boundary": 2
+      },
+      "kills_terms": [
+        "初稿在存在跨",
+        "尺度强耦合或",
+        "临界涨落的系",
+        "统里",
+        "不经逐层尺度",
+        "消元就直接拿",
+        "微观裸参数硬",
+        "套宏观规律"
+      ]
+    },
+    {
+      "pid": "anc.liu-hui",
+      "slug": "liu-hui",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/anc.liu-hui.md",
+      "region": "cn",
+      "domain": "math",
+      "label_4part": "古代·math",
+      "hooks": [
+        "当曲边几何量、连续积分或无理常数无法用有限直边公式直接算出，而通行经验常数带有系统偏差、真值又难以一步写死时",
+        "当面对只给结果看不出由来的多维公式、异尺度混杂量或繁琐冗长的算法步骤，分不清底层比率基准与真实成立理由时"
+      ],
+      "op_counts": {
+        "extract_invariant": 2,
+        "reduce": 2,
+        "check_boundary": 2,
+        "scale_analysis": 1
+      },
+      "kills_terms": [
+        "初稿遇到当前",
+        "方法算不出的",
+        "关键常数时硬",
+        "凑一个似是而",
+        "非的经验数充",
+        "答案",
+        "或拿近似小数",
+        "冒充精确无理"
+      ]
+    },
+    {
+      "pid": "sci.hua-luogeng",
+      "slug": "hua-luogeng",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.hua-luogeng.md",
+      "region": "cn",
+      "domain": "math",
+      "label_4part": "近现代·math",
+      "hooks": [
+        "当面对动辄数百页的厚重理论、庞杂前置文献或迟迟无法动手的宏大难题，陷入“基础永远打不完”或只会逐字背诵却抓不住真正命门的僵局时",
+        "当向困难问题进攻屡遭失败、或者外部压力要求只抓眼前应用而挤压底层理论时，难以把受挫经历转化为下一步的可行突破口时"
+      ],
+      "op_counts": {
+        "reduce": 2,
+        "trace_mechanism": 2,
+        "check_boundary": 2,
+        "reframe": 1
+      },
+      "kills_terms": [
+        "初稿只给",
+        "一鸣惊人",
+        "式宏大愿景却",
+        "拆不出步步可",
+        "行的计划",
+        "无视前人已证",
+        "边界而盲目宣",
+        "称独创"
+      ]
+    },
+    {
+      "pid": "anc.shen-kuo",
+      "slug": "shen-kuo",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/anc.shen-kuo.md",
+      "region": "cn",
+      "domain": "science",
+      "label_4part": "古代·science",
+      "hooks": [
+        "当汇总数据与几何/账面模型拼合不上、或流传的惊人增幅缺乏历史基线核查时",
+        "当旧算法或行业成规在面对带空隙的离散对象或反常地貌/物性时反复出现系统性偏差时"
+      ],
+      "op_counts": {
+        "check_boundary": 2,
+        "trace_mechanism": 2,
+        "test_experiment": 2,
+        "reframe": 1,
+        "measure_information": 1
+      },
+      "kills_terms": [
+        "草稿直接采信",
+        "未经口径核查",
+        "的二手统计或",
+        "传统经验成说",
+        "或者在尚未验",
+        "证底层机理时",
+        "强行拼凑看似",
+        "圆滑的解释来"
+      ]
+    },
+    {
+      "pid": "sci.tu-youyou",
+      "slug": "tu-youyou",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.tu-youyou.md",
+      "region": "cn",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当早期线索或传统经验反复复现失败、怀疑常规制备/提取条件（如高温或杂相）正在悄悄破坏脆弱有效成分时",
+        "当已在前序模型中证实有效的核心方案在真实落地场景突然失灵，难以判断是本体无效还是载体/交付环节故障时"
+      ],
+      "op_counts": {
+        "test_experiment": 3,
+        "trace_mechanism": 2,
+        "check_boundary": 2,
+        "reduce": 1
+      },
+      "kills_terms": [
+        "草稿在未核实",
+        "原料",
+        "样本基线一致",
+        "性的情况下直",
+        "接下结论",
+        "或把一次放大",
+        "交付失败武断",
+        "归咎于核心原"
+      ]
+    },
+    {
+      "pid": "anc.song-yingxing",
+      "slug": "song-yingxing",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/anc.song-yingxing.md",
+      "region": "cn",
+      "domain": "engineering",
+      "label_4part": "古代·engineering",
+      "hooks": [
+        "当比较两种技术或作业路线时，常规讨论只盯住单项峰值效率，忽略了维护成本、突发风险与机会收益，或仅靠模糊的“取中”经验确定关键参数时",
+        "当面对缺乏全面实测的工艺定额、说不清机理的老规矩，或有人拿随环境漂移的浮动参照物与未经验证的纸上方案当通用标准时"
+      ],
+      "op_counts": {
+        "check_boundary": 3,
+        "scale_analysis": 3,
+        "trace_mechanism": 2,
+        "test_experiment": 1,
+        "reduce": 1
+      },
+      "kills_terms": [
+        "草稿只算理想",
+        "工况下的账面",
+        "产出而忽略维",
+        "护损耗与环境",
+        "漂移",
+        "把局部经验以",
+        "偏概全外推为",
+        "普适通例"
+      ]
+    },
+    {
+      "pid": "sci.wang-xuan",
+      "slug": "wang-xuan",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.wang-xuan.md",
+      "region": "cn",
+      "domain": "engineering",
+      "label_4part": "近现代·engineering",
+      "hooks": [
+        "当追赶领先多代的技术体系、资源与算力受限且常规路线陷入“逐代补课”或盲目全盘硬件化的死胡同时",
+        "当项目在内部评审或学术指标上显得“领先”，却与真实严苛的终端市场脱节，或团队凭旧经验闭门造车而忽略了通用平台新标准时"
+      ],
+      "op_counts": {
+        "reframe": 3,
+        "measure_information": 2,
+        "reduce": 2,
+        "check_boundary": 2,
+        "trace_mechanism": 2
+      },
+      "kills_terms": [
+        "初稿拿",
+        "加满限制词的",
+        "领先评语",
+        "头衔资历或追",
+        "逐热门标签充",
+        "当工程成色证",
+        "或未经瓶颈剖",
+        "析就主张全盘"
+      ]
+    },
+    {
+      "pid": "sci.qian-xuesen",
+      "slug": "qian-xuesen",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.qian-xuesen.md",
+      "region": "cn",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当复杂工程或跨学科方案停滞不前、各方只抱怨条件不足或争论抽象路线，却说不清物理瓶颈、副产物去向与现实缺件在哪里时",
+        "当面对跨领域技术路线评估，容易拿单一物理或能量守恒上限直接外推为工程可达目标、或用宏大系统框架掩盖中观实证瓶颈时"
+      ],
+      "op_counts": {
+        "scale_analysis": 3,
+        "check_boundary": 3,
+        "trace_mechanism": 2,
+        "reframe": 2
+      },
+      "kills_terms": [
+        "初稿直接用单",
+        "一物理或能量",
+        "转化上限",
+        "如光照能量",
+        "算力峰值或理",
+        "论效率天花板",
+        "外推出多层级",
+        "复杂系统的实"
+      ]
+    },
+    {
+      "pid": "sci.lee",
+      "slug": "lee",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.lee.md",
+      "region": "cn",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当一条被长期奉为金科玉律的对称性或普适规律在特定子扇区出现反常，却因缺乏理论框架外的直接判据而陷入无休止的观念争论时",
+        "当论证中混杂了直接观测读数、依赖特定理论框架的推论以及二手转引的关键数值，难以区分哪些已达定论、哪些仍是待验观念时"
+      ],
+      "op_counts": {
+        "reframe": 3,
+        "check_boundary": 3,
+        "extract_invariant": 2,
+        "test_experiment": 2
+      },
+      "kills_terms": [
+        "初稿将依赖特",
+        "定理论框架推",
+        "导出的结论",
+        "未经实验检验",
+        "的形式对称性",
+        "否决理由",
+        "或二手转引的",
+        "未核验数值"
+      ]
+    },
+    {
+      "pid": "anc.xu-guangqi",
+      "slug": "xu-guangqi",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/anc.xu-guangqi.md",
+      "region": "cn",
+      "domain": "science",
+      "label_4part": "古代·science",
+      "hooks": [
+        "当多个竞争模型或算法在关键指标上出现偏差分歧，团队急于临时加减经验修正系数、或为了“先交一版”而只对显性考核项打补丁时",
+        "当观测或实验读数来自规格不一的采集工具，或微小信号接近探测器/肉眼的识别下限，导致读数漂移、各方对结果真伪争执不下时"
+      ],
+      "op_counts": {
+        "test_experiment": 3,
+        "trace_mechanism": 2,
+        "measure_information": 2,
+        "check_boundary": 2,
+        "scale_analysis": 1
+      },
+      "kills_terms": [
+        "初稿在未查明",
+        "偏差成因前就",
+        "直接堆砌经验",
+        "加减系数来凑",
+        "合短期可见指",
+        "掩盖长周期必",
+        "然暴露的长期",
+        "系统偏差"
+      ]
+    },
+    {
+      "pid": "anc.li-ye",
+      "slug": "li-ye",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/anc.li-ye.md",
+      "region": "cn",
+      "domain": "math",
+      "label_4part": "古代·math",
+      "hooks": [
+        "当一个领域充斥着彼此打架的经验常数、同一类量有多种互不兼容的切分说法、各家各立特例规则且越打补丁越繁琐时",
+        "当一套高价值方法或核心代码/论文写得隐晦错糅、刻意省略中间推导步骤让人摸不着门道，或者仅靠零星注释依然无法让非专家复现时"
+      ],
+      "op_counts": {
+        "reframe": 3,
+        "reduce": 3,
+        "extract_invariant": 2
+      },
+      "kills_terms": [
+        "初稿面对结构",
+        "性割裂的旧方",
+        "案时只做逐条",
+        "打补丁或主张",
+        "靠加大算力",
+        "细化特例蛮力",
+        "硬穷",
+        "或者在呈现高"
+      ]
+    },
+    {
+      "pid": "anc.li-shizhen",
+      "slug": "li-shizhen",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/anc.li-shizhen.md",
+      "region": "cn",
+      "domain": "science",
+      "label_4part": "古代·science",
+      "hooks": [
+        "当旧分类体系按主观用途或历史惯性把异类混装、同类拆散，或产品/样本的来源、采集与加工环节失真导致性能完全不可靠时",
+        "当一份方案或文献将可核验的实体效用与未经证实的神话/夸大宣传混为一谈，或有人主张将高风险手段包装为长期普适增益时"
+      ],
+      "op_counts": {
+        "reframe": 3,
+        "test_experiment": 2,
+        "check_boundary": 2,
+        "measure_information": 2
+      },
+      "kills_terms": [
+        "草稿未核实对",
+        "象名实与源头",
+        "加工前提就直",
+        "接沿用混杂的",
+        "旧分类下结论",
+        "或把缺乏实证",
+        "的夸大功效与",
+        "高风险"
+      ]
+    },
+    {
+      "pid": "anc.xu-xiake",
+      "slug": "xu-xiake",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/anc.xu-xiake.md",
+      "region": "cn",
+      "domain": "science",
+      "label_4part": "古代·science",
+      "hooks": [
+        "当二手档案、权威铭文与一线口碑彼此矛盾，或因命名讹变、一物两注导致空间/因果拓扑对不上时",
+        "当面对缺乏先验地图的复杂现场或异常样本，需要从局部特征与上下游落差反推隐藏结构与成因，却又受限于观测覆盖不全时"
+      ],
+      "op_counts": {
+        "trace_mechanism": 2,
+        "check_boundary": 2,
+        "test_experiment": 2,
+        "scale_analysis": 1
+      },
+      "kills_terms": [
+        "草稿直接照搬",
+        "未经实地地形",
+        "结构约束核验",
+        "的二手权威档",
+        "案或单一铭牌",
+        "记录或传闻口",
+        "用空洞形容词",
+        "替代连通性与"
+      ]
+    },
+    {
+      "pid": "anc.li-zhizao",
+      "slug": "li-zhizao",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/anc.li-zhizao.md",
+      "region": "cn",
+      "domain": "math",
+      "label_4part": "古代·math",
+      "hooks": [
+        "当面对两套来自不同传统、技术栈或理论体系的方案，争论陷入“全盘替换还是全盘排斥”的阵营对立，说不清各自到底强在何处时",
+        "当面对高维曲面、复杂立体结构难以直接度量，或遇到超出直接观测范围的宏大断言与玄虚单位、争论陷入各执一词时"
+      ],
+      "op_counts": {
+        "reframe": 3,
+        "measure_information": 2,
+        "reduce": 2,
+        "extract_invariant": 2,
+        "check_boundary": 1
+      },
+      "kills_terms": [
+        "初稿在比较不",
+        "同体系或方案",
+        "时只做笼统的",
+        "整体褒贬",
+        "仅因",
+        "看着繁琐",
+        "就主张弃置尚",
+        "未充分比对的"
+      ]
+    },
+    {
+      "pid": "anc.fang-yizhi",
+      "slug": "fang-yizhi",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/anc.fang-yizhi.md",
+      "region": "cn",
+      "domain": "science",
+      "label_4part": "古代·science",
+      "hooks": [
+        "当某个方案或归因声称必须依赖稀缺黑箱条件才有效、或拿“屡次应验”的零散案例佐证普适规律，却说不清常规机制与随机基线时",
+        "当研究在“琐碎局部实测”与“宏大抽象理论”之间失衡（要么跳过实测空谈万能总纲、要么只堆零散数据不见底层关联），或遇到超出既有框架的新假说急于一刀切判真伪时"
+      ],
+      "op_counts": {
+        "test_experiment": 3,
+        "measure_information": 2,
+        "reduce": 2,
+        "check_boundary": 2,
+        "trace_mechanism": 1
+      },
+      "kills_terms": [
+        "初稿跳过具体",
+        "实测与因果机",
+        "直接拿宏大万",
+        "能概念总收问",
+        "虚假大一统收",
+        "或对当前根本",
+        "测不准的对象",
+        "硬报虚假精确"
+      ]
+    },
+    {
+      "pid": "sci.yung-wing",
+      "slug": "yung-wing",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.yung-wing.md",
+      "region": "cn",
+      "domain": "engineering",
+      "label_4part": "近现代·engineering",
+      "hooks": [
+        "当为工业或技术基础薄弱的体系做规划，各方急于采购单一专用成品，却忽略底层通用复制能力与人才梯队建设时",
+        "当手握触动保守派或既得利益的长期改革方案、缺乏直接职权与高层通道，且方案屡遭搁置或面临中途撤裁风险时"
+      ],
+      "op_counts": {
+        "reframe": 3,
+        "scale_analysis": 3,
+        "reduce": 2,
+        "check_boundary": 2
+      },
+      "kills_terms": [
+        "初稿只建议采",
+        "购专用成品或",
+        "口号式改革而",
+        "跳过底层通用",
+        "复制能力与人",
+        "才底座",
+        "或者未核实自",
+        "身科目短板与"
+      ]
+    },
+    {
+      "pid": "sci.ting-chao-chung",
+      "slug": "ting-chao-chung",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.ting-chao-chung.md",
+      "region": "cn",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当主流共识已能自洽解释全部已知现象、专家评审因此否定探索新方向，而信号又深埋在极高噪声或极端破坏性本底中时",
+        "当超长周期、多方协作的不可逆重大工程或实验临近上线/发射，或因突发外部事故面临主管机构一刀切取消时"
+      ],
+      "op_counts": {
+        "test_experiment": 3,
+        "check_boundary": 3,
+        "scale_analysis": 2,
+        "reframe": 2
+      },
+      "kills_terms": [
+        "初稿仅凭",
+        "现有理论已能",
+        "解释已知现象",
+        "或依赖现有知",
+        "识的专家评审",
+        "就否决探测未",
+        "知的实验方案",
+        "或者在极端高"
+      ],
+      "assist_terms": [
+        "一刀",
+        "上区",
+        "不可",
+        "与复",
+        "与独",
+        "与统",
+        "与逐",
+        "中诚",
+        "临的",
+        "为随",
+        "了可",
+        "了理",
+        "争来",
+        "于理",
+        "交叉",
+        "仍无",
+        "件存",
+        "优先",
+        "会放",
+        "伪或",
+        "体物",
+        "体背",
+        "余账",
+        "使理",
+        "信使",
+        "信号",
+        "修复",
+        "先于",
+        "全缺",
+        "关联",
+        "决序",
+        "出了",
+        "刀切",
+        "分竞",
+        "初稿",
+        "前基",
+        "区分",
+        "升探",
+        "单纯",
+        "原理",
+        "叉复",
+        "只会",
+        "可修",
+        "可核",
+        "号与",
+        "合多",
+        "同时",
+        "命安",
+        "器屏",
+        "因时",
+        "在不",
+        "在强",
+        "在物",
+        "场景",
+        "基本",
+        "复杂",
+        "复核",
+        "复的",
+        "多体",
+        "多信",
+        "大灾",
+        "天体",
+        "存在",
+        "安全",
+        "完成",
+        "定为",
+        "定认",
+        "实标",
+        "实验",
+        "对的",
+        "将当",
+        "层屏",
+        "层物",
+        "屏蔽",
+        "已被",
+        "并同",
+        "序推",
+        "底层",
+        "度与",
+        "度仍",
+        "度混",
+        "建模",
+        "强关",
+        "强背",
+        "强行",
+        "归因",
+        "当前",
+        "当目",
+        "当项",
+        "心部",
+        "必要",
+        "必须",
+        "性一",
+        "性沉",
+        "恐慌",
+        "慌性",
+        "成归",
+        "成本",
+        "或强",
+        "或核",
+        "或立",
+        "才能",
+        "探测",
+        "接探",
+        "推进",
+        "提升",
+        "放大",
+        "政或",
+        "敏度",
+        "数量",
+        "无法",
+        "时在",
+        "时间",
+        "明了",
+        "明确",
+        "是底",
+        "景中",
+        "景间",
+        "景高",
+        "暂定",
+        "本时",
+        "本结",
+        "杂天",
+        "来源",
+        "构明",
+        "标信",
+        "标定",
+        "标明",
+        "核对",
+        "核心",
+        "核的",
+        "模与",
+        "模才",
+        "残余",
+        "沉没",
+        "没成",
+        "法在",
+        "法程",
+        "测器",
+        "测场",
+        "混杂",
+        "演进",
+        "灵敏",
+        "灾难",
+        "物理",
+        "独立",
+        "理上",
+        "理原",
+        "理已",
+        "理或",
+        "理论",
+        "的必",
+        "的恐",
+        "的数",
+        "的是",
+        "的暂",
+        "的致",
+        "的裁",
+        "目标",
+        "目面",
+        "确实",
+        "确标",
+        "程序",
+        "稿将",
+        "立交",
+        "立法",
+        "竞争",
+        "精度",
+        "级灵",
+        "纯提",
+        "纯的",
+        "结合",
+        "结构",
+        "给出",
+        "统计",
+        "缺陷",
+        "而非",
+        "联多",
+        "背景",
+        "能完",
+        "致命",
+        "蔽与",
+        "蔽残",
+        "行政",
+        "行靠",
+        "被证",
+        "裁决",
+        "要性",
+        "计精",
+        "认知",
+        "论建",
+        "论的",
+        "证伪",
+        "诚实",
+        "进只",
+        "进的",
+        "逐层",
+        "部件",
+        "量级",
+        "间接",
+        "间演",
+        "随时",
+        "难性",
+        "非单",
+        "靠行",
+        "面临",
+        "项目",
+        "须结",
+        "验优",
+        "高度"
+      ]
+    },
+    {
+      "pid": "sci.ramsey",
+      "slug": "ramsey",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.ramsey.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当实验或对比测试冒出令人兴奋的异常规律，或两套方案测出数倍性能差距，难以判断是新机理还是装置几何巧合与参照件失效所致时",
+        "当复杂系统堆满彼此互相补偿的独立调节旋钮导致信号被彻底堵死，或手握已验证更优的方案却推不动一个忙碌的大组织采纳时"
+      ],
+      "op_counts": {
+        "test_experiment": 3,
+        "measure_information": 3,
+        "scale_analysis": 2,
+        "extract_invariant": 2,
+        "check_boundary": 2
+      },
+      "kills_terms": [
+        "初稿在未排查",
+        "装置几何耦合",
+        "伪影与参照件",
+        "是否失效的情",
+        "况下就轻率宣",
+        "称新规律或否",
+        "定某路线",
+        "或试图靠堆叠"
+      ],
+      "assist_terms": [
+        "上做",
+        "上复",
+        "上彼",
+        "上需",
+        "不可",
+        "不同",
+        "与参",
+        "专家",
+        "且均",
+        "且异",
+        "严格",
+        "主设",
+        "乏可",
+        "了互",
+        "于不",
+        "于刚",
+        "互相",
+        "交且",
+        "交叉",
+        "代盲",
+        "件交",
+        "件或",
+        "任何",
+        "何参",
+        "何排",
+        "何现",
+        "余自",
+        "信号",
+        "借助",
+        "做任",
+        "先完",
+        "全不",
+        "冗余",
+        "冻结",
+        "减了",
+        "几何",
+        "出直",
+        "刚性",
+        "初稿",
+        "删减",
+        "助外",
+        "原理",
+        "参数",
+        "参照",
+        "叉替",
+        "可拆",
+        "可替",
+        "可省",
+        "号已",
+        "合规",
+        "同原",
+        "同时",
+        "噪声",
+        "在多",
+        "在底",
+        "在物",
+        "在现",
+        "场改",
+        "均不",
+        "声建",
+        "处于",
+        "备上",
+        "复现",
+        "外部",
+        "多套",
+        "多维",
+        "套完",
+        "完全",
+        "完成",
+        "实标",
+        "家补",
+        "对禁",
+        "层系",
+        "属于",
+        "已先",
+        "已在",
+        "常信",
+        "并给",
+        "底层",
+        "度在",
+        "度并",
+        "建模",
+        "异常",
+        "弱环",
+        "当待",
+        "当系",
+        "役主",
+        "彼此",
+        "待测",
+        "态探",
+        "态读",
+        "性合",
+        "成装",
+        "或目",
+        "或解",
+        "抵消",
+        "拆解",
+        "换参",
+        "换校",
+        "排除",
+        "探测",
+        "探针",
+        "接状",
+        "改装",
+        "无法",
+        "时诚",
+        "明自",
+        "替代",
+        "替换",
+        "标明",
+        "标组",
+        "校验",
+        "格正",
+        "模等",
+        "止在",
+        "正交",
+        "此严",
+        "法独",
+        "测时",
+        "测系",
+        "测装",
+        "消的",
+        "照件",
+        "物理",
+        "状态",
+        "独立",
+        "环境",
+        "环节",
+        "现场",
+        "现役",
+        "现时",
+        "理上",
+        "理的",
+        "由度",
+        "的冗",
+        "的多",
+        "的独",
+        "的直",
+        "的黑",
+        "目标",
+        "盲调",
+        "直接",
+        "相抵",
+        "省去",
+        "禁止",
+        "稿已",
+        "立探",
+        "立替",
+        "等薄",
+        "箱外",
+        "系统",
+        "组织",
+        "织处",
+        "结期",
+        "给出",
+        "绝对",
+        "统噪",
+        "统属",
+        "统的",
+        "维自",
+        "缺乏",
+        "置上",
+        "置几",
+        "耦装",
+        "自由",
+        "自身",
+        "节上",
+        "薄弱",
+        "补齐",
+        "装置",
+        "装试",
+        "要借",
+        "规冻",
+        "解的",
+        "解耦",
+        "设备",
+        "试测",
+        "诚实",
+        "读数",
+        "调的",
+        "身在",
+        "部专",
+        "部环",
+        "除与",
+        "需要",
+        "黑箱"
+      ]
+    },
+    {
+      "pid": "sci.bacher",
+      "slug": "bacher",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.bacher.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当大型工程面临主路线受阻、备选路线又曾被判定“太难、超出当前能力”，难以决定是继续修补原方案还是全面转向高难度替代方案时",
+        "当面对信息高度隔离的大型协同项目，或只能观测到外部对手的供应链与制造端异常收缩、缺乏直接内部情报而难以做出战略判断时"
+      ],
+      "op_counts": {
+        "check_boundary": 3,
+        "measure_information": 3,
+        "scale_analysis": 2,
+        "extract_invariant": 2,
+        "trace_mechanism": 2
+      },
+      "kills_terms": [
+        "初稿用后见之",
+        "明把当年充满",
+        "未知的决策过",
+        "程粉饰成一条",
+        "天衣无缝的清",
+        "晰因果链",
+        "将他人或集体",
+        "成果笼统归功"
+      ]
+    },
+    {
+      "pid": "sci.cerf",
+      "slug": "cerf",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.cerf.md",
+      "region": "west",
+      "domain": "engineering",
+      "label_4part": "近现代·engineering",
+      "hooks": [
+        "当系统维护者以“触发概率极低、实际不会发生”为由拒绝修改并发死锁、拥塞或边界缺陷，或一份协议/接口规格仅停留在纸面自洽却尚未经过异构实现互测时",
+        "当一项公共基础设施或底层标准技术指标优越却长期停留在补贴/试点规模，或需要让分散无隶属关系的众多节点从旧协议迁移到新协议时"
+      ],
+      "op_counts": {
+        "scale_analysis": 3,
+        "reframe": 2,
+        "test_experiment": 2,
+        "check_boundary": 2,
+        "trace_mechanism": 2
+      },
+      "kills_terms": [
+        "初稿把未经独",
+        "立异构实现互",
+        "测的纸面规格",
+        "当成已完成设",
+        "或将多层职责",
+        "混塞在同一协",
+        "议层中",
+        "或在未评估自"
+      ],
+      "assist_terms": [
+        "一所",
+        "一机",
+        "一职",
+        "不再",
+        "不可",
+        "与经",
+        "且缺",
+        "业生",
+        "中心",
+        "为高",
+        "乏高",
+        "了可",
+        "了各",
+        "了极",
+        "于不",
+        "互测",
+        "交代",
+        "产环",
+        "代底",
+        "任何",
+        "仿真",
+        "估了",
+        "何单",
+        "保真",
+        "停旧",
+        "入的",
+        "全球",
+        "全网",
+        "全认",
+        "关停",
+        "关失",
+        "兼容",
+        "再握",
+        "况时",
+        "出了",
+        "分了",
+        "初稿",
+        "励渐",
+        "化迁",
+        "协议",
+        "单一",
+        "危生",
+        "去中",
+        "及去",
+        "双栈",
+        "受真",
+        "变为",
+        "可承",
+        "可持",
+        "各层",
+        "合法",
+        "同时",
+        "向长",
+        "命支",
+        "商业",
+        "在线",
+        "坏性",
+        "坦诚",
+        "复现",
+        "失效",
+        "如全",
+        "如生",
+        "子流",
+        "安全",
+        "宕机",
+        "实宕",
+        "容与",
+        "层单",
+        "层失",
+        "属于",
+        "工况",
+        "已经",
+        "并交",
+        "底层",
+        "度去",
+        "开关",
+        "异构",
+        "强硬",
+        "强行",
+        "当待",
+        "当系",
+        "影子",
+        "待测",
+        "心化",
+        "心电",
+        "必须",
+        "性注",
+        "成本",
+        "或异",
+        "或核",
+        "或破",
+        "所有",
+        "承受",
+        "拆分",
+        "持续",
+        "换代",
+        "控或",
+        "握有",
+        "支持",
+        "效模",
+        "断网",
+        "无单",
+        "旧通",
+        "时坦",
+        "时强",
+        "明确",
+        "有强",
+        "有者",
+        "期双",
+        "本以",
+        "机或",
+        "机构",
+        "权限",
+        "来复",
+        "极端",
+        "构互",
+        "构都",
+        "栈兼",
+        "核心",
+        "核控",
+        "模式",
+        "此时",
+        "沙盒",
+        "法权",
+        "注入",
+        "流量",
+        "测系",
+        "测验",
+        "济激",
+        "济闭",
+        "渐进",
+        "演变",
+        "激励",
+        "环境",
+        "现或",
+        "现极",
+        "球商",
+        "生产",
+        "生命",
+        "生态",
+        "电网",
+        "的全",
+        "的合",
+        "的在",
+        "盒来",
+        "真实",
+        "真影",
+        "真沙",
+        "破坏",
+        "硬断",
+        "确拆",
+        "移阻",
+        "稿明",
+        "端工",
+        "端负",
+        "系统",
+        "线高",
+        "经济",
+        "经演",
+        "给出",
+        "统属",
+        "统已",
+        "续经",
+        "缺乏",
+        "网协",
+        "网开",
+        "者的",
+        "职责",
+        "行关",
+        "补齐",
+        "认证",
+        "议换",
+        "证补",
+        "证路",
+        "评估",
+        "诚评",
+        "负载",
+        "责并",
+        "路径",
+        "路的",
+        "转向",
+        "载复",
+        "迁移",
+        "进迁",
+        "通路",
+        "都不",
+        "长期",
+        "闭环",
+        "阻力",
+        "须转",
+        "验证",
+        "高保",
+        "高危",
+        "高度",
+        "齐成"
+      ]
+    },
+    {
+      "pid": "sci.zadeh",
+      "slug": "zadeh",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.zadeh.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当一套精确数学或数值建模方法在复杂人文、生物或经验主导系统上越算越细却始终不好用，出现“用词容易讲清、写精确数值程序极难”的僵局时",
+        "当团队引入定性规则、软指标或语言标签来简化复杂决策，却面临“只是贴概念标签而无法计算校准”或被质疑不够定量严谨时"
+      ],
+      "op_counts": {
+        "reframe": 3,
+        "measure_information": 2,
+        "reduce": 2,
+        "check_boundary": 2
+      },
+      "kills_terms": [
+        "初稿要么盲目",
+        "迷信",
+        "越精确越科学",
+        "在明显存在表",
+        "示层错配的复",
+        "杂经验系统上",
+        "硬堆脆弱数值",
+        "公式"
+      ]
+    },
+    {
+      "pid": "sci.anderson",
+      "slug": "anderson",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.anderson.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当强关联多体系统或复杂涌现模型刚搭出定性物理图像，却未核查有效约化过程中硬投影约束是否被悄悄丢弃、或特征能标与观测值相差数个数量级时",
+        "当长期押注的定性机制被两条以上独立定量实验事实正面击穿，或因强硬约束（如禁止双占据投影）导致常规变分与优化方法直接卡死时"
+      ],
+      "op_counts": {
+        "scale_analysis": 3,
+        "reframe": 3,
+        "extract_invariant": 2,
+        "check_boundary": 2,
+        "reduce": 2
+      },
+      "kills_terms": [
+        "初稿在强约束",
+        "有效模型中为",
+        "了算起来省事",
+        "而偷偷扔掉状",
+        "态空间硬投影",
+        "约束",
+        "或者把早已先",
+        "验塞进前提的"
+      ]
+    },
+    {
+      "pid": "sci.hilbert",
+      "slug": "hilbert",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.hilbert.md",
+      "region": "west",
+      "domain": "math",
+      "label_4part": "近现代·math",
+      "hooks": [
+        "当复杂理论或跨学科建模的前提列表混杂了工具副产品、暗藏定理的伪定义与未经核验的新假设，导致久攻不下却分不清是技巧不够还是前提不足时",
+        "当需要严格判定某条核心假设或公理究竟能否从其余前提推出、或一套公理系统彼此之间是否真正无矛盾，却只能靠“没推出矛盾”或直觉拍胸脯时"
+      ],
+      "op_counts": {
+        "extract_invariant": 3,
+        "check_boundary": 3,
+        "reframe": 2,
+        "measure_information": 1
+      },
+      "kills_terms": [
+        "初稿把实质等",
+        "价于待证定理",
+        "的陈述伪装成",
+        "基础定义",
+        "把实验直觉直",
+        "接当作新旧公",
+        "理逻辑相容的",
+        "证明"
+      ]
+    },
+    {
+      "pid": "sci.parisi",
+      "slug": "parisi",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.parisi.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当复杂多体或无序系统在通行算符/坐标语言下推导冗长、且主模型直接数值求解卡在算力死边界上时",
+        "当数值模拟的离散化系统偏差与统计涨落同时压不下来、无法靠盲目扩大模型规模解决时"
+      ],
+      "op_counts": {
+        "extract_invariant": 3,
+        "measure_information": 2,
+        "reframe": 2,
+        "scale_analysis": 2,
+        "check_boundary": 2
+      },
+      "kills_terms": [
+        "初稿把容易猜",
+        "出的宏观图像",
+        "或形式优雅的",
+        "平均场解析延",
+        "拓直接包装成",
+        "已证明的定论",
+        "拿论证漂亮掩",
+        "盖事实错误或"
+      ]
+    },
+    {
+      "pid": "sci.rutherford",
+      "slug": "rutherford",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.rutherford.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当一个新现象的底层机理不明、各方用表面类比争论不休，且常规检测手段在微量或低信噪比条件下失效时",
+        "当某个关键身份判定或归属假说已有大量旁证、但仍存在难以排除的替代解释或仪器渗漏/杂质干扰时"
+      ],
+      "op_counts": {
+        "test_experiment": 3,
+        "extract_invariant": 2,
+        "check_boundary": 2,
+        "trace_mechanism": 2
+      },
+      "kills_terms": [
+        "初稿在尚未堵",
+        "死最强替代解",
+        "未补做单变量",
+        "反证对照",
+        "或未核查测量",
+        "精度与观测基",
+        "线的情况下",
+        "仅凭成堆旁证"
+      ]
+    },
+    {
+      "pid": "sci.wu-wenjun",
+      "slug": "wu-wenjun",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.wu-wenjun.md",
+      "region": "cn",
+      "domain": "math",
+      "label_4part": "近现代·math",
+      "hooks": [
+        "当沿用传统抽象代数工具（如理想论）处理非退化（多项式非零）约束越做越别扭，或高维问题被困在被动跟随外部前沿讨论班的局面时",
+        "当一个理论证明在纸面上存在可行性却算力爆炸、或面临无现成计算工具与“是否该追求人类可读步骤/不等式通用解”的边界抉择时"
+      ],
+      "op_counts": {
+        "reduce": 3,
+        "reframe": 2,
+        "test_experiment": 2,
+        "check_boundary": 2
+      },
+      "kills_terms": [
+        "初稿只在纸面",
+        "宣称理论可判",
+        "定却拿不出能",
+        "在真实计算机",
+        "上跑通的可实",
+        "现步骤",
+        "或面对非退化",
+        "非零"
+      ]
+    },
+    {
+      "pid": "sci.chen-xingshen",
+      "slug": "chen-xingshen",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.chen-xingshen.md",
+      "region": "cn",
+      "domain": "math",
+      "label_4part": "近现代·math",
+      "hooks": [
+        "当一个研究方向看似热闹、自己也已产出不少论文，却隐约感到它只是旁支、正在走向收尾与肤浅，难以看清真正通往整体拓扑与内蕴结构的主流入口时",
+        "当面对以难读著称的核心文献、听众不断流失的艰深讨论班，或被外部认可与默认路线包裹却对自身工作成就衷心不满、需要重新择路与带人时"
+      ],
+      "op_counts": {
+        "extract_invariant": 3,
+        "reframe": 2,
+        "check_boundary": 2,
+        "reduce": 1
+      },
+      "kills_terms": [
+        "初稿明知当前",
+        "方向已是局部",
+        "旁支或收尾阶",
+        "段却仍因沉没",
+        "成本继续堆砌",
+        "同类小技巧",
+        "或用",
+        "天赋神童"
+      ]
+    },
+    {
+      "pid": "sci.zhu-kezhen",
+      "slug": "zhu-kezhen",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.zhu-kezhen.md",
+      "region": "cn",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当长周期历史或跨区域观测数据混杂着地方采样偏差、二手转述口径与局地极端噪声，难以抽取出真正跨时空可比的主指标时",
+        "当面对信息通道中断、远距急报真假难辨或多种局部微环境干扰交织，需要判断该立刻按最坏先例升级处置还是继续观望时"
+      ],
+      "op_counts": {
+        "measure_information": 3,
+        "scale_analysis": 3,
+        "check_boundary": 2,
+        "test_experiment": 1
+      },
+      "kills_terms": [
+        "初稿将未核实",
+        "的二手转报混",
+        "入一手实测序",
+        "仅凭零星片断",
+        "或局部高噪声",
+        "指标夸大长周",
+        "期全局剧变",
+        "或者在明显缺"
+      ]
+    },
+    {
+      "pid": "sci.wu-liande",
+      "slug": "wu-liande",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.wu-liande.md",
+      "region": "cn",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当高风险行为与生计死死绑定导致行政禁令根本执行不了，或者突发公共危机刚压下去、各方准备收兵散场时",
+        "当有限资源面临“服务少数人的清幽标杆”与“覆盖大众的中心基础设施”之争，或应急处置与旧惯例迎头相撞时"
+      ],
+      "op_counts": {
+        "trace_mechanism": 3,
+        "measure_information": 2,
+        "scale_analysis": 2,
+        "test_experiment": 1,
+        "check_boundary": 1
+      },
+      "kills_terms": [
+        "初稿只靠发执",
+        "行不了的禁止",
+        "令或一次性的",
+        "临场救火交差",
+        "未将成果转化",
+        "为常设机构与",
+        "接触点减害方",
+        "或者只盯着显"
+      ]
+    },
+    {
+      "pid": "sci.zou-chenglu",
+      "slug": "zou-chenglu",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.zou-chenglu.md",
+      "region": "cn",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当复杂大分子或黑箱系统的修饰、失活数据只停留在定性描述，看不清关键功能单元数目或哪一层结构先失稳时",
+        "当面对多个诱人却缺乏落地路径的备选课题，或实验仅以微弱优势勉强优于对照就急于写成结论投稿时"
+      ],
+      "op_counts": {
+        "test_experiment": 3,
+        "measure_information": 2,
+        "trace_mechanism": 2,
+        "check_boundary": 2,
+        "reduce": 1
+      },
+      "kills_terms": [
+        "初稿将换材料",
+        "重复前人工作",
+        "填补空白",
+        "包装为高水平",
+        "原创",
+        "把勉强优于对",
+        "照的",
+        "实验结果当成"
+      ]
+    },
+    {
+      "pid": "sci.shen-shanjiong",
+      "slug": "shen-shanjiong",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.shen-shanjiong.md",
+      "region": "cn",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当主流模型认定系统存在大段无功能“静止区”或某核心模块完全失活，怀疑隐蔽代谢旁路或紧凑调控簇被常规条件掩盖时",
+        "当研究方向受外部条件挤压、或团队陷入单一意见同温层与行政拼盘式“伪学科交叉”而失去自我修正能力时"
+      ],
+      "op_counts": {
+        "trace_mechanism": 3,
+        "test_experiment": 2,
+        "reframe": 2,
+        "check_boundary": 2
+      },
+      "kills_terms": [
+        "初稿把行政合",
+        "并机构或堆砌",
+        "大楼设备当成",
+        "学科交叉与创",
+        "新保障",
+        "主张由外部规",
+        "划替具体基础",
+        "研究指定方向"
+      ]
+    },
+    {
+      "pid": "sci.tang-peisong",
+      "slug": "tang-peisong",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.tang-peisong.md",
+      "region": "cn",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当评估一个研究机构、技术平台或合作团队时，各方只看名门招牌、硬件体量或“超级”设备造价，看不清它到底有没有真正能解决问题的核心探针与活力时",
+        "当系统或研究路线在多条并行途径与外部冲击下发生偏离，难以判断是该死守最初设定的静态终点，还是按真实演化过程动态调整目标与工具时"
+      ],
+      "op_counts": {
+        "check_boundary": 3,
+        "reframe": 2,
+        "trace_mechanism": 2,
+        "scale_analysis": 2
+      },
+      "kills_terms": [
+        "初稿用机构名",
+        "硬件规模或",
+        "超级",
+        "体量直接等价",
+        "于科研水平",
+        "把回忆大意当",
+        "逐字原话引用",
+        "或隐瞒宏观生"
+      ]
+    },
+    {
+      "pid": "sci.yang",
+      "slug": "yang",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.yang.md",
+      "region": "cn",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当一条被普遍奉为金科玉律的对称性或普适规律在特定子领域出现反常，大家却因“一直这么相信、一直这么分析”而写不出判决性检验方案时",
+        "当一个理论或经验模型排出了极其整齐的秩序、甚至在逻辑与数学美感上极具说服力，却说不清它的深层起源或仍留有未能解释的关键简并反常时"
+      ],
+      "op_counts": {
+        "extract_invariant": 3,
+        "scale_analysis": 2,
+        "test_experiment": 2,
+        "check_boundary": 2,
+        "reframe": 1
+      },
+      "kills_terms": [
+        "初稿把某条定",
+        "律在别的领域",
+        "被相信很久",
+        "直接当成它在",
+        "当前子领域已",
+        "被实验检验的",
+        "证据",
+        "用逻辑合理性"
+      ]
+    },
+    {
+      "pid": "sci.planck",
+      "slug": "planck",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.planck.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当不同参照系或实验条件下的相对测量读数彼此漂移，看不出背后究竟由哪个普适常数或绝对不变量主宰时",
+        "当自己偏爱的简洁理论模型在极端边界（如长波或高能端）被新测量击穿，或有人急于把尚属经验插值的常数拟合宣称为‘完整新理论已建立’时"
+      ],
+      "op_counts": {
+        "extract_invariant": 3,
+        "measure_information": 2,
+        "scale_analysis": 2,
+        "check_boundary": 2,
+        "reframe": 1
+      },
+      "kills_terms": [
+        "初稿仅仅因为",
+        "引入了一个成",
+        "功拟合两端数",
+        "据的基本常数",
+        "或经验插值公",
+        "就宣称底层完",
+        "整理论已经建",
+        "或者在面对经"
+      ]
+    },
+    {
+      "pid": "sci.penrose",
+      "slug": "penrose",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.penrose.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当复杂非线性方程在打破对称性后完全算不动，只能靠局部坐标近似凑数、看不清全局不可逆临界点在哪里时",
+        "当一个理论用时间反演对称的动力学去解释单向低熵初态、或用‘事实本来如此’与‘参数拟合’替代物理机制时"
+      ],
+      "op_counts": {
+        "reframe": 3,
+        "extract_invariant": 3,
+        "check_boundary": 2,
+        "reduce": 2
+      },
+      "kills_terms": [
+        "初稿用时间反",
+        "演对称的方程",
+        "去解释单向时",
+        "间不对称现象",
+        "大家一直这么",
+        "假设",
+        "拟合上大概对",
+        "替代数学定理"
+      ]
+    },
+    {
+      "pid": "sci.astrom",
+      "slug": "astrom",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.astrom.md",
+      "region": "west",
+      "domain": "engineering",
+      "label_4part": "近现代·engineering",
+      "hooks": [
+        "当连续运行系统被随机波动主导、动力学与扰动模型均不明确，且常规理论套用无法压住关键质量指标时",
+        "当先进自适应或在线学习方案在现场因执行器劣化或未建模动态发生失效，或模型精度迭代陷入无休止调参时"
+      ],
+      "op_counts": {
+        "test_experiment": 2,
+        "measure_information": 2,
+        "scale_analysis": 2,
+        "trace_mechanism": 2,
+        "check_boundary": 1
+      },
+      "kills_terms": [
+        "初稿脱离具体",
+        "运行对象与可",
+        "折算的波动收",
+        "益账单空谈纯",
+        "数学控制律",
+        "或在没有实验",
+        "实测基准与闭",
+        "环性能停止判"
+      ]
+    },
+    {
+      "pid": "sci.babbage",
+      "slug": "babbage",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.babbage.md",
+      "region": "west",
+      "domain": "engineering",
+      "label_4part": "近现代·engineering",
+      "hooks": [
+        "当有限物理或算力资源面对看似无限的精度、状态或规则需求，且常规逐项校验无法保证整体序列完全无误时",
+        "当复杂机构或软件工程的描述停留在“神奇/不可能”或“值不值得”的空泛争论，且高估了纸面设计对制造落地与协作成本的覆盖力时"
+      ],
+      "op_counts": {
+        "check_boundary": 2,
+        "measure_information": 2,
+        "reduce": 2,
+        "reframe": 2,
+        "extract_invariant": 1
+      },
+      "kills_terms": [
+        "初稿用",
+        "神奇",
+        "黑箱智能",
+        "等模糊修辞替",
+        "代结构与时序",
+        "拆解",
+        "忽略集中验真",
+        "成本与注意力"
+      ]
+    },
+    {
+      "pid": "sci.davy",
+      "slug": "davy",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.davy.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当面对一团被传言包装成奇观、或用时髦新名词掩盖未知因果的复杂现象，却分不清哪些是已测事实、哪些只是未定义假说时",
+        "当需要用跨领域类比推进一个陌生难题，却拿不准这套类比究竟是真有对应关系还是脱离实验证据的修辞幻觉时"
+      ],
+      "op_counts": {
+        "test_experiment": 2,
+        "check_boundary": 2,
+        "measure_information": 1,
+        "reduce": 1,
+        "trace_mechanism": 1
+      },
+      "kills_terms": [
+        "初稿把无机死",
+        "物质的现成定",
+        "律不加论证地",
+        "直接平移到复",
+        "杂生命机能上",
+        "或者拿",
+        "生命力",
+        "以太波动"
+      ]
+    },
+    {
+      "pid": "sci.liebig",
+      "slug": "liebig",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.liebig.md",
+      "region": "west",
+      "domain": "science",
+      "label_4part": "近现代·science",
+      "hooks": [
+        "当一项新技术、工艺或增长方案被宣称“廉价而高效”，却缺乏同一当量单位下的投入产出硬账时",
+        "当系统产出受限于复杂多因素耦合，分不清是整体投入不足还是某一个最稀缺的必需瓶颈项卡死了上限时"
+      ],
+      "op_counts": {
+        "measure_information": 2,
+        "scale_analysis": 2,
+        "test_experiment": 2,
+        "check_boundary": 1,
+        "reduce": 1
+      },
+      "kills_terms": [
+        "初稿停留在",
+        "多年经验有效",
+        "天然来源更高",
+        "的模糊口号上",
+        "却给不出同一",
+        "当量单位下的",
+        "输入输出账本",
+        "或者反过来傲"
+      ]
+    },
+    {
+      "pid": "sci.wallace",
+      "slug": "wallace",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.wallace.md",
+      "region": "west",
+      "domain": "bio",
+      "label_4part": "近现代·bio",
+      "hooks": [
+        "当面对成批零散的地理分布或变异事实、不知该继续堆砌样本还是提炼一句可证伪规律时",
+        "当缺少实验或显微条件、需要在外部形态与既有机制之间快速成篇并按投入核证时间结算边界时"
+      ],
+      "op_counts": {
+        "scale_analysis": 3,
+        "extract_invariant": 2,
+        "reframe": 2,
+        "check_boundary": 2
+      },
+      "kills_terms": [
+        "初稿暗中假定",
+        "手头样本已覆",
+        "盖全集才敢下",
+        "结论",
+        "或拿不出能使",
+        "事实成为必然",
+        "的紧致主线而",
+        "只剩零散标本"
+      ]
+    },
+    {
+      "pid": "sci.geikie",
+      "slug": "geikie",
+      "source_layer": "hybrid",
+      "lens_file": "lenses/delabeled/sci.geikie.md",
+      "region": "west",
+      "domain": "geo",
+      "label_4part": "近现代·geo",
+      "hooks": [
+        "当图面看起来连续或多人转述同一“新近”故事、需要区分独立证据与表面幻觉时",
+        "当基本规则已否决原有解释、却仍面临“是否该拆箱验看实物”或在极短时间窗内完成核对的抉择时"
+      ],
+      "op_counts": {
+        "scale_analysis": 3,
+        "trace_mechanism": 2,
+        "test_experiment": 2,
+        "check_boundary": 2
+      },
+      "kills_terms": [
+        "初稿把地图或",
+        "表面轮廓的连",
+        "续直接当成地",
+        "面事实",
+        "把形似当成同",
+        "把同一故事的",
+        "多人转述当成",
+        "独立证据累加"
+      ]
+    }
+  ],
+  "note": "65 份去标签五维科研画像。"
+}

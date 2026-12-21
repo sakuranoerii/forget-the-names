@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+type: software
+title: "Forget the Names, Keep the Mind"
+message: >-
+  If you use Forget the Names in your research, please cite this software.
+  Shengfan Liu and Tianyi Li contributed equally and share first authorship.
+authors:
+  - family-names: Liu
+    given-names: Shengfan
+  - family-names: Li
+    given-names: Tianyi
+version: "1.0.0"
+repository-code: "https://github.com/sakuranoerii/forget-the-names"

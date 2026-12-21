@@ -1,0 +1,179 @@
+{
+  "$comment": "Forget the Names 1.0.0. Input schema at parameters. Output schema at output.schema. For each action and its response fields, see INTEGRATION.md.",
+  "name": "cognition_spark",
+  "description": "Scientific exploration with de-labeled research experiences (科学家群像探索). Pass the original question as brief. Render independent perspectives, then use their drafts for an independent critique, optional targeted revision and synthesis. The tool prepares prompts for the host model. Reuse the same brief and session_token between stages. Optional address mode uses five introducer categories.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "brief": {
+        "description": "The research question or provocation to explore.",
+        "type": "string"
+      },
+      "hosts": {
+        "description": "Address mode seat list. Each entry is a category id (cn-classical, cn-modern-early, cn-modern-late, west-early, west-modern) or a card pid. Omit to seat all five categories; the individual host within each category rotates with brief+seed.",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "hostCount": {
+        "description": "Perspectives (1–8, default 3). In address mode: 1–5 introducers, default 5.",
+        "type": "integer"
+      },
+      "k": {
+        "description": "Address mode nominees per introducer (1–4, default 1).",
+        "default": 1,
+        "type": "integer"
+      },
+      "seed": {
+        "description": "Deterministic salt; same brief+seed ⇒ same ensemble (default 0).",
+        "default": 0,
+        "type": "integer"
+      },
+      "compute": {
+        "description": "Compute gear for this exploration round: off = pen-and-paper (no tool calls), on = sandbox (<=2 calls, <=30 s, <=4 GB, <=4 cores), adaptive = pick from best-effort brief cues and material quantitative joints (default, from config exploreCompute).",
+        "type": "string",
+        "enum": [
+          "off",
+          "on",
+          "adaptive"
+        ]
+      },
+      "tier": {
+        "description": "Request a gear tier. The effective tier can be lower: compute off forces L0; an L0->L1 request needs a valid escalation hypothesis; an unapproved L2 falls back to the baseline or L1. L2 requires approved:true.",
+        "type": "string",
+        "enum": [
+          "L0",
+          "L1",
+          "L2"
+        ]
+      },
+      "approved": {
+        "description": "Declare that the user explicitly approved L2 deep compute. The tool records this as caller_claimed_unverified; the host must confirm the approval.",
+        "default": false,
+        "type": "boolean"
+      },
+      "budget": {
+        "description": "Optional human note on the compute budget, e.g. \"≤2 次调用\" or \"L1 就够\".",
+        "type": "string"
+      },
+      "action": {
+        "description": "render (default), act2 (critique), act3 (revision), synthesize (final prompt), assist (on-demand ideas).",
+        "default": "render",
+        "type": "string",
+        "enum": [
+          "render",
+          "act2",
+          "act3",
+          "synthesize",
+          "assist"
+        ]
+      },
+      "phase": {
+        "description": "assist: load bottleneckOperators or postDraftVetoes on demand.",
+        "default": "bottleneck",
+        "type": "string",
+        "enum": [
+          "bottleneck",
+          "review"
+        ]
+      },
+      "slot": {
+        "description": "assist: 1-based slot index to fetch on-demand Module 2 operators for.",
+        "type": "integer"
+      },
+      "target_slots": {
+        "description": "act3: optional 1-based author slots. For stateless synthesis repeat any explicit override. A closure check is added separately.",
+        "type": "array",
+        "items": {
+          "type": "integer"
+        }
+      },
+      "seat_pids": {
+        "description": "Optional seat pids from Act I receipt to lock exact seats across acts.",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "critic_pid": {
+        "description": "Optional critic pid from Act I receipt to lock exact critic in act2.",
+        "type": "string"
+      },
+      "include_receipt": {
+        "description": "If true, include provenance receipt even in hidden mode (default false in hidden mode to prevent name/pid leakage).",
+        "default": false,
+        "type": "boolean"
+      },
+      "mode": {
+        "description": "Omit for automatic routing: nonempty hosts select address, otherwise orthogonal_with_quota. An explicit mode takes precedence.",
+        "type": "string",
+        "enum": [
+          "orthogonal_with_quota",
+          "address"
+        ]
+      },
+      "visibility": {
+        "description": "Omit for hidden in orthogonal mode or named in address mode. Address accepts named only.",
+        "type": "string",
+        "enum": [
+          "hidden",
+          "labeled",
+          "named"
+        ]
+      },
+      "material": {
+        "description": "Source material for the independent perspectives in render (orthogonal mode).",
+        "type": "string"
+      },
+      "material_max_chars": {
+        "description": "Act I verbatim material limit in characters (default 16000, minimum 1200). Independent of synthesis max_chars. Supplying this option requests injection details.",
+        "type": "integer"
+      },
+      "allow_sampling": {
+        "description": "Only when explicitly true, allow Act I to sample oversized material. Otherwise return material_too_large. Supplying this option requests injection details, even when false.",
+        "type": "boolean"
+      },
+      "act1_outputs": {
+        "description": "act2: Act I outputs from the N perspectives.",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "act2_critique": {
+        "description": "act3/synthesize: independent critique. Replay for stateless assist after a closure swap.",
+        "type": "string"
+      },
+      "act3_outputs": {
+        "description": "synthesize: optional revisions in act3.packets order, including any independent check.",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "max_chars": {
+        "description": "synthesize: optional approximate CJK character limit for the final answer.",
+        "type": "integer"
+      },
+      "escalation_request": {
+        "description": "Optional escalation request {to:\"L1\"|\"L2\", hypothesis:\"...\"}; L1 needs a hypothesis with at least 8 non-punctuation characters; L2 requires approved:true.",
+        "type": "object",
+        "additionalProperties": true
+      },
+      "session_token": {
+        "description": "Opaque token from render to lock exact seats/critic across later actions without exposing pids.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "brief"
+    ]
+  },
+  "output": {
+    "schema": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

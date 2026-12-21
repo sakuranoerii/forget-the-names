@@ -1,0 +1,84 @@
+{
+  "S08": {
+    "eligible_ballots": 16,
+    "mentions": {
+      "230": 4,
+      "231": 6,
+      "232": 11,
+      "technical": 4
+    },
+    "sole": {
+      "230": 1,
+      "231": 2,
+      "232": 3,
+      "technical": 1
+    },
+    "both_232": 5
+  },
+  "H09": {
+    "N": {
+      "criterion_hits": 70,
+      "nominations": 0,
+      "questions_nominated": 0
+    },
+    "S": {
+      "criterion_hits": 72,
+      "nominations": 7,
+      "questions_nominated": 4
+    },
+    "R": {
+      "criterion_hits": 72,
+      "nominations": 4,
+      "questions_nominated": 3
+    },
+    "T": {
+      "criterion_hits": 72,
+      "nominations": 3,
+      "questions_nominated": 2
+    },
+    "J": {
+      "criterion_hits": 71,
+      "nominations": 3,
+      "questions_nominated": 2
+    },
+    "X": {
+      "criterion_hits": 70,
+      "nominations": 1,
+      "questions_nominated": 1
+    }
+  },
+  "H06": {
+    "A": {
+      "score": 36,
+      "votes": 6
+    },
+    "B": {
+      "score": 35,
+      "votes": 0
+    },
+    "C": {
+      "score": 34,
+      "votes": 2
+    },
+    "D": {
+      "score": 36,
+      "votes": 0
+    },
+    "H": {
+      "score": 35,
+      "votes": 0
+    },
+    "P": {
+      "score": 36,
+      "votes": 2
+    },
+    "U": {
+      "score": 34,
+      "votes": 2
+    },
+    "N": {
+      "score": 31,
+      "votes": 0
+    }
+  }
+}

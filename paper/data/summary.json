@@ -1,0 +1,603 @@
+{
+  "H08": {
+    "final_mean_ranks": {
+      "2.3.0": 2.625,
+      "2.3.1": 2.0625,
+      "2.3.2": 3.125,
+      "profile_free": 2.9375,
+      "direct": 4.25
+    },
+    "final_tracking": {
+      "focal": {
+        "all": {
+          "n": 32,
+          "both_F": 15,
+          "both_P": 10,
+          "both_L": 1,
+          "both_R": 1,
+          "discordant": 5,
+          "agreement": 27,
+          "both_F_or_P": 28,
+          "pairs": {
+            "FF": 15,
+            "LL": 1,
+            "PF": 3,
+            "PP": 10,
+            "PR": 2,
+            "RR": 1
+          }
+        },
+        "2.3.0": {
+          "n": 8,
+          "both_F": 3,
+          "both_P": 3,
+          "both_L": 0,
+          "both_R": 0,
+          "discordant": 2,
+          "agreement": 6,
+          "both_F_or_P": 7,
+          "pairs": {
+            "FF": 3,
+            "PF": 1,
+            "PP": 3,
+            "PR": 1
+          }
+        },
+        "2.3.1": {
+          "n": 8,
+          "both_F": 4,
+          "both_P": 2,
+          "both_L": 0,
+          "both_R": 0,
+          "discordant": 2,
+          "agreement": 6,
+          "both_F_or_P": 7,
+          "pairs": {
+            "FF": 4,
+            "PF": 1,
+            "PP": 2,
+            "PR": 1
+          }
+        },
+        "2.3.2": {
+          "n": 8,
+          "both_F": 4,
+          "both_P": 2,
+          "both_L": 1,
+          "both_R": 0,
+          "discordant": 1,
+          "agreement": 7,
+          "both_F_or_P": 7,
+          "pairs": {
+            "FF": 4,
+            "LL": 1,
+            "PF": 1,
+            "PP": 2
+          }
+        },
+        "profile_free": {
+          "n": 8,
+          "both_F": 4,
+          "both_P": 3,
+          "both_L": 0,
+          "both_R": 1,
+          "discordant": 0,
+          "agreement": 8,
+          "both_F_or_P": 7,
+          "pairs": {
+            "FF": 4,
+            "PP": 3,
+            "RR": 1
+          }
+        }
+      },
+      "secondary": {
+        "all": {
+          "n": 32,
+          "both_F": 11,
+          "both_P": 13,
+          "both_L": 5,
+          "both_R": 1,
+          "discordant": 2,
+          "agreement": 30,
+          "both_F_or_P": 26,
+          "pairs": {
+            "FF": 11,
+            "FP": 1,
+            "LL": 5,
+            "PF": 1,
+            "PP": 13,
+            "RR": 1
+          }
+        },
+        "2.3.0": {
+          "n": 8,
+          "both_F": 2,
+          "both_P": 4,
+          "both_L": 1,
+          "both_R": 0,
+          "discordant": 1,
+          "agreement": 7,
+          "both_F_or_P": 7,
+          "pairs": {
+            "FF": 2,
+            "FP": 1,
+            "LL": 1,
+            "PP": 4
+          }
+        },
+        "2.3.1": {
+          "n": 8,
+          "both_F": 4,
+          "both_P": 2,
+          "both_L": 2,
+          "both_R": 0,
+          "discordant": 0,
+          "agreement": 8,
+          "both_F_or_P": 6,
+          "pairs": {
+            "FF": 4,
+            "LL": 2,
+            "PP": 2
+          }
+        },
+        "2.3.2": {
+          "n": 8,
+          "both_F": 1,
+          "both_P": 4,
+          "both_L": 2,
+          "both_R": 0,
+          "discordant": 1,
+          "agreement": 7,
+          "both_F_or_P": 6,
+          "pairs": {
+            "FF": 1,
+            "LL": 2,
+            "PF": 1,
+            "PP": 4
+          }
+        },
+        "profile_free": {
+          "n": 8,
+          "both_F": 4,
+          "both_P": 3,
+          "both_L": 0,
+          "both_R": 1,
+          "discordant": 0,
+          "agreement": 8,
+          "both_F_or_P": 7,
+          "pairs": {
+            "FF": 4,
+            "PP": 3,
+            "RR": 1
+          }
+        }
+      },
+      "review_added": {
+        "all": {
+          "n": 32,
+          "both_F": 28,
+          "both_P": 2,
+          "both_L": 0,
+          "both_R": 0,
+          "discordant": 2,
+          "agreement": 30,
+          "both_F_or_P": 32,
+          "pairs": {
+            "FF": 28,
+            "FP": 1,
+            "PF": 1,
+            "PP": 2
+          }
+        },
+        "2.3.0": {
+          "n": 8,
+          "both_F": 5,
+          "both_P": 2,
+          "both_L": 0,
+          "both_R": 0,
+          "discordant": 1,
+          "agreement": 7,
+          "both_F_or_P": 8,
+          "pairs": {
+            "FF": 5,
+            "FP": 1,
+            "PP": 2
+          }
+        },
+        "2.3.1": {
+          "n": 8,
+          "both_F": 8,
+          "both_P": 0,
+          "both_L": 0,
+          "both_R": 0,
+          "discordant": 0,
+          "agreement": 8,
+          "both_F_or_P": 8,
+          "pairs": {
+            "FF": 8
+          }
+        },
+        "2.3.2": {
+          "n": 8,
+          "both_F": 7,
+          "both_P": 0,
+          "both_L": 0,
+          "both_R": 0,
+          "discordant": 1,
+          "agreement": 7,
+          "both_F_or_P": 8,
+          "pairs": {
+            "FF": 7,
+            "PF": 1
+          }
+        },
+        "profile_free": {
+          "n": 8,
+          "both_F": 8,
+          "both_P": 0,
+          "both_L": 0,
+          "both_R": 0,
+          "discordant": 0,
+          "agreement": 8,
+          "both_F_or_P": 8,
+          "pairs": {
+            "FF": 8
+          }
+        }
+      }
+    },
+    "post_hoc_unanimous_rank_1": {
+      "n": 7,
+      "runs": [
+        {
+          "question": 1,
+          "arm": "2.3.0",
+          "focal": "PP",
+          "secondary": "LL",
+          "review_added": "FF"
+        },
+        {
+          "question": 2,
+          "arm": "2.3.2",
+          "focal": "PF",
+          "secondary": "FF",
+          "review_added": "FF"
+        },
+        {
+          "question": 3,
+          "arm": "2.3.1",
+          "focal": "FF",
+          "secondary": "LL",
+          "review_added": "FF"
+        },
+        {
+          "question": 4,
+          "arm": "profile_free",
+          "focal": "FF",
+          "secondary": "RR",
+          "review_added": "FF"
+        },
+        {
+          "question": 5,
+          "arm": "2.3.1",
+          "focal": "PP",
+          "secondary": "PP",
+          "review_added": "FF"
+        },
+        {
+          "question": 7,
+          "arm": "2.3.1",
+          "focal": "PR",
+          "secondary": "FF",
+          "review_added": "FF"
+        },
+        {
+          "question": 8,
+          "arm": "2.3.1",
+          "focal": "FF",
+          "secondary": "FF",
+          "review_added": "FF"
+        }
+      ],
+      "counts": {
+        "focal": {
+          "n": 7,
+          "both_F": 3,
+          "both_P": 2,
+          "both_L": 0,
+          "both_R": 0,
+          "discordant": 2,
+          "agreement": 5,
+          "both_F_or_P": 6,
+          "pairs": {
+            "FF": 3,
+            "PF": 1,
+            "PP": 2,
+            "PR": 1
+          }
+        },
+        "secondary": {
+          "n": 7,
+          "both_F": 3,
+          "both_P": 1,
+          "both_L": 2,
+          "both_R": 1,
+          "discordant": 0,
+          "agreement": 7,
+          "both_F_or_P": 4,
+          "pairs": {
+            "FF": 3,
+            "LL": 2,
+            "PP": 1,
+            "RR": 1
+          }
+        },
+        "review_added": {
+          "n": 7,
+          "both_F": 7,
+          "both_P": 0,
+          "both_L": 0,
+          "both_R": 0,
+          "discordant": 0,
+          "agreement": 7,
+          "both_F_or_P": 7,
+          "pairs": {
+            "FF": 7
+          }
+        }
+      }
+    },
+    "comparisons": {
+      "2.3.2 vs profile_free": {
+        "wtl": [
+          4,
+          1,
+          3
+        ],
+        "mean_rank_advantage": -0.1875,
+        "two_sided_sign_p_unadjusted": 1.0
+      },
+      "2.3.2 vs direct": {
+        "wtl": [
+          5,
+          1,
+          2
+        ],
+        "mean_rank_advantage": 1.125,
+        "two_sided_sign_p_unadjusted": 0.453125
+      }
+    },
+    "separate_rewrite_mean_ranks": {
+      "original": 2.5,
+      "same_prompt": 1.8125,
+      "retention_prompt": 1.6875
+    },
+    "separate_rewrite_single_rater_F": {
+      "original": {
+        "focal": 4,
+        "secondary": 1,
+        "review_added": 7
+      },
+      "same_prompt": {
+        "focal": 4,
+        "secondary": 3,
+        "review_added": 8
+      },
+      "retention_prompt": {
+        "focal": 5,
+        "secondary": 6,
+        "review_added": 7
+      }
+    }
+  },
+  "H24": {
+    "mean_ranks": {
+      "draft": {
+        "2.3.0": 3.03125,
+        "2.3.1": 3.4895833333333335,
+        "2.3.2": 2.9479166666666665,
+        "deletion": 3.0520833333333335,
+        "technical": 2.4791666666666665
+      },
+      "redraft": {
+        "2.3.0": 2.9270833333333335,
+        "2.3.1": 2.65625,
+        "2.3.2": 3.03125,
+        "deletion": 3.34375,
+        "technical": 3.0416666666666665
+      },
+      "final": {
+        "2.3.0": 3.7395833333333335,
+        "2.3.1": 3.6354166666666665,
+        "2.3.2": 3.5520833333333335,
+        "deletion": 2.5625,
+        "technical": 3.3020833333333335,
+        "direct": 4.208333333333333
+      }
+    },
+    "final_six_way_comparisons": {
+      "2.3.1 vs 2.3.0": {
+        "wtl": [
+          12,
+          2,
+          10
+        ],
+        "mean_rank_advantage": 0.10416666666666667,
+        "two_sided_sign_p_unadjusted": 0.8318119049072266,
+        "holm_p": 1.0
+      },
+      "2.3.1 vs 2.3.2": {
+        "wtl": [
+          10,
+          1,
+          13
+        ],
+        "mean_rank_advantage": -0.08333333333333333,
+        "two_sided_sign_p_unadjusted": 0.6776394844055176,
+        "holm_p": 1.0
+      },
+      "2.3.2 vs direct": {
+        "wtl": [
+          13,
+          0,
+          11
+        ],
+        "mean_rank_advantage": 0.65625,
+        "two_sided_sign_p_unadjusted": 0.8388197422027588
+      },
+      "deletion vs 2.3.2": {
+        "wtl": [
+          14,
+          1,
+          9
+        ],
+        "mean_rank_advantage": 0.9895833333333334,
+        "two_sided_sign_p_unadjusted": 0.4048728942871094,
+        "holm_p": 0.8097457885742188
+      },
+      "technical vs 2.3.2": {
+        "wtl": [
+          13,
+          1,
+          10
+        ],
+        "mean_rank_advantage": 0.25,
+        "two_sided_sign_p_unadjusted": 0.6776394844055176,
+        "holm_p": 0.8097457885742188
+      }
+    },
+    "version_232_vs_direct_wtl_by_block": [
+      [
+        6,
+        0,
+        2
+      ],
+      [
+        2,
+        0,
+        6
+      ],
+      [
+        5,
+        0,
+        3
+      ]
+    ],
+    "deletion_vs_232_follow_up": {
+      "original_reader_preferences_wtl": [
+        13,
+        2,
+        9
+      ],
+      "repeat_pair_wtl": [
+        5,
+        7,
+        12
+      ],
+      "same_nonzero_direction": 5,
+      "direction_reversed": 11,
+      "tied_in_at_least_one_round": 8
+    },
+    "unselected": 36,
+    "final_tracking": {
+      "all": {
+        "n": 84,
+        "both_F": 27,
+        "both_P": 48,
+        "both_L": 3,
+        "both_R": 1,
+        "discordant": 5,
+        "agreement": 79,
+        "both_F_or_P": 78,
+        "pairs": {
+          "FF": 27,
+          "LL": 3,
+          "LP": 1,
+          "PF": 3,
+          "PP": 48,
+          "RP": 1,
+          "RR": 1
+        }
+      },
+      "2.3.0": {
+        "n": 16,
+        "both_F": 8,
+        "both_P": 8,
+        "both_L": 0,
+        "both_R": 0,
+        "discordant": 0,
+        "agreement": 16,
+        "both_F_or_P": 16,
+        "pairs": {
+          "FF": 8,
+          "PP": 8
+        }
+      },
+      "2.3.1": {
+        "n": 18,
+        "both_F": 3,
+        "both_P": 13,
+        "both_L": 1,
+        "both_R": 0,
+        "discordant": 1,
+        "agreement": 17,
+        "both_F_or_P": 17,
+        "pairs": {
+          "FF": 3,
+          "LL": 1,
+          "PF": 1,
+          "PP": 13
+        }
+      },
+      "2.3.2": {
+        "n": 18,
+        "both_F": 5,
+        "both_P": 12,
+        "both_L": 0,
+        "both_R": 0,
+        "discordant": 1,
+        "agreement": 17,
+        "both_F_or_P": 18,
+        "pairs": {
+          "FF": 5,
+          "PF": 1,
+          "PP": 12
+        }
+      },
+      "deletion": {
+        "n": 16,
+        "both_F": 6,
+        "both_P": 7,
+        "both_L": 2,
+        "both_R": 0,
+        "discordant": 1,
+        "agreement": 15,
+        "both_F_or_P": 13,
+        "pairs": {
+          "FF": 6,
+          "LL": 2,
+          "PP": 7,
+          "RP": 1
+        }
+      },
+      "technical": {
+        "n": 16,
+        "both_F": 5,
+        "both_P": 8,
+        "both_L": 0,
+        "both_R": 1,
+        "discordant": 2,
+        "agreement": 14,
+        "both_F_or_P": 14,
+        "pairs": {
+          "FF": 5,
+          "LP": 1,
+          "PF": 1,
+          "PP": 8,
+          "RR": 1
+        }
+      }
+    }
+  }
+}

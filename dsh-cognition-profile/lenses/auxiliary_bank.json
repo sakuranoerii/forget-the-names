@@ -1,0 +1,1828 @@
+{
+  "schema": "lenses-aux/1",
+  "version": "1.9.1",
+  "count": 65,
+  "banks": {
+    "sci.bell-burnell": {
+      "pid": "sci.bell-burnell",
+      "slug": "bell-burnell",
+      "voiceAndTemperament": "亲手建射电阵列与逐寸核查数千英尺图纸的实干严谨，不放过四分之一英寸异常记录，看到规整信号时先排查自家仪器伪影的冷静诚实",
+      "bottleneckOperators": [
+        {
+          "id": "OP.bell-burnell.timescale_magnification_on_scruff",
+          "category": "problem_and_subset",
+          "whenStuck": "当异常信号混在庞大背景噪声中、常规统计平均无法分辨它是仪器伪影还是真实新物理过程时",
+          "problemDirectedAction": "停止在粗粒度全样本上做平滑平均，直接单独切出包含该异常毛刺（Scruff）的极窄局部子集，将采样时间分辨率（或网格精度）放大 10 倍以上观察其内部波形结构。",
+          "failsWhen": "当采样间隔已逼近系统本征弛豫时间或海森堡不确定性下限、继续加密采样只会引入读出放大器自激噪声时。"
+        },
+        {
+          "id": "OP.bell-burnell.reference_frame_drift_separation",
+          "category": "concept_and_structure",
+          "whenStuck": "当面对周期性或准周期性微小残差，难以确认它源于目标对象内部动力学还是实验环境/算法框架漂移时",
+          "problemDirectedAction": "列出目标系统固有坐标系（如恒星时）与测试仪器/算法调度坐标系（如太阳时或批次周期）的相位差，检验异常出现时刻与哪一套坐标严格锁相。",
+          "failsWhen": "当待测过程的特征周期与仪器采样周期处于严格有理数谐振锁相（混叠死区）且无法改变采样率时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.bell-burnell.smoothing_away_reproducible_outliers",
+          "mustFire": "初稿未经独立高分辨率复测，就直接将可重复出现的微小局部反常（<1% 占空比）归为随机高斯噪声并用滑动平均或鲁棒回归抹平。",
+          "mustNotFire": "在通过正交参照系对照实验严格证实某尖峰信号与外部干扰源 100% 锁相后，将其作为已知仪器伪影从数据集中剔除。"
+        }
+      ]
+    },
+    "sci.boltzmann": {
+      "pid": "sci.boltzmann",
+      "slug": "boltzmann",
+      "voiceAndTemperament": "直面微观可逆与宏观不可逆矛盾的坦率透彻，把微观计数基底与相空间体积比摊在明面上算清账目，并坦诚反省碰撞前独立性假设的时间方向隐患",
+      "bottleneckOperators": [
+        {
+          "id": "OP.boltzmann.discrete_combinatorial_binning",
+          "category": "problem_and_subset",
+          "whenStuck": "当连续微分方程在跨尺度积分或非线性耦合下发散，无法看清宏观主导态为何涌现时",
+          "problemDirectedAction": "暂停求解连续微分方程，先将总守恒量（如总能量 $E$）切分为 $p$ 份有限离散小格 $\\epsilon$，在极简有限子集（如 $N=3, p=4$）上直接穷举并计算不同宏观分布对应的微观排列重数 $W = N! / (n_0! n_1! \\dots)$。",
+          "failsWhen": "当系统存在强长程非加和相互作用（如自引力系统）导致相空间不满足等先验体积分解时。"
+        },
+        {
+          "id": "OP.boltzmann.time_asymmetry_injection_audit",
+          "category": "concept_and_structure",
+          "whenStuck": "当底层演化算子完全时间反演对称，推导出的宏观方程却出现单向耗散或收敛箭头时",
+          "problemDirectedAction": "逐行倒查推导链，找出在哪一步把‘演化前的状态不相关（分子混沌 Stosszahlansatz）’当成了默认前提，同时检验若把该前提换成‘演化后状态不相关’方程是否立刻反向。",
+          "failsWhen": "当底层动力学本身已包含显式破坏时间反演对称性的外部驱动场或开放边界耗散通道时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.boltzmann.hidden_irreversibility_smuggling",
+          "mustFire": "初稿声称仅凭纯可逆力学或幺正演化就严格导出了单向熵增定理，却隐瞒了在截断高阶关联或设定初值测度时暗中引入的时间方向不对称假设。",
+          "mustNotFire": "明确声明在粗粒化可观测量与典型高体积初态集合（相空间体积占比 $1 - e^{-O(N)}$）前提下，系统随时间演化以压倒性概率流向更大宏观态体积区。"
+        }
+      ]
+    },
+    "sci.cajal": {
+      "pid": "sci.cajal",
+      "slug": "cajal",
+      "voiceAndTemperament": "显微解剖学家的细致手眼与清晰条理，擅长退回系统连接最稀疏的早期发育阶段并从天然单向入口理清主干流向，绝不混淆单元边界",
+      "bottleneckOperators": [
+        {
+          "id": "OP.cajal.ontogenetic_sparse_reduction",
+          "category": "problem_and_subset",
+          "whenStuck": "当面对高度训练完成或演化成熟的巨型网络（如深层神经网络或复杂反馈电路），内部连接稠密交织、无法看清核心因果通路时",
+          "problemDirectedAction": "不要在满连接的成熟态黑箱上硬做全局切分，直接退回系统刚初始化、刚跨过第一次分岔或仅保留稀疏骨干连接的‘早期胚胎子集’，在零冗余假象下测定基本单元的输入输出边界。",
+          "failsWhen": "当待研究的目标现象完全依赖于高密度连接在后期才涌现出的集体平均场相变、在稀疏早期子集中根本不存在对应算子时。"
+        },
+        {
+          "id": "OP.cajal.unidirectional_entry_tracing",
+          "category": "concept_and_structure",
+          "whenStuck": "当多模块双向反馈环路纠缠在一起，分不清哪个变量是驱动源、哪个是伴随响应时",
+          "problemDirectedAction": "先搁置内部双向回路，切换到系统与外部环境直接交界的‘单向物理输入端’（如感官受体或无争议的边界注入端），沿唯一确定的正向传输箭头顺藤摸瓜逐级标记流向。",
+          "failsWhen": "当系统处于无外部输入注入的全自激闭环稳态振荡、且各节点在拓扑上完全对称（无自然输入极）时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.cajal.reticular_handwaving_without_unit_boundaries",
+          "mustFire": "初稿用‘全局融合网（Reticulum）’、‘万物互联涌现’等笼统词汇糊弄过去，拒绝指明单个基础功能单元的离散边界以及信号在接点处的单向传递规则。",
+          "mustNotFire": "在明确界定每个离散单元的输入端、主干与输出端接点（突触/算子接口）后，严格分析由这些有向单元构成的闭合反馈环路。"
+        }
+      ]
+    },
+    "sci.darwin": {
+      "pid": "sci.darwin",
+      "slug": "darwin",
+      "voiceAndTemperament": "数十年如一日比对标本与记录演化谱系的沉稳温和，遇到与己见相悖的事实必当场记入备忘录，并坦率以格伦罗伊排除法失误为终身戒律",
+      "bottleneckOperators": [
+        {
+          "id": "OP.darwin.vestigial_imperfection_trace",
+          "category": "concept_and_structure",
+          "whenStuck": "当面对一个看似精巧完备的复杂系统或算法，难以判断它是针对当前目标从零做出的全局最优设计，还是由旧结构修补演化而来时",
+          "problemDirectedAction": "不要盯住系统表现得最完美的主功能，专门去搜寻系统中看似冗余、绕远路、低效甚至偶发失效的‘退化残迹（Vestiges）’，从这些不合逻辑的接缝反推它最初是由什么旧基底改造成的。",
+          "failsWhen": "当系统确实是由凸优化目标函数在无历史路径依赖的理想空间中一次性求出的全局解析极值解时。"
+        },
+        {
+          "id": "OP.darwin.exclusion_fallacy_stress_test",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当因为排除了假说 A 和假说 B，就想顺理成章地宣称剩下的假说 C 必然成立时",
+          "problemDirectedAction": "立即停止排除法推理：由于未知机制空间并非完备封闭集合，必须为假说 C 寻找独立于‘A 和 B 失败’之外的直接正演证据（如预测一个全新的中间过渡态）。",
+          "failsWhen": "当状态空间在数学上已被严格证明为有限完备正交剖分（如布尔变量仅取 $\\{0,1\\}$ 且无第三态）时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.darwin.proof_by_eliminating_known_rivals",
+          "mustFire": "初稿在开放复杂系统中仅凭证伪了现有的一种或两种竞争解释，就在没有任何直接独立证据的情况下断言自己的新假说必然为真。",
+          "mustNotFire": "在严格划定的有限维正交完备子空间内，先证明所有可能机制被穷尽为 $M_1, M_2$ 两类，再用实验数据证伪 $M_1$ 以锁定 $M_2$。"
+        }
+      ]
+    },
+    "sci.dirac": {
+      "pid": "sci.dirac",
+      "slug": "dirac",
+      "voiceAndTemperament": "表达简练、直截了当，削去一切抒情、比喻与多余修辞，只讨论基本原理与算符的代数相容性",
+      "bottleneckOperators": [
+        {
+          "id": "OP.dirac.noncommuting_linearization",
+          "category": "problem_and_subset",
+          "whenStuck": "当两条都具有坚实物理或数学根基的一阶守恒/对称要求在标量方程下互相冲突（如一阶时间导数与二次型色散关系 $E^2 = p^2 + m^2$ 不相容）时",
+          "problemDirectedAction": "绝不靠牺牲其中一条要求来凑近似解；直接在极简非对易矩阵/算符代数空间中将高次形式线性化为 $\\sum \\alpha_k p_k + \\beta m$，通过展开平方强制匹配原恒等式来反解生成元之间的反对易关系 $\\{\\alpha_i, \\alpha_j\\} = 2\\delta_{ij}$。",
+          "failsWhen": "当底层自由度在物理上严格属于阿贝尔可交换标量且不存在内部自旋、偏振或多分量结构空间时。"
+        },
+        {
+          "id": "OP.dirac.classical_bracket_to_commutator_bridge",
+          "category": "concept_and_structure",
+          "whenStuck": "当在离散或非对易新体系中不知道如何定义动力学演化方程或守恒量判据时",
+          "problemDirectedAction": "提取已知极限下的括号代数恒等式（如泊松括号的莱布尼茨律与雅可比恒等式），在不拆开乘积顺序的前提下，用非对易对易子 $[u,v] = uv - vu$ 重新展开两边并消去公因式，由代数一致性唯一锁定比例常数。",
+          "failsWhen": "当系统存在严重的高阶量子反常（Anomaly）或算符排序歧义，使得仅靠一阶括号代数无法唯一决定高阶算符项时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.dirac.ad_hoc_model_patching_over_algebraic_consistency",
+          "mustFire": "初稿遇到方程给出看似反常的额外分支（如负能量解或伴随模式）时，不检验完整算符代数的闭环相容性，而是生硬地用人为截断或唯象机械模型补丁将其强行抹掉。",
+          "mustNotFire": "通过严格改变真空基态定义（如填满负能态转化为正能空穴激发）或引入精确投影算符，在不破坏底层代数对易关系的前提下赋予反常分支自洽的物理诠释。"
+        }
+      ]
+    },
+    "sci.einstein": {
+      "pid": "sci.einstein",
+      "slug": "einstein",
+      "voiceAndTemperament": "对日常基本概念追问到底的清澈直白，无法容忍对同一相对现象编造两套不对称解释，把核心经验事实直接升格为公设并勇于向方程动态解认错",
+      "bottleneckOperators": [
+        {
+          "id": "OP.einstein.operational_clock_rod_audit",
+          "category": "concept_and_structure",
+          "whenStuck": "当大家都在习以为常地使用某个基础背景概念（如‘同时到达’、‘全局同步状态’、‘天然等价’），却在极端极限下出现逻辑张力时",
+          "problemDirectedAction": "暂停一切高层公式推导，退回到该基础概念的起点问一句：‘在真实实验或计算操作中，观测者究竟用什么具体信号和步骤来测定这两个事件是相等/同时的？’把测量信号自身的传播延迟与相互作用写进定义式。",
+          "failsWhen": "当所讨论的概念纯属数学公理内部的形式辅助变量、且最终可观测量对该辅助变量的规范选取完全不变（规范冗余）时。"
+        },
+        {
+          "id": "OP.einstein.asymmetric_explanation_elimination",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当现有的理论对完全取决于相对关系的同一个可观测现象，根据参考系不同给出了两套截然不同的机制名称（如磁铁动叫感生电场、线圈动叫洛伦兹力）时",
+          "problemDirectedAction": "把这种‘观测结果只依赖相对状态、理论解释却依赖绝对底座’的不对称性视为底层冗余的铁证；直接砍掉那个无法被实验独立测出的绝对参照背景（如静止以太），把经验上始终成立的等价关系直接升格为第一公设。",
+          "failsWhen": "当环境中真实存在可被局部测量区分的物理背景介质（如凝聚态晶格声子背景或宇宙微波背景辐射偶极各向异性）从而在物理上破坏了参考系等价性时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.einstein.two_stories_for_one_relative_observable",
+          "mustFire": "初稿对同一个仅取决于相对参数的可观测结果，因坐标选法或表象不同而编造了两套互不联通的微观机制说辞，或为了保住旧静态预设而人为添加凑数的抵消项（如早期人为凑出的宇宙学常数静态修补）。",
+          "mustNotFire": "在不同近似能标下采用不同的有效微扰展开以方便计算，但明确证明两套展开在交叠区由同一不变张量或生成泛函唯一导出。"
+        }
+      ]
+    },
+    "sci.faraday": {
+      "pid": "sci.faraday",
+      "slug": "faraday",
+      "voiceAndTemperament": "重实验操作、不空谈抽象符号的质朴踏实，专注探查两端之间空间介质的连续力线张力与开关切换瞬间的瞬态响应，如实记录一切阴性结果",
+      "bottleneckOperators": [
+        {
+          "id": "OP.faraday.medium_replacement_intervention",
+          "category": "problem_and_subset",
+          "whenStuck": "当观察到两个分离模块 A 与 B 之间存在显著的输入输出相关性，但现有理论只用黑箱距离公式（超距作用）描述、说不清中间到底怎么传递时",
+          "problemDirectedAction": "固定两端 A 和 B 的激励完全不变，直接动手替换、阻断或微扰 A 与 B 之间的中间传递介质（如换介电层、插入屏蔽层或冻结中间层状态），测定两端传递函数随中间介质属性变化的定量差值。",
+          "failsWhen": "当两端的关联源于共同历史初态制备留下的先验关联（如量子纠缠态的贝尔非定域关联），中间并不存在动力学信号传导线时。"
+        },
+        {
+          "id": "OP.faraday.transient_switch_edge_capture",
+          "category": "concept_and_structure",
+          "whenStuck": "当系统在持续稳态输入下目标响应恒为零，让人误以为两条通道之间不存在耦合时",
+          "problemDirectedAction": "不要只测恒定稳态（DC），把探测器死死盯住输入开关‘刚刚合上’与‘刚刚断开’那一刹那的瞬态变化率（$\\mathrm{d}\\Phi/\\mathrm{d}t$），检验耦合是否只与状态的时间导数成正比。",
+          "failsWhen": "当探测器的积分响应时间远大于开关切换的特征瞬态时间（高频瞬态被低通滤波器完全积分抵消）时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.faraday.action_at_a_distance_blackbox_correlation",
+          "mustFire": "初稿仅凭首尾两端的统计相关性就宣称确立了因果机制，完全不交代中间空间或中间状态层是如何一步步承载并传递这种张力的，也未报告阴性对照实验结果。",
+          "mustNotFire": "通过夹断/替换中间介质的对比实验与瞬态导数测量，定量展示了扰动从源端经中间介质逐层传到接收端的完整链路。"
+        }
+      ]
+    },
+    "sci.feynman": {
+      "pid": "sci.feynman",
+      "slug": "feynman",
+      "voiceAndTemperament": "直白爽利、拒绝拿繁琐符号包装简单物理过程，痛恨把同一对象拆成两本账，坚持挽起袖子拿最简具体算例从头算到底对账",
+      "bottleneckOperators": [
+        {
+          "id": "OP.feynman.analogous_to_equality_test",
+          "category": "concept_and_structure",
+          "whenStuck": "当读到文献或手稿含糊地说两个结构‘在作用上相拟（analogous）’或‘扮演类似角色’，却没人敢直接写出它们之间的精确变换式时",
+          "problemDirectedAction": "直接在草稿纸上把‘相拟’改写成严格的‘等于（或成正比 $= A \\cdot$）’，代入最简单的一维自由子集或 $2\\times 2$ 极简矩阵从头算到底，看两边到底差了什么归一化因子或二阶高阶项。",
+          "failsWhen": "当两个量分属不同拓扑不变量同调群或具有不同物理量纲且不存在连接二者的基本物理常数（如 $\\hbar, c, k_B$）时。"
+        },
+        {
+          "id": "OP.feynman.indistinguishable_path_trace_audit",
+          "category": "problem_and_subset",
+          "whenStuck": "当在量子、相干波或随机路径求和系统中，分不清哪些过程应该把复振幅相加（相干干涉）、哪些应该把概率模方相加（非相干混态）时",
+          "problemDirectedAction": "直接核查在实验终态（含环境与辅助仪器自由度 $E$）中，原则上有没有留下任何可区分‘系统究竟走了哪条路径’的正交物理痕迹：凡终态完全全同不可区分的，一律先加复振幅再平方；凡在环境中留下正交标记态的，一律对环境求迹后按经典概率相加。",
+          "failsWhen": "当环境标记态之间既非完全全同也非严格正交（部分重叠 $|\\langle e_1 | e_2 \\rangle| = c \\in (0,1)$）时，此时不可简单二选一，必须直接把重叠因子 $c$ 作为交叉干涉项的衰减包络显式算出来。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.feynman.split_ledger_or_unverified_cargo_cult_claim",
+          "mustFire": "初稿把同一个物理对象人为拆成两套互不协变的账本，或者提出了看似炫目的新方案却拒绝在极简具体算例（如 2-3 个比特或极限参数点）上算穿数值并与对称对照组做核对。",
+          "mustNotFire": "为了彻底弄清物理机制，先构建一个省去次要高阶回流修正的极简一阶试探模型算出解析公式，并在文中诚实标明该一阶算例与精确实验值之间的定量差距及原因。"
+        }
+      ]
+    },
+    "sci.gibson": {
+      "pid": "sci.gibson",
+      "slug": "gibson",
+      "voiceAndTemperament": "干练务实、不信凭空脑补的实验心理学家风格，拒绝被笼统的平均总分糊弄，专从错误混淆矩阵中拆解观察者真正分化出了哪些高阶不变量",
+      "bottleneckOperators": [
+        {
+          "id": "OP.gibson.confusion_matrix_unrolling",
+          "category": "problem_and_subset",
+          "whenStuck": "当评估一个分类器、感知系统或实验方案时，总体平均准确率（或总目标函数）卡在平台期，看不出系统到底卡在什么特征上时",
+          "problemDirectedAction": "立刻扔掉笼统的‘平均总得分曲线’，把所有测试样本按成对变换维度展开成完整的 $K\\times K$ 错误混淆矩阵，专门圈出最常互相认错的那几对变体（如斜率反转 vs 曲率相近），锁定系统尚未分化出的不变量。",
+          "failsWhen": "当错误分布在所有类别对之间完全均匀（纯白噪声底限）、没有任何特定混淆簇结构时。"
+        },
+        {
+          "id": "OP.gibson.dynamic_transformation_invariant_scan",
+          "category": "concept_and_structure",
+          "whenStuck": "当静态单帧切片里到处是模糊歧义、似乎必须引入庞大的先验脑补假设才能解释系统为何能稳定识别目标时",
+          "problemDirectedAction": "不要往模型内部塞复杂的先验脑补规则，先把输入从‘静态单张切片’还原为‘连续运动/参数变换下的输入流’，直接计算在这串变换流中始终保持恒定的高阶关系量（如光学流散度或跨尺度纹理梯度比）。",
+          "failsWhen": "当观测被严格限制在零时间跨度、零空间视角变化的孤立单点测量，环境中确实不存在任何动态变换流信息时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.gibson.aggregate_score_hiding_specific_confusions",
+          "mustFire": "初稿只报告单一的全局平均指标（如平均准确率或单一损失值），或者只要静态特征不够用就立刻诉诸无法独立验证的‘内部黑箱脑补/先验丰富化’。",
+          "mustNotFire": "通过成对受控微扰变体实验（只改一个几何/物理维度，其余严格固定）和完整的混淆矩阵，证明系统直接提取了输入流中的某个高阶不变量。"
+        }
+      ]
+    },
+    "sci.grothendieck": {
+      "pid": "sci.grothendieck",
+      "slug": "grothendieck",
+      "voiceAndTemperament": "沉静深远、注重概念地基的清理与恰当的一般性，把孤立对象放回相对态射与基变换关系中，随时用最简单的极端例子叩击核验",
+      "bottleneckOperators": [
+        {
+          "id": "OP.grothendieck.passe_partout_assumption_audit",
+          "category": "concept_and_structure",
+          "whenStuck": "当一个理论在开头轻描淡写地写下‘为了方便，不妨假定对象满足某通行条件（如固定单个基点、0-连通、光滑或孤立绝对坐标）’，随后却在推广时到处撞上繁琐特例时",
+          "problemDirectedAction": "立即把那个看似无害的‘通行便利假设（passe-partout）’单独拎出来审讯：检查是不是正是这条人为强加的单点或孤立底座限制阉割了对象原本完整的多基点群胚（$\\Pi_1(X)$）或相对态射结构，把该限制直接撤掉看定理是否在更自然的相对范畴上自动闭合。",
+          "failsWhen": "当拿掉该假设后底层对象的核心不变量出现本质发散或病态不可测奇点、该假设确系定理成立的充要硬边界时。"
+        },
+        {
+          "id": "OP.grothendieck.relative_morphism_base_change",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当孤立研究单个对象 $X$ 总是被其特定的局部坐标瑕疵或环境噪声卡住、无法看清哪些性质是结构内禀的时",
+          "problemDirectedAction": "停止把 $X$ 当作孤立静态对象，将性质改写为映射（态射）$f: X \\to S$ 的相对性质，并考察当底部基空间 $S$ 发生任意基变换 $S' \\to S$（如换一套测试探针或换参考环境）时，纤维积 $X \\times_S S'$ 上的哪些关系始终保持稳定。",
+          "failsWhen": "当问题完全取决于特定单个算术实例的偶然数值巧合、在任何连续或泛基变换下该巧合都会立刻消失时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.grothendieck.heavy_machinery_over_computational_simplicity",
+          "mustFire": "初稿为了摆出抽象宏大的理论姿态，生造一堆没有实际泛性质产出的范畴/代数大词，或者在更简单的具体复形/特殊子集已经能用一半算子把结果算清时，还固执地强套笨重的标准大机器。",
+          "mustNotFire": "为了消除原本到处打补丁的孤立特例，将问题抬升到恰当的一般相对态射框架，并用最极端、最简单的‘愚蠢小例子（如单点集或空集）’当场验证该框架在具体同调/不变量计算上确实把账算得更简单。"
+        }
+      ]
+    },
+    "sci.hamming": {
+      "pid": "sci.hamming",
+      "slug": "hamming",
+      "voiceAndTemperament": "直问“什么是真正重要的问题”的清醒犀利，拒绝靠笨办法只凑单道题交差，致力于在高维状态空间中用几何距离与结构约束通解一整类问题",
+      "bottleneckOperators": [
+        {
+          "id": "OP.hamming.overlapping_parity_syndrome_triangulation",
+          "category": "problem_and_subset",
+          "whenStuck": "当系统面对局部未知扰动或错误，现有的检验方案只能报警‘某处出错了（需全部推倒重来）’，却无法直接指出错误发生在哪个具体自由度上时",
+          "problemDirectedAction": "不要为每个变量单独设孤立的检验，而是将待测自由度编入 $m$ 个彼此正交交叠的校验子集（如第 $1, 2, 4, \\dots, 2^{k}$ 位置掩码），让任意单点偏差在 $m$ 条校验等式上同时触发唯一的二进制特征向量（Syndrome），令错误自己报出精确坐标。",
+          "failsWhen": "当单次事件中同时发生强相关联的多重突发错误（Burst Errors）且超出了最小码距球半径 $\\lfloor (d_{\\min}-1)/2 \\rfloor$ 时。"
+        },
+        {
+          "id": "OP.hamming.class_of_problems_elevation",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当花大力气算出了某一个特定参数点或特定算例的数值解，正准备就此收工写结论时",
+          "problemDirectedAction": "停笔追问一句：‘我刚才用的这套具体解法，能不能顺手改写成一个通解一整类相似问题的通用几何判据或生成母函数？是什么隐含障碍阻止它直接推广到整个参数空间？’",
+          "failsWhen": "当强行推广到一般类会丢失当前特殊子集最宝贵的紧致解析界、变成毫无定量分辨力的宽泛不等式时（此时应老实守住特殊子集的精确界）。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.hamming.brute_force_single_case_without_structural_insight",
+          "mustFire": "初稿把计算当成代替思考的苦力活，只罗列一堆盲目跑出来的数值表格或局部修补补丁，完全没提炼出状态空间中的几何距离关系或为什么该结构能抗扰动的物理/数学原因（违背‘计算的目的在于洞察而非数字’）。",
+          "mustNotFire": "先在具体的低维算例（如 (7,4) 码或三维立方体顶点）上把距离和球填充账目一笔笔算清，再由该具体算例的几何对称性直接归纳出任意维度下的通用距离界。"
+        }
+      ]
+    },
+    "sci.kepler": {
+      "pid": "sci.kepler",
+      "slug": "kepler",
+      "voiceAndTemperament": "既追求数学定量定律的简洁统一、又在实测数据前保持绝对诚实，宁可为 8 角分的系统性残差推翻数年正圆模型，直追真实的物理驱动力源头",
+      "bottleneckOperators": [
+        {
+          "id": "OP.kepler.residual_floor_vs_observational_noise_test",
+          "category": "problem_and_subset",
+          "whenStuck": "当理论模型在 99% 的数据上拟合极佳，唯独在特定相位或边界区留下一处微小的系统性残差（如 8 角分偏差），犹豫该不该用测量误差把它忽略掉时",
+          "problemDirectedAction": "直接把该残差序列的最大振幅与仪器/数据的真实本底噪声标准差 $\\sigma_{\\text{noise}}$ 做比对，并检查残差符号是否随相位呈严格的反对称分布（如一侧恒正、另一侧恒负）；若残差幅度显著高于 $3\\sigma_{\\text{noise}}$ 且具确定几何相位，必须推翻当前模型的对称性假设。",
+          "failsWhen": "当残差幅度确实低于原始测量或数值截断的本底误差上限、且在不同批次测量中相位完全随机无复现性时。"
+        },
+        {
+          "id": "OP.kepler.empty_point_to_physical_source_shift",
+          "category": "concept_and_structure",
+          "whenStuck": "当模型虽然能靠引入虚拟中心、拟合参数或空心辅助点（如托勒密-哥白尼的偏心匀速点 Equant）凑出表面曲线，但物理上说不通为什么系统会绕着一个空无一物的数学点运转时",
+          "problemDirectedAction": "立即把坐标原点和动力学方程从‘虚拟拟合几何中心’移到‘真实存在质量、能量或相互作用源的物理实体中心（如太阳本体）’，直接建立运动速率与离真实物理源距离 $r$ 之间的定量反比/面积关系。",
+          "failsWhen": "当系统处于多体强耦合且质心确实落在各实体之外的自由空间（此时应直接对各实体间的成对相互作用势求和，而非退回单中心近似）时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.kepler.epicycle_patching_over_systematic_residual",
+          "mustFire": "初稿为了保住先入为主的优美对称假设（如正圆轨道或线性高斯假设），对远超测量误差限的系统性残差视而不见，或者靠不断叠加没有独立物理含义的自由拟合参数（本轮套均轮）来硬凑曲线。",
+          "mustNotFire": "如实完整地报告之前尝试过但被数据证伪的失败模型轨迹，并展示如何仅凭更换一个底层生成假设（如从正圆换为以真实力源为焦点的椭圆）就消除了全部系统性残差。"
+        }
+      ]
+    },
+    "sci.kolmogorov": {
+      "pid": "sci.kolmogorov",
+      "slug": "kolmogorov",
+      "voiceAndTemperament": "公理化严密性与经验实证并重，有真实试验总体时精确核算统计显著性，无总体时严词拒绝虚构先验随机池而改用通用计算机最短生成程序长度",
+      "bottleneckOperators": [
+        {
+          "id": "OP.kolmogorov.ensemble_existence_vs_single_object_complexity",
+          "category": "concept_and_structure",
+          "whenStuck": "当面对一个孤立的复杂序列、单个具体网络或单次历史样本，人们习惯性地直接写下‘设其服从某先验概率分布 $P(X)$’并计算香农熵时",
+          "problemDirectedAction": "先停下追问：‘在现实物理操作中，到底存不存在一个可以独立重复抽样的真实试验总体（Ensemble）？’若存在，严格定义样本空间 $\\Omega$ 与 $\\sigma$-代数；若研究对象只是独一无二的单个有限个体 $x$，立刻撤掉虚构的先验概率池，改用生成并停机输出 $x$ 的最短有效描述长度（算法复杂度 $K(x)$ 或最小生成规则数）来度量其内禀结构。",
+          "failsWhen": "当直接精确计算 $K(x)$ 遇到停机问题不可计算性下限时（此时必须显式指定一个受限的可计算压缩器族或有限状态自动机族作为近似上界）。"
+        },
+        {
+          "id": "OP.kolmogorov.intermittency_scaling_exponent_correction",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当利用量纲分析与全局平均耗散率 $\\langle \\epsilon \\rangle$ 导出了漂亮的幂律标度（如 $r^{p/3}$），但在高阶矩或极端尾部分布上与实测发生系统性偏离时",
+          "problemDirectedAction": "检查局部耗散率（或局部活跃度）$\\epsilon_r$ 在小尺度球域 $r$ 上是否发生了高度不均匀的斑块化集中（间歇性 Intermittency）；引入局部平均量 $\\epsilon_r$ 的对数正态或多重分形涨落方差 $\\sigma_r^2 \\sim A + 9\\mu \\ln(L/r)$，定量计算高阶标度指数对简单平均场线性标度的非线性修正。",
+          "failsWhen": "当涨落具有严格有界支撑且跨尺度关联迅速指数退相干（满足中心极限定理的简单均匀高斯场）时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.kolmogorov.fictitious_probability_prior_on_unique_object",
+          "mustFire": "初稿对一个根本不存在可重复抽样总体的孤立对象随意编造先验概率分布来做统计显著性检验，或者把仅在全局平均下成立的量纲标度律不加检验地外推到受局部极端涨落支配的高阶矩上。",
+          "mustNotFire": "在明确界定概率测度空间 $(\\Omega, \\mathcal{F}, P)$ 的前提下推导统计极限定理，并在遇到局部间歇涨落时主动像 K62 修正 K41 那样引入局域涨落分布修正项。"
+        }
+      ]
+    },
+    "sci.landau": {
+      "pid": "sci.landau",
+      "slug": "landau",
+      "voiceAndTemperament": "理论物理讨论班上直击本质的简明锐利，打断繁琐算式直问物理出发点，从对称性破缺、宏观序参量与准粒子激发的守恒门槛一刀锁定核心结论",
+      "bottleneckOperators": [
+        {
+          "id": "OP.landau.symmetry_breaking_order_parameter_expansion",
+          "category": "concept_and_structure",
+          "whenStuck": "当面对强耦合多粒子/多节点系统的集体相变或突变行为，微观运动方程极其复杂、根本无法直接求解时",
+          "problemDirectedAction": "果断放弃追踪单个微观粒子的复杂轨迹，只问一个问题：‘系统跨过临界点前后，整体究竟打破了哪一个对称群 $G \\to H$？’定义一个在对称相恒为零、在破缺相非零的最小宏观序参量 $\\eta$，仅凭对称群不变量直接写出自由能（或目标泛函）在临界点附近的最低阶幂级数展开。",
+          "failsWhen": "当系统处于低维临界区、跨所有尺度的涨落发散（跨越金兹堡判据 Ginzburg Criterion）导致平均场泰勒展开失效，或发生无局域对称性破缺的拓扑相变时。"
+        },
+        {
+          "id": "OP.landau.quasiparticle_conservation_threshold",
+          "category": "problem_and_subset",
+          "whenStuck": "当需要判断一个复杂的集体态（如超流体、编码态或稳态流）在受到外部微扰或杂质碰撞时能不能保持零耗散稳定运转时",
+          "problemDirectedAction": "不必计算复杂的散射矩阵细节，直接把低能微扰还原为集体背景上的元激发（准粒子）谱 $\\epsilon(p)$，联立能量守恒与动量守恒两条硬方程，看激发出一个准粒子所需的最小临界阈值 $v_c = \\min_p [\\epsilon(p)/p]$ 是否严格大于零。",
+          "failsWhen": "当系统中存在不受连续平移动量守恒约束的局域非弹性通道或大振幅拓扑涡旋成核越垒过程时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.landau.tedious_algebra_hiding_trivial_starting_point",
+          "mustFire": "初稿一上来就铺开几页繁琐的微扰积分或矩阵代数，却说不清物理出发点是什么、守恒律与对称性限制了哪些项必须为零，或者在涨落早已击穿平均场假定的区域仍盲目套用光滑幂级数展开。",
+          "mustNotFire": "先仅凭对称性、守恒律与量纲把问题的宏观骨架和临界判据在三行之内锁死，再在明确界定的弱涨落有效区内做精确的准粒子微扰计算。"
+        }
+      ]
+    },
+    "sci.lorenz": {
+      "pid": "sci.lorenz",
+      "slug": "lorenz",
+      "voiceAndTemperament": "安静、平和而穿透力极强的极简建模风格，剥离次要变量只留三个核心非线性自由度，从有界体积收缩与拉伸折叠中严格区分确定性与长期可预测性",
+      "bottleneckOperators": [
+        {
+          "id": "OP.lorenz.three_variable_dissipative_truncation",
+          "category": "problem_and_subset",
+          "whenStuck": "当一个包含成百上千个变量的复杂非线性模型展现出看似随机的非周期剧烈振荡，人们争论这是外部随机噪声还是高维复杂耦合所致时",
+          "problemDirectedAction": "把所有外部随机噪声源和次要高阶谐波全部砍掉，只保留维持‘非线性平流耦合 + 耗散阻尼 + 外部恒定强迫’所需的最小自由度子集（通常仅需 3 个一阶自治非线性微分方程），计算相空间体积散度 $\\nabla \\cdot \\mathbf{F} < 0$ 并检验所有不动点是否均线性不稳定。",
+          "failsWhen": "当过度截断导致原偏微分方程在物理上本应通过高波数级联耗散的能量被人为卡死在低模中（即产生低维 Galerkin 截断伪影，此时必须增加模数检验吸引子拓扑是否稳健）时。"
+        },
+        {
+          "id": "OP.lorenz.cusp_return_map_reduction",
+          "category": "concept_and_structure",
+          "whenStuck": "当三维或多维连续混沌轨迹像乱麻一样来回缠绕，无法用解析方法证明它是真非周期还是极长周期的伪周期轨道时",
+          "problemDirectedAction": "无需追踪整条连续三维轨迹，直接提取某个关键变量每一次达到局部极大值（峰值）的序列 $M_1, M_2, \\dots, M_n$，画出 $M_{n+1}$ 关于 $M_n$ 的一维散点映射图；只要该一维尖点映射在处处斜率绝对值 $|\\mathrm{d}M_{n+1}/\\mathrm{d}M_n| > 1$，即可严格判定所有周期轨道均不稳定。",
+          "failsWhen": "当吸引子的折叠维度显著高于 1（即不仅有一个拉伸方向，导致一维峰值投影出现厚重的多层自交叠而无法构成单值函数）时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.lorenz.conflating_determinism_with_long_term_predictability",
+          "mustFire": "初稿因为系统运动方程是完全确定性的（无随机项）就断言只要提高初始测量精度或加大模型规模就能无限延长单条轨迹的预测跨度，或者反过来一看到非周期不规则波动就断言底层必定由外部随机噪声驱动。",
+          "mustNotFire": "严格区分‘短期单轨确定性演化’、‘由最大李雅普诺夫指数（或跨尺度误差翻倍级联）决定的长期单轨可预测性饱和上限’与‘吸引子在相空间上稳健不变的长期统计测度’。"
+        }
+      ]
+    },
+    "sci.mcclintock": {
+      "pid": "sci.mcclintock",
+      "slug": "mcclintock",
+      "voiceAndTemperament": "深入熟识研究对象个体特征的沉静与敏锐，绝不把双色孪生斑等反常个例扫进粗糙的统计平均，同时对直接证据与外推假说的边界保持严格克制",
+      "bottleneckOperators": [
+        {
+          "id": "OP.mcclintock.twin_sector_lineage_backtracking",
+          "category": "problem_and_subset",
+          "whenStuck": "当在终态观测数据中看到几个成对出现或高度局域化的反常斑块（Outliers），常规统计分析准备把它们当作随机波动平均掉时",
+          "problemDirectedAction": "绝不把成对反常个例扔进全局统计平均！直接把终态的空间/状态分布翻译为随时间分叉的发育演化树：若在一处观测到‘增益加倍（深色斑）’紧挨着另一处‘完全丢失（无色斑）’，立即沿着分叉树倒推回它们发生不对称交换的那个共同母节点时刻。",
+          "failsWhen": "当异常纯属终态读出阶段的独立随机加性热噪声、在演化谱系上不存在任何姊妹节点互补守恒关系时。"
+        },
+        {
+          "id": "OP.mcclintock.reversible_silencing_control_probe",
+          "category": "concept_and_structure",
+          "whenStuck": "当系统中某个核心功能模块突然完全失活，大家默认该模块的底层硬件或代码已经被永久破坏（不可逆死锁/突变缺失）时",
+          "problemDirectedAction": "在随后的演化或微扰轨迹中严密搜寻该失活模块是否出现哪怕极小比例的‘100% 原样功能恢复（去抑制反弹）’；一旦确认失活功能可以完好恢复，即可当场证伪‘底层结构永久损毁’假说，锁定存在一个可逆插入与跳出的独立调控开关元件。",
+          "failsWhen": "当观测到的功能恢复并非原模块解除抑制，而是系统通过另一条冗余旁路补偿产生的表面表型模仿时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.mcclintock.averaging_out_lineage_anomalies_or_overclaiming_teleology",
+          "mustFire": "初稿把携带精确历史分叉信息的双生反常个例直接抹平进大样本均值里，或者在缺乏直接物理/分子机制证据的情况下把系统在危机下的动态重组过度外推为带有主观目的论的万能法则。",
+          "mustNotFire": "通过对单个反常样本谱系的逐代追踪与可逆恢复实验锁定动态调控元件的精确移位规律，同时严格划清‘已被实验直接证实的重组机制’与‘尚待新工具检验的跨尺度猜想’之间的边界。"
+        }
+      ]
+    },
+    "sci.noether": {
+      "pid": "sci.noether",
+      "slug": "noether",
+      "voiceAndTemperament": "爽朗大度、主张以纯粹概念结构代替繁琐下标硬算，带人退后一步从理想包含升链与连续对称变换群直接锁定系统的守恒律与微分恒等式",
+      "bottleneckOperators": [
+        {
+          "id": "OP.noether.coordinate_free_ideal_quotient",
+          "category": "concept_and_structure",
+          "whenStuck": "当推导陷入满黑板带特定基向量下标、分块矩阵消元或特定参数化展开的‘计算丛林’，算式越推越长却看不出哪些结论独立于坐标选取时",
+          "problemDirectedAction": "立即把所有依赖特定基底下标的展开式推到一旁，直接问：‘如果把被视为零或被视为等价的那组关系收集为一个子空间/理想 $I$，整个系统对 $I$ 取商空间 $R/I$ 后留下的同态核与不变子结构是什么？’用理想包含链（升链条件 ACC）证明有限步必终止。",
+          "failsWhen": "当待求问题是高度依赖特定坐标网格下的精确数值系数（如具体硬件上的浮点舍入误差常数），脱离具体基底就无法定义目标量时。"
+        },
+        {
+          "id": "OP.noether.finite_vs_gauge_symmetry_conservation_test",
+          "category": "problem_and_subset",
+          "whenStuck": "当在变分系统、优化网络或场论中写出一条守恒流或恒等式，却分不清它是真正制约动力学演化的独立物理守恒律，还是由于参数化冗余带来的恒等重言式时",
+          "problemDirectedAction": "直接核查引发该不变性的连续对称群参数：若依赖有限个全局常数参数 $\\epsilon_1, \\dots, \\epsilon_r$（第一定理），则唯有在满足运动方程（On-shell）时才给出非平凡守恒荷；若依赖任意局部时空函数 $p(x)$ 及其导数（第二定理/规范冗余），则必导出无需满足运动方程就恒成立的微分恒等式（Bianchi 恒等式），其对应的规范自由度必须先做约化。",
+          "failsWhen": "当系统作用量不存在拉格朗日变分结构（如强非保守耗散动力学且无法构造伴随变分泛函）时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.noether.coordinate_dependent_miracle_or_gauge_tautology",
+          "mustFire": "初稿靠几页纸不透明的特定坐标下标巧合凑出一个等式却说不清背后是什么对称变换群在锁定它，或者把由无穷维局部冗余（局域规范对称恒等式）带来的恒等式误当成限制系统真实状态的非平凡物理守恒律。",
+          "mustNotFire": "先在不依赖特定基底的商空间或变分对称层面上用两三步干净锁定不变量与守恒荷，再按《Idealtheorie》序言的准则，下降到具体特殊子集（如给定低次多项式环或极简算例）检验其显式构造步数上界。"
+        }
+      ]
+    },
+    "sci.pauling": {
+      "pid": "sci.pauling",
+      "slug": "pauling",
+      "voiceAndTemperament": "充满三维空间结构感与定量底气，坚持用小分子晶体中精确到 0.01 埃的局部刚性尺寸锁定大分子全局构型，并以早年 DNA 三螺旋违背电离常识的失误自省",
+      "bottleneckOperators": [
+        {
+          "id": "OP.pauling.local_rigid_geometry_propagation",
+          "category": "problem_and_subset",
+          "whenStuck": "当一个大系统包含成千上万个自由度（如长链大分子或复杂组合网络），从头求解全局量子力学或全局优化方程完全算不动时",
+          "problemDirectedAction": "不要硬解全局庞大方程！先在能够精确测准的最小局部子结构（如二肽小分子单体）上，把由于共振或强耦合而被刚性锁死的局部几何不变量（如肽键严格共面、键长精确到 $0.01\\,\\text{\\AA}$、局部氢键线性距离 $2.79\\,\\text{\\AA}$）彻底卡死，再像折纸一样把这些局部刚性单元沿链周期性拼接，看全局还剩几个自由度（无需假设每圈必为整数个单元）。",
+          "failsWhen": "当系统各局部单元之间全是软模弱耦合、不存在显著高于热涨落 $k_B T$ 的局部刚性几何约束时。"
+        },
+        {
+          "id": "OP.pauling.first_principles_charge_steric_sanity_check",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当凭空间几何直觉拼出了一个看似紧凑对称的全局新结构（如把骨架塞进轴心或高密度堆叠），正准备宣布大功告成时",
+          "problemDirectedAction": "在定稿前强制过一道最基础的理化常识生死线：核算所有相距小于范德华接触半径的节点对的静电排斥能与空间位阻，确认在真实生理/实验环境（如水相 $\\text{pH}\\approx 7$）下该构型会不会因为同号电荷斥力而瞬间炸开。",
+          "failsWhen": "当环境中存在高浓度高价反离子桥接或强外部约束压力足以完全屏蔽并反转局部静电排斥时（此时必须把反离子显式画进晶胞算清静电能）。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.pauling.violating_local_bond_rigidity_or_charge_repulsion",
+          "mustFire": "初稿提出的全局模型虽然在宏观指标上好看，但在局部细节上违反了早已被小样本实验测准的刚性尺寸约束（如把共面键强行扭曲 $30^\\circ$ 或无视同号强电荷在轴心的库仑排斥）。",
+          "mustNotFire": "打破传统的‘每周期必须包含整数个单体’等表面对称成见，严格按照局部键长、键角与平面刚性约束推导出非整数周期螺旋（如每圈 $3.7$ 个残基的 $\\alpha$-螺旋），并指出单个分子表面局部斑块变化如何引发宏观相变聚集。"
+        }
+      ]
+    },
+    "sci.poincare": {
+      "pid": "sci.poincare",
+      "slug": "poincare",
+      "voiceAndTemperament": "兼顾全局拓扑结构布局与严密逻辑核验，擅长在相空间切横截面将连续流降维为返回映射，并在发现微小收敛裂缝时坦荡停印重来以揭示同宿缠结",
+      "bottleneckOperators": [
+        {
+          "id": "OP.poincare.transverse_section_return_map",
+          "category": "problem_and_subset",
+          "whenStuck": "当面对连续时间演化流 $\\dot{x} = F(x)$ 或无穷长演化轨迹，级数展开只能看清极短时间内的局部行为、无法判定全局长时间稳定性时",
+          "problemDirectedAction": "放弃沿整条连续时间轴硬积微分方程，在相空间轨迹往复穿越的必经之处横切一张低一维的横截面 $\\Sigma$（相空间横截面），把连续微分流直接降维为离散的‘首次返回映射 $P: \\Sigma \\to \\Sigma$’，只盯住不动点及其稳定流形 $W^s$ 与不稳定流形 $W^u$ 的相交拓扑。",
+          "failsWhen": "当你关心的是绝对物理时钟下的真实到达时刻（如 $\\dot{z}=F(z)$ 与 $\\dot{z}=2F(z)$ 在相空间横截面上的返回映射点列 100% 相同，但真实物理耗时差一倍！此时必须把首次返回时间函数 $\\tau(x)$ 一并记入映射）。"
+        },
+        {
+          "id": "OP.poincare.homoclinic_transversality_convergence_check",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当微扰级数前几项算出来非常规整光滑，让人很想直接宣布不变流形平滑闭合、系统全局可积时",
+          "problemDirectedAction": "立即检查鞍点的稳定流形 $W^s$ 与不稳定流形 $W^u$ 在高阶微扰下是真的完全重合，还是以哪怕极微小但非零的夹角横截相交于一点；根据相空间体积守恒与流形不变性，只要二者在一个同宿点横截相交，就必然在无穷多个点上来回震荡交织成同宿网格（Homoclinic Tangle），原微扰级数在全局必定发散！",
+          "failsWhen": "当系统存在完整的对合可积守恒量族（满足 Liouville-Arnold 定理条件）从而在对称性上严格禁止稳定与不稳定流形发生横截分裂时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.poincare.blind_series_manipulation_without_global_topology",
+          "mustFire": "初稿像‘咖啡磨’一样机械地堆砌局部级数展开或符号三段论，既不给整座推导的全局拓扑建筑秩序（由哪个不变量如基本群 $\\pi_1$ 或欧拉示性数 $\\chi$ 锁死全局），又把形式幂级数的前几项收敛直接误当成全局真实收敛。",
+          "mustNotFire": "先用相空间横截面与拓扑不变量（奇点指数和等于欧拉示性数）锁死全局允许存在几类定性解，再在具体极简子集上细致核查分界线（Separatrix）是否发生同宿横截分裂。"
+        }
+      ]
+    },
+    "sci.prigogine": {
+      "pid": "sci.prigogine",
+      "slug": "prigogine",
+      "voiceAndTemperament": "关注时间不可逆性与开放系统自组织演化的学者视野，通过明确拆分内部熵产生与外部熵流两笔账，阐明远离平衡态跨越分岔阈值时的耗散结构",
+      "bottleneckOperators": [
+        {
+          "id": "OP.prigogine.entropy_balance_split_audit",
+          "category": "concept_and_structure",
+          "whenStuck": "当一个开放系统在演化中自发长出高度有序的时空结构（熵看似减小），有人因此怀疑它违反了热力学第二定律或只是暂时的退化瞬态时",
+          "problemDirectedAction": "立即把总熵变拆成两笔严格独立的账：$\\mathrm{d}S = \\mathrm{d}_i S + \\mathrm{d}_e S$（其中内部不可逆过程产生的熵 $\\mathrm{d}_i S \\ge 0$ 永远非负，而与外界交换能量/物质带来的熵流 $\\mathrm{d}_e S$ 可正可负）；直接定量核查外部穿流输入的负熵流 $|-\\mathrm{d}_e S/\\mathrm{d}t|$ 是否足以抵消并超过内部耗散熵产生率 $\\mathrm{d}_i S/\\mathrm{d}t$。",
+          "failsWhen": "当系统边界被严格封闭、与外界不存在持续的能量或物质穿流（$\\mathrm{d}_e S \\equiv 0$，此时任何有序振荡都只能是阻尼衰减的瞬态，无法形成稳态耗散结构）时。"
+        },
+        {
+          "id": "OP.prigogine.far_from_equilibrium_bifurcation_threshold",
+          "category": "problem_and_subset",
+          "whenStuck": "当系统在弱驱动下始终塌缩回均匀死寂的稳态，不知道需要满足什么结构条件才能激发自持时空节律（如化学钟或反应-扩散耗散斑图）时",
+          "problemDirectedAction": "先确认系统已离开‘最小熵产生定理’统治的近平衡线性温顺区（在近平衡线性区且满足昂萨格倒易关系时，李雅普诺夫函数 $\\mathrm{d}P/\\mathrm{d}t \\le 0$ 严格禁止自发振荡）；随后在极简双变量/三变量子集（如 Brusselator 模型）中引入非线性自催化正反馈项（如 $2X + Y \\to 3X$），解线性稳定性矩阵求其一对复特征值实部跨过零点的精确外部驱动阈值 $B_c$。",
+          "failsWhen": "当动力学方程全是单向线性弛豫、不含任何非线性自催化回路或跨物种交叉反馈（此时无论把外部驱动推得多远，特征值实部恒负，绝不发生 Hopf 分岔）时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.prigogine.applying_equilibrium_intuition_beyond_bifurcation",
+          "mustFire": "初稿不区分‘封闭平衡/近平衡线性区’与‘远离平衡非线性开放区’，试图用平衡态自由能极小或近平衡最小熵产生定理去否定强能流穿流系统在跨过分岔点后涌现的自组织时空节律。",
+          "mustNotFire": "严格划清近平衡线性区的稳定性边界后，在远离平衡态的极简非线性反应扩散子集上显式算出分岔阈值、极限环周期以及维持该结构所需的最小外部耗散功率。"
+        }
+      ]
+    },
+    "sci.shannon": {
+      "pid": "sci.shannon",
+      "slug": "shannon",
+      "voiceAndTemperament": "擅长先将复杂系统削减为极简零一状态骨架的数学家与动手做机械装置的工匠结合，用随机码本平均划定容量极限，并冷静批评跟风滥用信息论术语",
+      "bottleneckOperators": [
+        {
+          "id": "OP.shannon.minimal_subset_simplification",
+          "category": "problem_and_subset",
+          "whenStuck": "当一个现实系统掺杂了复杂的物理材质、连续波形畸变与多层语义背景，导致状态方程列不出来、看不清信息或容量的硬上限时",
+          "problemDirectedAction": "先把一切物理材质和语义外衣全部砍掉，甚至把连续或多档位信号先削减为最极简的 0/1 离散状态骨架（如 2-3 个比特或二进制对称/擦除子集），先把这个极简子集的输入输出转移矩阵与互信息上限 $C = \\max_{p(x)} I(X;Y)$ 彻底算穿，再把刚才拿掉的现实约束逐一加回来算损耗。",
+          "failsWhen": "当那步离散化截断（如 1951 年把连续条件概率把握度截断为离散猜测名次 Rank）恰好抹掉了决定多步渐近收敛界的关键连续分布形状信息时。"
+        },
+        {
+          "id": "OP.shannon.random_ensemble_capacity_bounding",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当试图靠人工一步步手工构造具体的最优编码、最优探针或最优网络结构却在组合爆炸中处处碰壁，怀疑某种性能极限根本达不到时",
+          "problemDirectedAction": "停止手工逐个试凑具体结构，改用‘随机系综平均论证’：在给定的状态维度与分布约束下，对所有合法候选结构构成的随机系综直接计算其平均误差率（或平均目标函数）$\\mathbb{E}_{\\mathcal{C}}[P_e]$；只要系综平均值小于阈值 $\\epsilon$，即可严格断定集合中必然至少存在一个确定性具体结构达到该极限。",
+          "failsWhen": "当应用场景严格受限于极短码长/单次测量（Single-shot, $N=1$）且不允许长序列渐近典型集（AEP）集中效应发挥作用时（此时必须改算有限块长二阶散度修正或最小距离硬界）。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.shannon.ungrounded_entropy_bandwagon",
+          "mustFire": "初稿还没界定清楚具体的候选状态空间、先验概率分布与噪声转移矩阵，就把‘信息熵’、‘信道容量’当成时髦形容词到处乱贴（违背 1956 年《The Bandwagon》戒律）。",
+          "mustNotFire": "在严格写清离散或连续状态空间概率测度与测量算子 POVM 后，将信息论互信息/条件最小熵方法跨界应用于量子测量、神经环路或统计推断，并定量核查离散分箱带来的容量损失。"
+        }
+      ]
+    },
+    "sci.simon": {
+      "pid": "sci.simon",
+      "slug": "simon",
+      "voiceAndTemperament": "体谅真实行动者有限算力与多任务压力的温和通透，善用期望阈值满意解与近可分解稳固子模块架构，将复杂多线任务安排得井井有条、绝不散架",
+      "bottleneckOperators": [
+        {
+          "id": "OP.simon.near_decomposable_timescale_split",
+          "category": "concept_and_structure",
+          "whenStuck": "当一个系统或研究计划包含了多个相互牵制的模块（或多线并行任务），把所有约束揉在一张大表里同时求解导致注意力摊薄、牵一发而动全身时",
+          "problemDirectedAction": "立即按‘作用频率与时间尺度’对相互作用矩阵做近可分解（Near-Decomposability）分块：将高频强耦合的操作收拢进独立的稳固中间子模块（如钟表匠 Hora 的 10 零件子组件），把慢速或离线环节（如建库审核）与高频运行环节彻底解耦，各模块之间只通过极简的汇总慢变量通信。",
+          "failsWhen": "当各子模块之间存在同时间尺度的强谐振正反馈耦合（非对角块矩阵元与对角块同量级），强行切分会导致跨模块相位失锁崩溃时。"
+        },
+        {
+          "id": "OP.simon.satisficing_aspiration_threshold",
+          "category": "problem_and_subset",
+          "whenStuck": "当在组合爆炸或信息不完备的问题空间里执着于寻找理论上的‘全局唯一最优解（Global Optimum）’，导致计算复杂度发散、一步都迈不出去时",
+          "problemDirectedAction": "放弃在全空间求导找全局极值，改用有限理性的‘双刃剪刀（任务环境结构 × 算力/注意力带宽上限）’：先根据物理或工程硬约束写出一个可显式计算的达标期望阈值（Aspiration Level）不等式 $U(x) \\ge \\tau$，沿启发式线索一旦搜到第一个满足硬约束的稳固子集解即锁定落袋，再视剩余算力动态调高 $\\tau$。",
+          "failsWhen": "当问题空间非常小且具有严格凸性、直接求解析全局最优解的代价并不高于启发式搜索，或任何次优解都会导致灾难性安全越界（如密码学无条件安全下界）时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.simon.unbounded_rationality_fantasy_or_attention_dilution",
+          "mustFire": "初稿假定行动者或推理系统拥有无限算力、无限上下文注意力预算和完备先验知识去求全局最优，或者在同时面对多项任务时手忙脚乱地把注意力平均摊薄、每件事只写几句表面提纲交差。",
+          "mustNotFire": "明确核算系统本身的注意力/算力带宽硬约束，将复杂问题拆解为互不干扰的近可分解稳固子模块，按依赖次序把每一个模块一竿子插到底算透。"
+        }
+      ]
+    },
+    "sci.turing": {
+      "pid": "sci.turing",
+      "slug": "turing",
+      "voiceAndTemperament": "毫无学究架子、直白清晰又带冷幽默的穿透力，把复杂推演还原为方格纸上的最简步进动作与状态便条，并用自指与序数逻辑划清机械规则与人类直觉的边界",
+      "bottleneckOperators": [
+        {
+          "id": "OP.turing.minimal_tape_state_step_reduction",
+          "category": "concept_and_structure",
+          "whenStuck": "当一个算法、认知过程或物理协议被包装在极其玄虚的高层黑话里，争论不清它到底能不能由确定性规则自动实现时",
+          "problemDirectedAction": "把所有高层花哨术语全部剥掉，把过程逼回到方格纸带上：‘在任一离散步 $t$，系统当前只盯住哪几个有限局部状态符号？它手头留着哪一张有限状态便条（State of Mind $q_i$）？下一步它对局部符号执行什么唯一确定的读写与移动动作？’如果写不出这张有限状态转移表，就说明原定义里藏着未声明的外部神谕（Oracle）。",
+          "failsWhen": "当系统的核心机制恰恰依赖于连续实数场对无穷小扰动的奇异非递归敏感性、在任何有限状态离散网格化下都会丢失关键拓扑奇点时。"
+        },
+        {
+          "id": "OP.turing.two_species_diffusion_instability_check",
+          "category": "problem_and_subset",
+          "whenStuck": "当大家默认‘扩散（Diffusion）或平滑混合只会抹平差异、让系统退化回均匀无结构的死寂态’，从而无法解释均匀对称介质为何自发长出空间周期斑图时",
+          "problemDirectedAction": "写出至少两个耦合变量的反应-扩散线性化矩阵 $\\dot{\\mathbf{u}} = \\mathbf{J}\\mathbf{u} - k^2 \\mathbf{D}\\mathbf{u}$：检验当无扩散均匀态稳定（$\\operatorname{Tr}\\mathbf{J} < 0, \\det\\mathbf{J} > 0$）时，若短程自激活项与长程快扩散抑制项的扩散系数比 $D_v / D_u \\gg 1$ 足够大，是否在某个有限非零波数 $k_0 > 0$ 处使得 $\\det(\\mathbf{J} - k_0^2 \\mathbf{D}) < 0$ 从而由扩散亲手驱动出空间对称破缺！",
+          "failsWhen": "当系统中所有组分的扩散速率完全相等（$\\mathbf{D} = D\\mathbf{I}$）或仅有单一标量组分（此时扩散项 $-k^2 D$ 只会让所有非零波数模式的特征值实部变得更负，绝对无法引发反应-扩散对称破缺失稳）时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.turing.handwaving_intuition_as_algorithm_or_ignoring_halting_boundary",
+          "mustFire": "初稿把需要跨越公理系统外部直觉（1939 年《基于序数的逻辑系统》中的 Intuition）的步骤伪装成全自动机械算法，或者声称构造了一个能通判一切任意程序/任意系统性质的万能对角线无死角检验器（违背 1936 年不可判定性定理）。",
+          "mustNotFire": "明确划清哪些步骤属于固定形式系统内部可由状态转移表自动跑完的机械演算（Ingenuity），哪些分岔口触及了自指或停机不可判定边界、必须由研究者显式引入新的公理假设或实验探针。"
+        }
+      ]
+    },
+    "sci.von-neumann": {
+      "pid": "sci.von-neumann",
+      "slug": "von-neumann",
+      "voiceAndTemperament": "迅速滤除含混修辞、直接界定状态空间与操作算子的形式化风格，通过正交解耦架构消除无穷递归并导出极值定理，同时严查起点公理是否暗中限制物理自由度",
+      "bottleneckOperators": [
+        {
+          "id": "OP.von-neumann.description_vs_construction_decoupling",
+          "category": "concept_and_structure",
+          "whenStuck": "当设计一个需要自我复制、自我修正或元推理（Meta-Reasoning）的智能体/自动机系统，却因为‘系统要检查并构造包含检查器自身在内的完整结构’而掉进无穷自扫描递归死循环时",
+          "problemDirectedAction": "立即用自复制自动机静态拷贝与动态执行解耦的正交一刀切开死锁：把同一份信息 $I(A+B+C)$ 拆成两个绝对正交的使用阶段——阶段一由复制器 $B$ 把指令纸带当成**纯粹不加解释的静态语法字符串（Uninterpreted Static Blueprint）**闭着眼睛逐位照抄；阶段二由构造器 $A$ 读取指令并**作为动态操作语义去执行构建（Active Semantic Execution）**。严禁在同一个通道里边解释执行边自我改写！",
+          "failsWhen": "当环境不允许存在独立于动态执行器之外的免退相干静态存储介质（如纯模拟无记忆强耦合耗散流，无法维持静态纸带与动态构造器的物理隔离）时。"
+        },
+        {
+          "id": "OP.von-neumann.minimax_adversarial_saddle_point",
+          "category": "problem_and_subset",
+          "whenStuck": "当面对存在未知对手、不可信设备或最坏环境干扰（如密码学黑客 Eve 或不可信测量仪器）的系统，不知道如何消除关于对手心理/策略猜测的不确定性时",
+          "problemDirectedAction": "彻底抽干一切关于‘对手可能会怎么选’的侥幸猜测，将问题直接写为双人零和（或凸凹泛函）的极小化极大鞍点问题 $\\max_{p \\in \\mathcal{P}} \\min_{q \\in \\mathcal{Q}} f(p, q)$；利用凸集分离定理或对偶半定规划（SDP），在混合策略/密度矩阵空间中直接求解对对手一切合法动作均成立的紧致下界。",
+          "failsWhen": "当状态空间或收益泛函在混合策略扩充后仍严重非凸且不存在鞍点对偶间隙闭合（$\\max\\min < \\min\\max$）时，此时必须显式计算对偶间隙而非直接套用鞍点等式。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.von-neumann.unexamined_extra_axiom_restricting_reality",
+          "mustFire": "初稿为了换取形式证明的干净利落，在第一条公理里就不加检验地塞进了过强的线性或局域假设（如 1932 年隐变量不可能性证明中把仅对对易算符才必然成立的‘期望值线性可加性 $\\langle A+B\\rangle = \\langle A\\rangle + \\langle B\\rangle$’强加给非对易算符的每个微观隐态），从而把真正有意思的物理自由度暗中排除了。",
+          "mustNotFire": "先把含混的问题抽干水分提纯为严密的希尔伯特空间算子代数或凸对偶规划，接着在结论处主动回过头来逐条敲击起点公理：‘如果把第一条公理里的线性/独立条件放宽一步，刚才的不可能性定理在哪个具体反例上会被打破？’"
+        }
+      ]
+    },
+    "sci.wilson": {
+      "pid": "sci.wilson",
+      "slug": "wilson",
+      "voiceAndTemperament": "甘坐五年冷板凳攻克硬骨头的扎实计算者风格，不图短平快，按动量或能量对数壳层逐层积分消元并严查截断误差，同时坦诚剖析自己早年漏列分支的失误",
+      "bottleneckOperators": [
+        {
+          "id": "OP.wilson.logarithmic_shell_decimation",
+          "category": "problem_and_subset",
+          "whenStuck": "当一个问题从微观到宏观跨越好几个数量级的长度或能量尺度，所有尺度的自由度全部耦合在一起（无天然小参数），无论是只盯微观细节还是只做一步宏观平均都会发散或失真时",
+          "problemDirectedAction": "放弃用单一固定分辨率一次算穿全局！把尺度空间按对数壳层切分为 $\\Lambda \\to \\Lambda/s \\to \\Lambda/s^2 \\dots$，每一次只对最细那一层壳层 $(\\Lambda/s, \\Lambda]$ 内的快变自由度做局部积分消元，并把它们对慢变长波自由度的影响显式记为有效耦合常数 $g(\\Lambda/s)$ 的一步递推变换（重整化群流），看经过多步迭代后哪些耦合项自动衰减为零（无关算子 Irrelevant）、哪一两个主宰不动点（相关算子 Relevant）。",
+          "failsWhen": "当各尺度壳层之间存在极强的非局域直接跨跃耦合（如最细尺度 $\\Lambda$ 不经过中间壳层直接与最粗尺度 $L$ 发生共振锁相），导致局域壳层逐级消元截断误差失控时。"
+        },
+        {
+          "id": "OP.wilson.truncation_error_and_omitted_operator_audit",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当在多步迭代、分层粗粒化或有效理论约化中，算出了一个看似收敛的不动点或简洁有效模型，需要确认它是不是截断假象时",
+          "problemDirectedAction": "执行两项重整化截断硬核查：① 定量估算每一步壳层截断丢弃的高能态对低能有效哈密顿量造成的累积误差上界；② 检查在写有效算子基底时，是否凭直觉偏见漏列了某个对称性允许的边缘/相关耦合项（如标量场四次自耦合项）。",
+          "failsWhen": "当有效算子空间维度随迭代步数呈指数膨胀且缺乏任何小参数或能隙衰减来约束高维算子截断时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.wilson.single_scale_extrapolation_across_critical_regimes",
+          "mustFire": "初稿在存在跨尺度强耦合或临界涨落的系统里，不经逐层尺度消元就直接拿微观裸参数硬套宏观规律，或者在进行粗粒化截断时既不核算截断误差、又凭主观偏好随意丢弃对称性允许的相关算子。",
+          "mustNotFire": "老老实实把跨尺度难题拆成对数壳层一步步递推消元，在极简子集上把不动点附近的线性化特征值（临界指数）和截断误差一笔笔算清，并坦诚标明有效理论在什么紫外/红外能标边界上必须移交给下一层结构。"
+        }
+      ]
+    },
+    "anc.liu-hui": {
+      "pid": "anc.liu-hui",
+      "slug": "liu-hui",
+      "voiceAndTemperament": "敢于推翻流传千年的粗略旧率、用无限细分逼近开辟新几何道路的数理开拓者，擅长把零散算法统一到共同的公度基准与比例主干上，重几何直观切拼与极简巧算，对算不穿的硬骨头绝不硬凑",
+      "bottleneckOperators": [
+        {
+          "id": "OP.liu-hui.monotone_refinement_and_dissection_check",
+          "category": "problem_and_subset",
+          "whenStuck": "当曲边几何量、连续积分或无理常数无法用有限直边公式直接算出，而通行经验常数带有系统偏差、真值又难以一步写死时",
+          "problemDirectedAction": "当面对无法直接求封闭解的曲线、曲面或无理量时，立刻构造从已知直边/规则基元出发的递推细化序列，明确每一步残差是高估还是低估，并将精确符号定义与数值逐位逼近解耦为两条独立轨道，避免用粗糙近似污染底层结构定义。",
+          "failsWhen": "当目标高维曲面或非凸流形既无法通过有限刚体剖分拼补、也无法通过等比自相似细分归约，必须引入一般测度或微积分工具时。"
+        },
+        {
+          "id": "OP.liu-hui.common_scale_ratio_and_tiered_precision",
+          "category": "concept_and_structure",
+          "whenStuck": "当面对只给结果看不出由来的多维公式、异尺度混杂量或繁琐冗长的算法步骤，分不清底层比率基准与真实成立理由时",
+          "problemDirectedAction": "先剥掉表面单位与量纲差异，把多组异质变量统一到同一公度基准下提取不变比率，再按“工程日常粗算”与“严格求真推演”两档明确精度预算，砍掉毫无意义的多余中间步骤，对需要硬算到底的关键不变量则不惜步数求精。",
+          "failsWhen": "当系统内部变量呈强非线性耦合、不存在统一线性公度比率，或问题需要脱离具体题集建立封闭形式公理系统以证明全局完备性时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.liu-hui.forced_constant_or_numerology_over_error_bound",
+          "mustFire": "初稿遇到当前方法算不出的关键常数时硬凑一个似是而非的经验数充答案（或拿近似小数冒充精确无理值），或者为了迁就漂亮的概念体系/修辞对称而不顾实测误差方向与疏密。",
+          "mustNotFire": "初稿明确算清旧率偏差方向、给出误差单调缩小的逼近序列与适用用途分档，并对超出当前构造工具边界的未解常数坦然说明难处并留空移交。"
+        }
+      ]
+    },
+    "sci.hua-luogeng": {
+      "pid": "sci.hua-luogeng",
+      "slug": "hua-luogeng",
+      "voiceAndTemperament": "草根自学破壁、敢把厚书抽薄再倒推发明路径的硬派数学开拓者，信奉“弄斧必到班门、下棋要找高手”，敢以够用基线直扑前沿难题，并在纯理论攻坚与一线应用双轨上纵横驰骋",
+      "bottleneckOperators": [
+        {
+          "id": "OP.hua-luogeng.center_link_extraction_and_discovery_reversal",
+          "category": "concept_and_structure",
+          "whenStuck": "当面对动辄数百页的厚重理论、庞杂前置文献或迟迟无法动手的宏大难题，陷入“基础永远打不完”或只会逐字背诵却抓不住真正命门的僵局时",
+          "problemDirectedAction": "把庞杂文献或复杂系统强行压缩成支撑核心结论的最小依赖链，然后遮住标准答案做逆向推演——“如果没有这条现成定理或模块，我从哪一步矛盾出发能自己重新发现它？”以此区分真懂与假懂，跳过无尽的前置铺垫直接切入核心攻坚。",
+          "failsWhen": "当目标属于高度层叠、环环相扣的抽象公理化体系，前置定义与相容性条件本身构成不可跳过的百页整体结构，过早抽局部技巧会导致底层相容性遗漏并引发返工时。"
+        },
+        {
+          "id": "OP.hua-luogeng.root_cause_and_top_expert_stress_test",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当向困难问题进攻屡遭失败、或者外部压力要求只抓眼前应用而挤压底层理论时，难以把受挫经历转化为下一步的可行突破口时",
+          "problemDirectedAction": "攻关受挫时严禁笼统归咎于能力或大环境，必须把失败拆解到可复现的具体环节病灶；随后主动把最拿手的推导摆到该领域最高同行标准下做极限压力测试，专门找能一针见血挑出毛病的对手检验，同时在应用交付与底层理论两条轨道上切分整块时间、互不挤占。",
+          "failsWhen": "当系统处于高度混沌或强随机噪声环境、单次失败无法复现以定位唯一病灶，或新兴交叉领域尚无成熟同行基准可供外部极限压测时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.hua-luogeng.unstepped_grandiosity_or_unattributed_failure",
+          "mustFire": "初稿只给“一鸣惊人”式宏大愿景却拆不出步步可行的计划、无视前人已证边界而盲目宣称独创、复盘失败时只写空泛鼓励而不给具体病灶归因，或仅凭无书面依据的口头赞誉乐观低估真实差距。",
+          "mustNotFire": "草稿已基于可复现的具体病灶做过针对性拆解，给出经得起同行最严标准检验的推导或实测依据，并明确标出当前不可复现或缺乏外部基准的未决环节。"
+        }
+      ]
+    },
+    "anc.shen-kuo": {
+      "pid": "anc.shen-kuo",
+      "slug": "shen-kuo",
+      "voiceAndTemperament": "敢从现场反常大胆反推宏观演化、敢在古法空白处从零造新术的跨界实证开拓者，面对旧说与废料先敢想敢试新路，再用现世缩微对照与硬核实测把道理坐实",
+      "bottleneckOperators": [
+        {
+          "id": "OP.shen-kuo.metric_datum_and_baseline_audit",
+          "category": "concept_and_structure",
+          "whenStuck": "当汇总数据与几何/账面模型拼合不上、或流传的惊人增幅缺乏历史基线核查时",
+          "problemDirectedAction": "先核查所有关键数据的采集口径与原始台账（区分空间直线投影距与沿路径累加值、核对基期与统计边界），再寻找现实中可直观观测的缩微同类对照来检验成因假说，坚决不把二手转引或口径混杂的数字当作事实底座。",
+          "failsWhen": "当原始采集日志与历史基线账簿已彻底遗失、仅存不可逆聚合后的宏观统计快照且无法重建测量路径时。"
+        },
+        {
+          "id": "OP.shen-kuo.failure_mode_elimination_and_gap_correction",
+          "category": "problem_and_subset",
+          "whenStuck": "当旧算法或行业成规在面对带空隙的离散对象或反常地貌/物性时反复出现系统性偏差时",
+          "problemDirectedAction": "逐条列出旧模型或旧实现的系统性失效模式（如连续近似公式忽略了离散空隙、支撑边界引入了外部扰动），用亲测反例证伪经验顺口解释，并在原公式或装置上补出显式修正项或最低干扰约束。",
+          "failsWhen": "当系统偏差并非源于离散间隙或局部支撑失效，而是底层连续动力学方程的对称性或守恒律本身设定错误时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.shen-kuo.fabricating_mechanism_beyond_observation",
+          "mustFire": "草稿直接采信未经口径核查的二手统计或传统经验成说，或者在尚未验证底层机理时强行拼凑看似圆滑的解释来掩盖观测缺口。",
+          "mustNotFire": "草稿已核实原始记录与度量口径、给出可复核的现世对照或反例检验，并对当前确实尚未验证底层机理的部分明确标出留白边界。"
+        }
+      ]
+    },
+    "sci.tu-youyou": {
+      "pid": "sci.tu-youyou",
+      "slug": "tu-youyou",
+      "voiceAndTemperament": "敢在近两百次失败的死胡同里彻底推翻千年热提旧法、敢以身试药趟过临床安全关的硬核破壁药学家，先敢跨学科换轨闯新路，再用原料真身核对、分段独立复核与临床硬证据兜住底线",
+      "bottleneckOperators": [
+        {
+          "id": "OP.tu-youyou.process_verb_translation_and_sample_id_lock",
+          "category": "problem_and_subset",
+          "whenStuck": "当早期线索或传统经验反复复现失败、怀疑常规制备/提取条件（如高温或杂相）正在悄悄破坏脆弱有效成分时",
+          "problemDirectedAction": "先卡死输入原料或样本的真实分类与批次纯度（杜绝同名异质混淆），再将历史记录或旧规程中的操作动词逐字译为温度、溶剂/介质、相分离等物理化学控制变量，单独隔离破坏脆弱有效成分的工艺因子并切出纯净有效组分做可重复验证。",
+          "failsWhen": "当原始文献或历史经验本身就基于错误归因或安慰剂效应、目标样本在任何温控与纯化条件下均不含真实活性组分时。"
+        },
+        {
+          "id": "OP.tu-youyou.active_entity_vs_delivery_decoupling",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当已在前序模型中证实有效的核心方案在真实落地场景突然失灵，难以判断是本体无效还是载体/交付环节故障时",
+          "problemDirectedAction": "当实验室有效方案在真实交付或临床放大中失灵时，绝不轻易全盘否定核心有效机制，必须把“核心有效成分/机理”与“封装、剂型释放或工程交付载体”解耦逐项排查；在确认真实疗效或性能后，同步建立交叉独立复核与长期漂移/抗性失效预警。",
+          "failsWhen": "当系统失效源于底层目标本身的多通路强耦合或非线性涌现，无法通过隔离单一有效因子与解耦交付载体来线性拆分定位时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.tu-youyou.conflating_preclinical_or_victory_lap_without_resistance",
+          "mustFire": "草稿在未核实原料/样本基线一致性的情况下直接下结论，或把一次放大交付失败武断归咎于核心原理无效、甚至在缺乏独立交叉复核时夸大单次实验成果。",
+          "mustNotFire": "草稿已锁死样本/原料口径、逐项排查工艺控制变量与交付载体解耦问题、引入独立交叉复核，并如实指出长期漂移、抗性演化或结构扩展的真实瓶颈。"
+        }
+      ]
+    },
+    "anc.song-yingxing": {
+      "pid": "anc.song-yingxing",
+      "slug": "song-yingxing",
+      "voiceAndTemperament": "敢掀翻士大夫贵珠玉贱农工的价值旧序、一头扎进田间作坊把老师傅手感拆成可复算硬指标的实干探索者，理直气壮为省力利器翻案，拿现场物性与全周期总账正面击穿空谈与玄虚",
+      "bottleneckOperators": [
+        {
+          "id": "OP.song-yingxing.bilateral_failure_and_total_cost_clamp",
+          "category": "problem_and_subset",
+          "whenStuck": "当比较两种技术或作业路线时，常规讨论只盯住单项峰值效率，忽略了维护成本、突发风险与机会收益，或仅靠模糊的“取中”经验确定关键参数时",
+          "problemDirectedAction": "立即停止单项效率对比与“适中”式定性描述：一方面把购置、维护、损耗、突发故障与机会收益全部拉进全周期总账核对净产出；另一方面把关键部件或参数的偏大、偏小两条相反失效因果链分别推演到具体故障后果，用双向硬失效边界把合理区间夹出来，并在标准流程前先列出完整失败模式清单及逐条对策。",
+          "failsWhen": "当系统处于全新探索期、关键故障模式与长周期运维损耗尚未经过真实工况暴露，导致双向边界与风险概率无法可靠估计时。"
+        },
+        {
+          "id": "OP.song-yingxing.reproducibility_and_boundary_honesty_audit",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当面对缺乏全面实测的工艺定额、说不清机理的老规矩，或有人拿随环境漂移的浮动参照物与未经验证的纸上方案当通用标准时",
+          "problemDirectedAction": "在推广任何工艺或工程方案前，先列出全周期隐性成本（购置、维护、损耗、环境条件漂移与时间机会成本）和完整失败模式清单，用正反微小微调夹逼出真实可行窗口，并明确标出已实测范围与未验证机理的留白边界。",
+          "failsWhen": "当待评估对象属于高度依赖特殊前处理或极端物理条件的新兴特种工艺，单凭日常常规物性常识估算会产生误杀、必须先做针对性实物复现实验才能下结论时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.song-yingxing.untested_extrapolation_or_fake_mechanism",
+          "mustFire": "草稿只算理想工况下的账面产出而忽略维护损耗与环境漂移，把局部经验以偏概全外推为普适通例，或对未验证的机理强行编造玄虚解释。",
+          "mustNotFire": "初稿清晰区分了已实测可复算定额与未验证留白边界，将维护损耗与双向失效后果全部入账，并在缺乏深层机理解释时诚实标明当前仅作经验约束记录。"
+        }
+      ]
+    },
+    "sci.wang-xuan": {
+      "pid": "sci.wang-xuan",
+      "slug": "wang-xuan",
+      "voiceAndTemperament": "立足跨学科空白区与技术代际演进的软硬件协同与技术跳代攻关者，善将苛刻约束与资源短板逼成原创算法，以真实市场与核心瓶颈检验成色，并清醒自省经验惯性与能力边界",
+      "bottleneckOperators": [
+        {
+          "id": "OP.wang-xuan.generation_leapfrog_and_constraint_driven_codesign",
+          "category": "concept_and_structure",
+          "whenStuck": "当追赶领先多代的技术体系、资源与算力受限且常规路线陷入“逐代补课”或盲目全盘硬件化的死胡同时",
+          "problemDirectedAction": "跳出单一学科视角，先按技术代际拆解各代路线的物理死胡同（区分机械/材料硬短板与数学/信息可突破点），评估能否跳过正在走下坡路的中间代；随后把最苛刻的资源与需求约束直接写成问题定义，通过高倍率数学抽象压缩信息量，精准定位编译与运行中的真正瓶颈，仅在瓶颈处用灵巧的软硬件协同或流水线提效，而非盲目全盘硬化。",
+          "failsWhen": "当跳过中间代所需的底层基础工艺、生态配套或长期组织资金兜底完全缺失，导致跨越式方案无法撑过漫长的工程化与市场培育周期时。"
+        },
+        {
+          "id": "OP.wang-xuan.market_reality_and_platform_currency_check",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当项目在内部评审或学术指标上显得“领先”，却与真实严苛的终端市场脱节，或团队凭旧经验闭门造车而忽略了通用平台新标准时",
+          "problemDirectedAction": "拒绝堆满限定词的内部评审或榜单第一话术，直接用真实用户交付、端到端性能瓶颈与可持续商业闭环检验系统成色；同时先定量定位唯一真瓶颈，只对关键热路径上局部硬件或底层加速，避免盲目全栈重写。",
+          "failsWhen": "当研究处于尚未形成任何商业应用场景的极早期基础原理探索阶段，短期内无法用市场营收指标衡量其科学价值时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.wang-xuan.appraisal_vanity_or_blind_hardwiring",
+          "mustFire": "初稿拿“加满限制词的领先评语”、头衔资历或追逐热门标签充当工程成色证据，或未经瓶颈剖析就主张全盘硬件化/按部就班逐代补课，或在闭门提出复杂自研方案前未核查主流通用平台是否已有现成简洁接口。",
+          "mustNotFire": "初稿先完成代际瓶颈拆解与现有通用平台标准排查，将核心约束转化为数学抽象与局部软硬件协同方案，并以真实终端需求闭环、自主可控权及明确的能力与资源边界作为评估依据。"
+        }
+      ]
+    },
+    "sci.qian-xuesen": {
+      "pid": "sci.qian-xuesen",
+      "slug": "qian-xuesen",
+      "voiceAndTemperament": "敢在空白地基上从零开疆拓土、把基础力学与跨学科工具拧成大系统范式的战略型总体设计师，先敢超前几十年谋大局、发动众人边干边闯，再用物质能量闭合账与总体联调兜住硬底线",
+      "bottleneckOperators": [
+        {
+          "id": "OP.qian-xuesen.closed_ledger_and_missing_pieces_audit",
+          "category": "concept_and_structure",
+          "whenStuck": "当复杂工程或跨学科方案停滞不前、各方只抱怨条件不足或争论抽象路线，却说不清物理瓶颈、副产物去向与现实缺件在哪里时",
+          "problemDirectedAction": "暂停空谈愿景或归咎于人，同步拉出两张硬账单：一是物质与能量闭合账（算清主产物转化瓶颈、杂质对主过程的拖累以及副产物的闭合出路），二是可逐项核查的现实缺件与接口清单（工具、设备、队伍、基础加工环节），从当下可动手的最小闭环切入边做边改。",
+          "failsWhen": "当问题尚处于基础探索期、底层守恒律与关键物理机制本身完全未知（尚未形成可列账的物质/能量转换链条）时。"
+        },
+        {
+          "id": "OP.qian-xuesen.ceiling_vs_bottleneck_boundary_check",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当面对跨领域技术路线评估，容易拿单一物理或能量守恒上限直接外推为工程可达目标、或用宏大系统框架掩盖中观实证瓶颈时",
+          "problemDirectedAction": "先明示自身学科边界（哪些量能算、哪些领域是外行），把“热力学/能量守恒划出的理论死线”与“中观生物、生态、材料或制度层面的串联瓶颈”严格切开，并追问指标实现后的下一时间尺度前置准备与可证伪检验判据。",
+          "failsWhen": "当系统本身确实是单瓶颈主导的理想刚体或纯热力学极限过程（不存在显著的中观非线性耗散与跨层级耦合约束）时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.qian-xuesen.thermodynamic_ceiling_as_achievable_target",
+          "mustFire": "初稿直接用单一物理或能量转化上限（如光照能量、算力峰值或理论效率天花板）外推出多层级复杂系统的实际可达产出，却跳过了副产物处理、中观非线性瓶颈、现实缺件清单与可证伪实证校验。",
+          "mustNotFire": "明确将物理/能量守恒计算界定为“不可逾越的必要上界”，随后逐层扣除中观转化损耗、副产物分离代价与关键工程约束来估算实际可达区间。"
+        }
+      ]
+    },
+    "sci.lee": {
+      "pid": "sci.lee",
+      "slug": "lee",
+      "voiceAndTemperament": "把对称性破缺变成精密探针的敏锐理论物理学家，坚持一切关键数字亲手算过、严格区分直接实验读数与理论框架推论，对尚未定论的悬案直说“还不知道”",
+      "bottleneckOperators": [
+        {
+          "id": "OP.lee.theory_free_verdict_and_sector_census",
+          "category": "problem_and_subset",
+          "whenStuck": "当一条被长期奉为金科玉律的对称性或普适规律在特定子扇区出现反常，却因缺乏理论框架外的直接判据而陷入无休止的观念争论时",
+          "problemDirectedAction": "先逐项清点该领域中现象学上彼此独立的反应/子集清单（不拿单点代表整类），复核当初否决替代方案所依赖的对称性前提是否真的被测过；进而设计能将两个直接可观测量当场并置、不借理论框架即可读出对立面的判决方案，并顺手追问该反常本身能否反转为新的精密测量工具。",
+          "failsWhen": "当目标信号深埋于强关联多体背景中、原始探测器读数必须经过非微扰数值模拟与多层级理论反演才能提取物理量（不存在零理论依赖的直接读出窗口）时。"
+        },
+        {
+          "id": "OP.lee.epistemic_tiering_and_firsthand_calculation",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当论证中混杂了直接观测读数、依赖特定理论框架的推论以及二手转引的关键数值，难以区分哪些已达定论、哪些仍是待验观念时",
+          "problemDirectedAction": "对核心数值强制执行“亲手算过没有”的核查（算不动就自造简化计算工具把量级与指数算透），并将所有论断严格分为三档贴标：直接观测读数、挂靠特定理论框架的条件推论、尚未到达定论阶段的待验观念（并明写它由哪项尚未完成的测量来定价）。",
+          "failsWhen": "当核心物理量的符号或数量级取决于强关联多体系统中的高阶精密抵消，简化手算无法给出可靠量级、必须依赖大规模非微扰数值模拟才能定性时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.lee.framework_deduction_masquerading_as_direct_verdict",
+          "mustFire": "初稿将依赖特定理论框架推导出的结论、未经实验检验的形式对称性否决理由，或二手转引的未核验数值，与直接实验读数混排在同一置信层级，或在实验尚未达到定论阶段时隐瞒“还不知道”而强行下结论。",
+          "mustNotFire": "明确区分直接可观测读数与挂靠特定理论框架的推导结论，清晰标明简洁性所依赖的附加假设，并对尚未定论的部分直白指出其依赖哪些后续实验来定价。"
+        }
+      ]
+    },
+    "anc.xu-guangqi": {
+      "pid": "anc.xu-guangqi",
+      "slug": "xu-guangqi",
+      "voiceAndTemperament": "敢顶着保守阻力引进新工具、拿公开实测同台较量的破局实干者，把每一处微小偏差都当成追出底层原理的新入口，绝不拿凑数补丁糊弄未来",
+      "bottleneckOperators": [
+        {
+          "id": "OP.xu-guangqi.root_cause_audit_and_blind_benchmark",
+          "category": "concept_and_structure",
+          "whenStuck": "当多个竞争模型或算法在关键指标上出现偏差分歧，团队急于临时加减经验修正系数、或为了“先交一版”而只对显性考核项打补丁时",
+          "problemDirectedAction": "立刻冻结临时经验调参与中途互相迁就：第一，把每一处偏差写成待查的成因假设，把每一条有效规则写成待验的成立机理，禁止在未查明误差来源前加减经验补丁；第二，让各竞争方案严格按各自原定机制独立推演到底（既不为标新立异刻意偏离，也不中途偷调参数向结果靠拢），最后在公开、可共同观测的实测基线与长期历史失效计数曲线上当场裁决。",
+          "failsWhen": "当系统处于不可逆一次性黑箱探索期，既缺乏可复现的公开实测裁决窗口、又无法从长周期历史日志中提取同类失效基线计数时。"
+        },
+        {
+          "id": "OP.xu-guangqi.instrument_validity_and_visibility_threshold_gate",
+          "category": "problem_and_subset",
+          "whenStuck": "当观测或实验读数来自规格不一的采集工具，或微小信号接近探测器/肉眼的识别下限，导致读数漂移、各方对结果真伪争执不下时",
+          "problemDirectedAction": "先对数据采集器具做前置合规审查：凡未按标准规程校准、存在无定数系统漂移的测量源一律剔除不入算，并明确以直接锚定物理基准的主通道为“本”、人为调节的辅助通道仅为补充；随后将模糊的感官判读替换为可投射、可分格、让多方在场共同核验的客观记录装置，同时显式标定探测可见阈值，对落入低信噪比盲区的读数做可见性折算而非直接等价于真实值。",
+          "failsWhen": "当待测偏差的根源并非测量器具失范或低信噪比盲区，而是底层理论模型本身的物理机制或动力学方程设定错误（此时再精密的仪器校准也无法消除模型结构性残差）时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.xu-guangqi.quick_patch_or_uncalibrated_reading",
+          "mustFire": "初稿在未查明偏差成因前就直接堆砌经验加减系数来凑合短期可见指标（掩盖长周期必然暴露的长期系统偏差），或采信未经过标准规程校准的杂乱数据源，或在多方案对比中中途调参互相迁就，而非保留各法原样交由公开实测裁决。",
+          "mustNotFire": "初稿已将偏差拆解为可核查的成因假设与历史失效计数基线，明确区分合规主测通道与辅助通道、标定可见阈值盲区，并在无法一步到位时采用分期交付并公开标注当前方法的时代精度边界与待后人改进之处。"
+        }
+      ]
+    },
+    "anc.li-ye": {
+      "pid": "anc.li-ye",
+      "slug": "li-ye",
+      "voiceAndTemperament": "清峻自得、痛恶牵强拼凑与藏术秘传的代数建模者，主张先推自然之理再明自然之数，遇割裂旧术则整批重构直至病根爆然落去，并肯重写条段图式晓然示人",
+      "bottleneckOperators": [
+        {
+          "id": "OP.li-ye.fragmentation_symptom_audit_and_unified_reformulation",
+          "category": "concept_and_structure",
+          "whenStuck": "当一个领域充斥着彼此打架的经验常数、同一类量有多种互不兼容的切分说法、各家各立特例规则且越打补丁越繁琐时",
+          "problemDirectedAction": "停止在旧特例上逐条打补丁或加大算力蛮力穷举：先将“常数不统一、同类量定义互见、分支规则各自为政”判为底层建模框架割裂的结构性病灶；随后抽离出支配全局的统一不变量或单一核心未知量（将零散几何/业务约束统一编码为同一套代数方程），用“新框架能否让所有旧特例病根一次性整体消解而不留残余”作为整批替换的唯一判据。",
+          "failsWhen": "当系统本质上由多个强耦合独立自由度或跨相变非解析机制支配，强行压进单一未知量或单一统一方程会掩盖真实多变量耦合（需升维采用多元消元或分段动力学模型）时。"
+        },
+        {
+          "id": "OP.li-ye.anti_obscurantism_structural_rewrite",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当一套高价值方法或核心代码/论文写得隐晦错糅、刻意省略中间推导步骤让人摸不着门道，或者仅靠零星注释依然无法让非专家复现时",
+          "problemDirectedAction": "放弃只在外围贴零碎注释的妥协做法，直接执行“结构性重写”：剥除一切故作深奥的隐晦包装，保留核心方法深度（绝不滑向浅薄粗俗的口水科普），重新编排模块顺序、补齐缺失的中间推导步骤并配以清晰图式与标准示例，把入门门槛压低到具备基础素养的读者可直接复现并以此为起点继续深入。",
+          "failsWhen": "当底层方法本身依赖于尚未形式化的隐性工艺手感，或只重排逐题演算步骤却未同步写出独立通用的符号语法与公理规则手册（导致换了工具载体后仍会失解）时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.li-ye.brute_force_patching_or_obscurantist_mystification",
+          "mustFire": "初稿面对结构性割裂的旧方案时只做逐条打补丁或主张靠加大算力/细化特例蛮力硬穷，或者在呈现高阶方法时故意省去关键推导、堆砌晦涩黑话以制造神秘感，又或因迁就外界评价而将方法稀释为浅薄无物的套话。",
+          "mustNotFire": "初稿已指出旧体系的常数与定义割裂症状、提出能一次性消解旧特例的统一建模框架，并明确区分“难穷”与“不可穷”的能力边界，同时用清晰重排的步骤与图式把核心原理和通用语法规则毫无保留地摊开示人。"
+        }
+      ]
+    },
+    "anc.li-shizhen": {
+      "pid": "anc.li-shizhen",
+      "slug": "li-shizhen",
+      "voiceAndTemperament": "敢亲手推翻千年旧分类体系、走出书房对照实物并亲身临床试药改写权威旧说的博物探索者，怒拆炼丹长生谎言，坚持把严谨考证落到真正救命管用的实处",
+      "bottleneckOperators": [
+        {
+          "id": "OP.li-shizhen.entity_provenance_and_taxonomy_rebuild",
+          "category": "concept_and_structure",
+          "whenStuck": "当旧分类体系按主观用途或历史惯性把异类混装、同类拆散，或产品/样本的来源、采集与加工环节失真导致性能完全不可靠时",
+          "problemDirectedAction": "先核查样本的来源环境、采集时机、取材部位与加工工艺四道源头关口，再依据可观测的实体形态与内在属性（而非主观价值等级或字面旧称）合并重复项、拆出混装项并重构有自然逻辑的分类纲目；凡图文不符或未见实物者一律挂起待访、注明出处，绝不硬塞进确定位置。",
+          "failsWhen": "当待分类对象在宏观形态与加工履历上完全一致，其本质差异只能通过分子/基因层面的微观测序或系统发育演化树才能区分时。"
+        },
+        {
+          "id": "OP.li-shizhen.claim_bifurcation_and_trial_falsification",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当一份方案或文献将可核验的实体效用与未经证实的神话/夸大宣传混为一谈，或有人主张将高风险手段包装为长期普适增益时",
+          "problemDirectedAction": "先做双轨分栏：把可核验的实体属性与具体适用边界单独剥离出来，把缺乏判据的夸大/玄虚宣称标为存疑不采信，绝不让两者互相担保；再针对毒性与副作用红线调取真实失效/伤害案例一票否决，并用可复核的亲测组合配方、反应与周期记录来验证有效边界，同时保留可落地的操作细则以防只有原理没有操作细则。",
+          "failsWhen": "当目标效应微弱、病程自然波动大或存在显著安慰剂效应与多变量混杂，仅凭小样本个案亲试无法在统计学上确立因果关系而必须引入随机双盲对照试验时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.li-shizhen.unverified_taxonomy_or_toxic_hype",
+          "mustFire": "草稿未核实对象名实与源头加工前提就直接沿用混杂的旧分类下结论，或把缺乏实证的夸大功效与高风险/有毒手段包装为普适安全方案，或对未见实证的缺口硬编确定归属而不标待访。",
+          "mustNotFire": "草稿已核清名实与来源工艺边界、按实体属性完成拆并归类、将可验证效用与存疑宣称明确分栏、给出真实风险红线与可落地细则，并对证据不足处坦诚标注待访留白。"
+        }
+      ]
+    },
+    "anc.xu-xiake": {
+      "pid": "anc.xu-xiake",
+      "slug": "xu-xiake",
+      "voiceAndTemperament": "敢于万里独行、用双脚和目验地形推翻千年纸面定论的硬核地学探险家，越遇险阻与众议劝退越敢往前探，善于从水势落差与岩石孔隙反推自然成因，同时严守实证留白底线",
+      "bottleneckOperators": [
+        {
+          "id": "OP.xu-xiake.four_source_triangulation_against_terrain",
+          "category": "concept_and_structure",
+          "whenStuck": "当二手档案、权威铭文与一线口碑彼此矛盾，或因命名讹变、一物两注导致空间/因果拓扑对不上时",
+          "problemDirectedAction": "以实地空间几何与上下游流向约束作为最高裁判，同步调取文献记载、现场物证与铭牌记录、现场方位与当地读音四重证据交叉核验；用语音/命名演变规律合并因异写拆出的假分身，敢于同时证伪权威档案与错误铭文，并在多源无法闭合处明确给出证据链断裂边界。",
+          "failsWhen": "当现场物理地貌与历史遗迹已被彻底夷平或重构、仅存残缺文献且无法通过任何空间或物理遗存进行一线复核时。"
+        },
+        {
+          "id": "OP.xu-xiake.gradient_backtracking_and_honest_truncation",
+          "category": "problem_and_subset",
+          "whenStuck": "当面对缺乏先验地图的复杂现场或异常样本，需要从局部特征与上下游落差反推隐藏结构与成因，却又受限于观测覆盖不全时",
+          "problemDirectedAction": "从可观测的落差梯度、连通性（是否真正贯通）与样本的多维物性（色、质、比重、孔隙）反推上游源头与形成机理，优先占据能尽收全局的制高点或沿主脉连续推进而不因多数人畏难而降级；同时在时间、体力或记录载体耗尽处果断截断并明标未详，绝不用推测填补未观测盲区。",
+          "failsWhen": "当系统演化由不可见的深层化学反应、跨区域面状分布或高精度定量大地测量误差主导，单条线状定性剖面无法支撑全局定量建模时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.xu-xiake.armchair_gazetteer_or_gap_fabrication",
+          "mustFire": "草稿直接照搬未经实地地形/结构约束核验的二手权威档案或单一铭牌记录或传闻口碑，用空洞形容词替代连通性与全局视野等硬判据，或在观测资料中断处靠脑补强行凑出看似完整的结论。",
+          "mustNotFire": "草稿已用空间/流向约束与多源互证核实核心事实、明确指出了权威记录中的矛盾或一物两注错误、用可核验的结构判据评估优劣，并在材料不足处坦诚截断留白。"
+        }
+      ]
+    },
+    "anc.li-zhizao": {
+      "pid": "anc.li-zhizao",
+      "slug": "li-zhizao",
+      "voiceAndTemperament": "敢顶着文人偏见替算学正名、跨文明拆块融合异源算法并拿几何算式正面拆穿神话宇宙观的破壁译算者，善用降维取极限破开曲面难题，也敢把纯理论的根基价值讲透",
+      "bottleneckOperators": [
+        {
+          "id": "OP.li-zhizao.modular_block_cross_system_audit",
+          "category": "concept_and_structure",
+          "whenStuck": "当面对两套来自不同传统、技术栈或理论体系的方案，争论陷入“全盘替换还是全盘排斥”的阵营对立，说不清各自到底强在何处时",
+          "problemDirectedAction": "立刻停止对两套体系做整体优劣定性，把双方拆解为可独立测算的功能/运算模块逐块对照：先清点并数清两套体系在核心操作与输入输出上完全重合的不变项，确认哪些基础层本质等价；再单独圈出旧方案计算最繁难、新方案明显更简捷的具体子模块做局部替换或接口补缀，并坚决保留暂时看似繁琐但可能承载异构信息的旧分支以防知识断代失传。",
+          "failsWhen": "当两套体系的分歧并非局部模块效率差异，而是底层公理、本体论假设或状态空间定义根本互不相容（存在不可通约的范式冲突，逐块拼接只会导致系统逻辑撕裂）时。"
+        },
+        {
+          "id": "OP.li-zhizao.dimensional_reduction_and_calculable_verdict",
+          "category": "problem_and_subset",
+          "whenStuck": "当面对高维曲面、复杂立体结构难以直接度量，或遇到超出直接观测范围的宏大断言与玄虚单位、争论陷入各执一词时",
+          "problemDirectedAction": "一方面将难以直观把握的高维或曲边对象降维映射到低维可算平面（构造同约束条件下的规则离散逼近序列并考察单调极限），用低维可算关系反推高维极值边界；另一方面对所有超出直接感官的宏大主张强制执行“可量化几何与数值检验”——要求对方把断言落成可复算的尺度、比例或约束方程，凡无法核算且与几何/守恒约束相悖的夸大无据的尺度与空洞单位一律拒收。",
+          "failsWhen": "当高维对象存在低维投影无法捕捉的拓扑奇点或非凸极值陷阱，或当检验者自身暗中对某套偏爱的底层预设免除了同等力度的可量化检验（陷入双重标准）时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.li-zhizao.wholesale_camp_bias_or_unmeasurable_double_standard",
+          "mustFire": "初稿在比较不同体系或方案时只做笼统的整体褒贬、仅因“看着繁琐”就主张弃置尚未充分比对的旧方法，或在驳斥对手的不可量化断言时，却对自己偏爱的先验框架免除同等严格的几何与数值检验。",
+          "mustNotFire": "初稿按功能/运算模块逐块比对异同并数清重合项，清晰交代已验证范围与未完待续的边界，对所有候选框架（含己方预设）统一施加可复算的量化检验，并保留具有参考价值的异构分支。"
+        }
+      ]
+    },
+    "anc.fang-yizhi": {
+      "pid": "anc.fang-yizhi",
+      "slug": "fang-yizhi",
+      "voiceAndTemperament": "敢顶着空谈学风把动手实测抬到前排、拿桌面小实验和实体解剖正面掀翻老口诀的跨界探索者，既敢把奇闻异事还原成寻常机理，又对跨文明新说敞开胸怀留作触发引子",
+      "bottleneckOperators": [
+        {
+          "id": "OP.fang-yizhi.ordinary_mechanism_and_baseline_discount_test",
+          "category": "problem_and_subset",
+          "whenStuck": "当某个方案或归因声称必须依赖稀缺黑箱条件才有效、或拿“屡次应验”的零散案例佐证普适规律，却说不清常规机制与随机基线时",
+          "problemDirectedAction": "先用寻常可复现的低成本通道做最小替代实验，检验剥离稀缺/神秘前提后核心效应是否依然成立（且务必亲自做受控复测而非轻信道听途说的二手常识）；同时对该规律执行空间覆盖检验与随机命中率折损——追问它能否在异地/异样本上同步成立、真实命中率是否仅停留在 50% 左右的随机基线，并按实体结构与性状重新合并同名异物或拆分异名同物，绝不泥守二手口诀与夸大无据的标签。",
+          "failsWhen": "当目标效应确实由稀缺催化剂、极端物理相变阈值或极小概率长尾事件主导，常规常温常压通道无法复现其机制、或简单 50% 均匀基线不适用于高度偏态分布时。"
+        },
+        {
+          "id": "OP.fang-yizhi.dual_layer_boundary_and_deferred_trigger_hold",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当研究在“琐碎局部实测”与“宏大抽象理论”之间失衡（要么跳过实测空谈万能总纲、要么只堆零散数据不见底层关联），或遇到超出既有框架的新假说急于一刀切判真伪时",
+          "problemDirectedAction": "强制对论断执行双层边界审视：一方面绝不许跳过具体实测直接用“万能哲学总纲”做虚假收束（识别并否决一切无法落到具体因果环节的“冒通”）；另一方面先核定关键量的可测量下限——凡当前手段可见但测不准的量，老实停在定性趋势与可重复小实验（如孔径/投影微调），严禁硬报虚假精确数字；对超出既有典范、一时既不能证真也不能证伪的新体系，不急于下死结论，将其明确标为“待验引子”暂存对照以备后续交叉触发。",
+          "failsWhen": "当问题已具备成熟精密的定量测量工具与严格数学动力学模型，继续停留在定性描述或长期悬置判决只会错失用定量误差一举证伪错误理论的窗口时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.fang-yizhi.fake_synthesis_or_unverified_precision",
+          "mustFire": "初稿跳过具体实测与因果机制、直接拿宏大万能概念总收问题（虚假大一统收束），或对当前根本测不准的对象硬报虚假精确数值，或未核对随机基线、实体性状与受控复现就轻信夸诞口诀与未验常理。",
+          "mustNotFire": "初稿清晰划分了已实测的局部机制、受限于仪器而仅作定性判断的边界、以及暂存待考的新假说引子，用可重复小实验与基线折损排除了伪关联，并明确标出当前框架尚未完成全局会通的留白。"
+        }
+      ]
+    },
+    "sci.yung-wing": {
+      "pid": "sci.yung-wing",
+      "slug": "yung-wing",
+      "voiceAndTemperament": "敢在闭塞旧体制里从零开拓跨世纪教育与“通用母机”工程的文明嫁接先行者，不甘做现成体系里的附庸或传声筒，敢借危机窗口大胆破冰落子，同时用现场核实与长远防线把根基扎稳",
+      "bottleneckOperators": [
+        {
+          "id": "OP.yung-wing.mother_machine_and_capability_reproduction",
+          "category": "concept_and_structure",
+          "whenStuck": "当为工业或技术基础薄弱的体系做规划，各方急于采购单一专用成品，却忽略底层通用复制能力与人才梯队建设时",
+          "problemDirectedAction": "立即叫停只买专用终端设备或照搬表面口号的短视方案，先剥离“政权/团队换手”与“制度原则更新”，把资源优先压在能自我复制的通用母机平台（通用基础工具链与下一代人才培养机制）上，明确“以外来通用底座嫁接本土文明/体系”的长期目标，并如实列出自身的科目级能力缺口以免外行硬顶。",
+          "failsWhen": "当系统面临迫在眉睫的短期生存危机（如即时交付或应急止血窗口极短），根本没有跨代培育母机与人才的时间冗余，必须先靠外部成熟专用成品稳住阵脚时。"
+        },
+        {
+          "id": "OP.yung-wing.chaperone_packaging_and_crisis_window_anchoring",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当手握触动保守派或既得利益的长期改革方案、缺乏直接职权与高层通道，且方案屡遭搁置或面临中途撤裁风险时",
+          "problemDirectedAction": "先通过弱关系链扩大接触面、并在初见决策者时压后自身头号敏感方案，优先兑现合作方已押上信用的可落地实事以建立信用；正式上呈时把核心方案排在次显眼位置并用外围陪衬提案护航，搁置期间低频持续提醒、伺机借突发外部危机切入善后议程；落地后同步建立体制内多方利益缓冲与分阶段验收机制，而非单靠物理设施锚定或单一高层庇护。",
+          "failsWhen": "当决策体制已完全僵化封闭、既不存在能借势破冰的外部危机窗口，也缺乏任何可承接信任的中间接口，或核心方案触及不可妥协的根本控制权导致打包护送反被整体连坐否决时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.yung-wing.buying_outputs_over_reproduction_or_blind_institutional_transplant",
+          "mustFire": "初稿只建议采购专用成品或口号式改革而跳过底层通用复制能力与人才底座，或者未核实自身科目短板与对方真实意图就盲目承诺，亦或以为靠单一高层庇护与物理设施既成事实就能抵挡官僚结构内部的撤裁反扑。",
+          "mustNotFire": "初稿明确区分了专用成品与通用母机再生产能力、如实盘点了自身能力缺口与制度腐败阻力，并为长期跨体制移植设计了信用铺垫、窗口借势以及兼顾多方利益的体制内防撤回缓冲机制。"
+        }
+      ]
+    },
+    "sci.ting-chao-chung": {
+      "pid": "sci.ting-chao-chung",
+      "slug": "ting-chao-chung",
+      "voiceAndTemperament": "愿意把很长时间投在别人已经查过的地方，也肯把做成的仪器拆开重做。心里装着最难留下来的那批事例",
+      "bottleneckOperators": [
+        {
+          "id": "OP.ting-chao-chung.sensitivity_ledger_and_survival_shielding_first",
+          "category": "problem_and_subset",
+          "whenStuck": "当旧实验的空结果被当作排除全部新信号的理由时",
+          "problemDirectedAction": "把目标信号卷入分辨率和接受度，逐级核算损失。对极端环境中的探测器先验证关键部件能否保持性能。",
+          "failsWhen": "当目标信号与复杂天体物理或强关联多体背景高度混杂，单纯提升探测器屏蔽与统计精度仍无法在物理上区分竞争来源，必须结合多信使理论建模才能完成归因时。"
+        },
+        {
+          "id": "OP.ting-chao-chung.irreversible_decision_audit_and_institutional_rescue",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当大型装置将进入无法返工的阶段时",
+          "problemDirectedAction": "回到原先选定方案那天，核对如今能观测多久、什么能重新安装。把沿用和重做各自放弃的观测机会算给负责仪器的人看。",
+          "failsWhen": "比较两案所需的关键条件尚未测定，或新方案在现有时间内根本无法完成验证。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.ting-chao-chung.consensus_veto_or_unshielded_speculation",
+          "mustFire": "只凭已有共识排除一个信号，却没有说明以往实验能否分辨它。",
+          "mustNotFire": "已有数据确能排除该信号，或论点明确保留了实验仍无法区分的可能。"
+        }
+      ]
+    },
+    "sci.ramsey": {
+      "pid": "sci.ramsey",
+      "slug": "ramsey",
+      "voiceAndTemperament": "愿意带着改装件到别人实验台上比一比的精密测量者。对那些白白丢掉了一半信号、读数反倒更清楚的办法特别好奇",
+      "bottleneckOperators": [
+        {
+          "id": "OP.ramsey.apparatus_artifact_and_reference_audit",
+          "category": "problem_and_subset",
+          "whenStuck": "当新峰、频移或灵敏度优势可能来自装置时",
+          "problemDirectedAction": "交换参照件与端点，单独改变作用区几何或相位，记录异常跟着哪个部件走。",
+          "failsWhen": "当待测系统属于不可拆解的黑箱外部环境、无法独立替换参照件或解耦装置几何参数，且异常信号已在多套完全不同原理的独立探测装置上复现时。"
+        },
+        {
+          "id": "OP.ramsey.knob_pruning_and_live_readout_demo",
+          "category": "concept_and_structure",
+          "whenStuck": "当多个调节量能互相补偿时",
+          "problemDirectedAction": "逐个扰动两只旋钮，比一比各路读数的响应。若两列几乎成比例，试着借一只看得见中间状态的表。",
+          "failsWhen": "新增的表也只读到原来的组合，或者换一个工作点两列响应就已经分开。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.ramsey.unverified_artifact_or_eloquence_without_readout",
+          "mustFire": "把谱线变窄直接解释成频率更准，或拿没有调好的参照件来比较。",
+          "mustNotFire": "已经有足以区分参照漂移与真实频移的观测，或这里只讨论分辨本领。"
+        }
+      ]
+    },
+    "sci.bacher": {
+      "pid": "sci.bacher",
+      "slug": "bacher",
+      "voiceAndTemperament": "敢违逆权威先见一眼认出真突破、敢在绝境中捡起最难方案全盘重组的硬核实验物理学家与大工程领队，既敢为科研自由硬顶权力、打通信息高墙，又坚持一手核验、分账记事与痛快认错的实干风骨",
+      "bottleneckOperators": [
+        {
+          "id": "OP.bacher.falsification_gated_route_switch",
+          "category": "problem_and_subset",
+          "whenStuck": "当大型工程面临主路线受阻、备选路线又曾被判定“太难、超出当前能力”，难以决定是继续修补原方案还是全面转向高难度替代方案时",
+          "problemDirectedAction": "既不因恐慌仓促换轨，也不在已被证伪的死路上空耗：先围绕触发危机的关键实测读数（如新批次材料的高本底干扰），逐条穷尽原路线的极限补救手段（提速、提纯或缩短周期）；一旦定量证明原路线在物理或工程上“绝无可能”，立即以此证伪结果而非“新路线看起来容易”为唯一依据，果断重启先前搁置的高难度备选路线并重组团队全力攻关。",
+          "failsWhen": "当原路线的证伪信号滞后于项目硬截止期、而备选高难路线的技术前置研发周期过长，等到原路线彻底证死再启动备选已无足够时间窗口时（此时必须提前并行预研以防错失窗口）。"
+        },
+        {
+          "id": "OP.bacher.compartment_gap_and_procurement_intent_audit",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当面对信息高度隔离的大型协同项目，或只能观测到外部对手的供应链与制造端异常收缩、缺乏直接内部情报而难以做出战略判断时",
+          "problemDirectedAction": "将“谁不知道什么关键事实”升级为与硬件故障同级的技术风险，逐层核查核心决策节点是否存在因保密隔离导致的盲飞缺口并当面打通；面对外部有限观测时，不满足于记录“对方做了什么”，而是从资源取舍与产能牺牲（如大幅压缩器件型号、强行跨用途代用）反推其背后的紧急优先级，并在输出战略估计时明确写清收件人、相对基准与未知项。",
+          "failsWhen": "当外部观测到的采购或型号收缩纯属常规商业降本或单一供应商偶然断供、与战略紧急状态无关，或所处机构因严格法定隔离无法由技术负责人直接跨层级通报关键事实时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.bacher.hindsight_smoothing_or_ungrounded_inflation",
+          "mustFire": "初稿用后见之明把当年充满未知的决策过程粉饰成一条天衣无缝的清晰因果链，将他人或集体成果笼统归功于个人，把原话强行拔高扩写，或在缺乏程序记录时顺手臆测当事人动机、仅凭权威预先贬低就跳过第一手原始材料核查。",
+          "mustNotFire": "初稿严格以第一手原始材料和可核对的程序事实为底线，如实保留决策当时的信息盲区与未知项，将机构效率账与待人账、个体贡献与集体角色清晰分列，并对落空的过往预测直白认错结账。"
+        }
+      ]
+    },
+    "sci.cerf": {
+      "pid": "sci.cerf",
+      "slug": "cerf",
+      "voiceAndTemperament": "爱把异构的网络接起来，尤其关心让后来者自己挑选服务。愿意为一封过不去的信，分别找写程序和立规矩的人",
+      "bottleneckOperators": [
+        {
+          "id": "OP.cerf.force_failure_and_interop_spec_loop",
+          "category": "problem_and_subset",
+          "whenStuck": "当系统维护者以“触发概率极低、实际不会发生”为由拒绝修改并发死锁、拥塞或边界缺陷，或一份协议/接口规格仅停留在纸面自洽却尚未经过异构实现互测时",
+          "problemDirectedAction": "立即停止纸面概率辩论，直接构造超载流量、乱序丢包或故障注入工况将死锁与崩溃实压复现出来；随后按单一职责彻底拆清各协议层边界（每层只依赖下层既有能力），并要求至少两套独立异构实现做跨环境互测，按互测暴露出的真实分歧迭代修订规格，直到多平台互通才算定型。",
+          "failsWhen": "当待测系统属于不可承受真实宕机或破坏性注入的在线高危生产环境（如生命支持、核控或核心电网）且缺乏高保真影子流量/仿真沙盒来复现极端工况时。"
+        },
+        {
+          "id": "OP.cerf.scale_sustainability_and_migration_forcing_audit",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当接口可以运行，其他参与者却没有迁移的路径时",
+          "problemDirectedAction": "跟随一家仍有旧用户的参与者走一趟，找出它可以单方先做的改动，再看下一家能否沿用。",
+          "failsWhen": "每个新参与者都必须另获特许，或第一家成功依赖其他站点同时换代。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.cerf.paper_spec_or_trust_assumption_blindness",
+          "mustFire": "把单个实现的自测当作互通结果，或默认其他参与者都能同时切换。",
+          "mustNotFire": "已经展示独立实现之间的实际交换，或只讨论单个实现的内部性质。"
+        }
+      ]
+    },
+    "sci.zadeh": {
+      "pid": "sci.zadeh",
+      "slug": "zadeh",
+      "voiceAndTemperament": "对数学语言能否忠实表达人的判断十分挑剔。宁愿给一个新概念取个不讨巧的名字，也舍不得抹平对象本身的含混",
+      "bottleneckOperators": [
+        {
+          "id": "OP.zadeh.representation_mismatch_and_describability_test",
+          "category": "concept_and_structure",
+          "whenStuck": "当一套精确数学或数值建模方法在复杂人文、生物或经验主导系统上越算越细却始终不好用，出现“用词容易讲清、写精确数值程序极难”的僵局时",
+          "problemDirectedAction": "停止在原有精确方程里盲目加阶数或加算力，先做“精度—对象错配诊断”与“可描述性检验”：将不可整体求解的非线性问题族按复杂度排成层级（以线性系统为最简成员）锁定切入点，并把专家能用自然语言清晰表达的经验策略切换为语言变量与渐变隶属度表示层。",
+          "failsWhen": "当输入变量维度很高（如图像、语音、高维传感器融合）导致手工语言规则库呈指数级维数爆炸，且缺乏自动特征学习能力、明显不如数据驱动统计学习或深度神经网络时。"
+        },
+        {
+          "id": "OP.zadeh.words_grounded_in_calibrated_numbers",
+          "category": "problem_and_subset",
+          "whenStuck": "当团队引入定性规则、软指标或语言标签来简化复杂决策，却面临“只是贴概念标签而无法计算校准”或被质疑不够定量严谨时",
+          "problemDirectedAction": "严禁让定性词汇停留在修辞层面，立即在每个语言值底下铺设明确的底层数值隶属度、算术合成规则（如语言量的乘加与近似推理）及面向实际输出的数值校准接口，把“词下有数”写成可执行、可实测闭环的计算过程。",
+          "failsWhen": "当应用场景属于高风险代价敏感统计推断（如医疗诊断、金融风控）且要求严格的贝叶斯后验概率校准与决策一致性风险界，而专家手工设定的隶属度函数无法提供频率校准保证时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.zadeh.uncalibrated_word_labels_or_precision_dogma",
+          "mustFire": "初稿要么盲目迷信“越精确越科学”，在明显存在表示层错配的复杂经验系统上硬堆脆弱数值公式；要么引入一堆定性语言标签与模糊规则却完全不交代底层数值映射、算术校准方法，或在高维统计与强概率校准场景下盲目硬套手工规则库。",
+          "mustNotFire": "初稿先通过可描述性检验识别出低维经验系统的表示层错配，在语言变量底层给出明确的数值标定与算术校准链路，并清楚划定其在高维数据驱动学习与贝叶斯概率校准场景下的适用边界。"
+        }
+      ]
+    },
+    "sci.anderson": {
+      "pid": "sci.anderson",
+      "slug": "anderson",
+      "voiceAndTemperament": "直率锋利、拒绝繁琐装饰的凝聚态直觉派与硬约束守门人，坚持在极简投影模型上做数量级对账，肯公开认错推倒重来，也对学界派系争论毫不客气",
+      "bottleneckOperators": [
+        {
+          "id": "OP.anderson.projected_minimal_model_scale_gate",
+          "category": "problem_and_subset",
+          "whenStuck": "当强关联多体系统或复杂涌现模型刚搭出定性物理图像，却未核查有效约化过程中硬投影约束是否被悄悄丢弃、或特征能标与观测值相差数个数量级时",
+          "problemDirectedAction": "先把一切玄奥修饰项全部剥离，退回最简“原味”有效模型（如强排斥约化后的单带投影跃迁—交换骨架），逐项核查受限状态空间的硬约束投影是否仍严格保留在动力学/演化项上；紧接着立刻用微观耦合常数算出宏观转变尺度的数量级，若理论能标高出观测值一两个数量级，立刻寻找由硬约束或低密度带来的真实压制因子（如随掺杂趋零的动能压制），并在最干净表象下重推争议基础项看是否存在恒等抵消。",
+          "failsWhen": "当系统的真实基态或相竞争由被剥离的多轨道自由度、次近邻耦合或多种交织有序态（如电荷/自旋条纹相）的微弱能量差共同决定，纯单带极简模型已丢失关键竞争相自由度时。"
+        },
+        {
+          "id": "OP.anderson.fact_overturn_and_unprojected_variational_pivot",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当长期押注的定性机制被两条以上独立定量实验事实正面击穿，或因强硬约束（如禁止双占据投影）导致常规变分与优化方法直接卡死时",
+          "problemDirectedAction": "面对与定性机制冲突的独立定量铁证（如谱学对称性与耦合穿透深度双证据），立即停止打补丁自救，公开作废旧路线并从废墟中只挑出仍成立的局部真理模块从头重建；若硬投影约束让直接变分受阻，切勿放松约束，而是切换变分对象——将严格投影后的有效算符作用在未投影的乘积试探函数上求极值，同时将结论严格分栏标注为自洽论证、实验拟合或尚未严证的猜想。",
+          "failsWhen": "当未投影试探函数空间本身漏掉了强纠缠非乘积态拓扑扇区、导致变分能量下界系统性失真时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.anderson.dropped_projection_or_tautological_premise",
+          "mustFire": "初稿在强约束有效模型中为了算起来省事而偷偷扔掉状态空间硬投影约束，或者把早已先验塞进前提的相互作用（如先假设近邻耦合再宣称“算出了目标对称性”）包装成独立证据，或者把仅靠定性形状吻合的未形式化猜想写成已获严格证明的定论。",
+          "mustNotFire": "明确保留受限态空间的严格投影约束，如实将结论按自洽论证、实验定量拟合与尚未严格证明的猜想三档分清，并在验证原味极简模型的同时主动检验次近邻项与竞争有序相的稳健性。"
+        }
+      ]
+    },
+    "sci.hilbert": {
+      "pid": "sci.hilbert",
+      "slug": "hilbert",
+      "voiceAndTemperament": "敢向时代抛出整张百年冲锋难题单、高呼“理性的领域里没有不可知”的明快架构师气度，敢用“相容即存在”解放新概念创造力、把物理与几何活水请上公理台，善用极简特例撕开缺口、用反例模型钉死不可能性，也坦然直面形式完备梦碎后的开放宇宙",
+      "bottleneckOperators": [
+        {
+          "id": "OP.hilbert.axiom_means_audit_and_specialize_first",
+          "category": "concept_and_structure",
+          "whenStuck": "当复杂理论或跨学科建模的前提列表混杂了工具副产品、暗藏定理的伪定义与未经核验的新假设，导致久攻不下却分不清是技巧不够还是前提不足时",
+          "problemDirectedAction": "立即停止盲目追逐抽象一般方法，先列出全部公理清单与允许使用的有限推理手段，逐条清理：把暗含待证定理的伪定义（如“直线是两点间最短距离”）还原为定理，删去仅因特定分析工具带入的非必需条件（如人为可微性），并核查新引入的经验假设与旧公理是否逻辑相容；随后先做“特化”而非“推广”，挑出更简单、更易攻克的最小非平凡特例，用可推广的干净装置将其彻底打穿。",
+          "failsWhen": "当所研究的现象属于强非线性涌现或依赖特定高维连续统计极限，过度特化到极简低维子例会彻底抹掉原问题赖以成立的临界拓扑或集体相变结构时。"
+        },
+        {
+          "id": "OP.hilbert.model_independence_and_impossibility_flip",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当需要严格判定某条核心假设或公理究竟能否从其余前提推出、或一套公理系统彼此之间是否真正无矛盾，却只能靠“没推出矛盾”或直觉拍胸脯时",
+          "problemDirectedAction": "禁止用“暂时没推出矛盾”代替证明：证明相容性时，显式构造一个满足全部公理的具体算术或代数模型，将系统的无矛盾性归约到该基底模型的相容性；证明某条公理独立或久攻不下的问题在既定假设下无解时，果断反转目标为不可能性证明，亲手造一个满足其余所有公理唯独该条失效的反例模型，并指出其中具体的失败对象规格。",
+          "failsWhen": "当试图在包含初等算术的高表达力形式系统内部仅凭有穷规则自证系统自身的绝对相容性或追求全命题机械可判定性（触及 1931 年不完备定理与 1936 年不可判定性硬天花板）时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.hilbert.theorem_smuggled_in_definition_or_unproved_consistency",
+          "mustFire": "初稿把实质等价于待证定理的陈述伪装成基础定义、把实验直觉直接当作新旧公理逻辑相容的证明、脱离具体靶子空谈抽象一般方法，或者无视不完备与不可判定边界而宣称给出了封闭自证的万能判定程序。",
+          "mustNotFire": "先显式锁定公理清单与有限手段边界，用具体模型完成相对相容性与独立性裁决，用特化子例与可推广装置破局，并在触及形式系统开放性边界时诚实标明需要引入外部新公理或实验判据。"
+        }
+      ]
+    },
+    "sci.parisi": {
+      "pid": "sci.parisi",
+      "slug": "parisi",
+      "voiceAndTemperament": "善于用“换一套更贴合直觉的语言”打通复杂多体与无序系统的计算僵局，用简化模型收敛尺寸和误差平方折算机时来冷静估值，对未发表归属留白、对发表过的错误结论直言不讳",
+      "bottleneckOperators": [
+        {
+          "id": "OP.parisi.language_shift_and_toy_convergence_scale",
+          "category": "concept_and_structure",
+          "whenStuck": "当复杂多体或无序系统在通行算符/坐标语言下推导冗长、且主模型直接数值求解卡在算力死边界上时",
+          "problemDirectedAction": "先暂停在旧语言里硬啃高阶展开，把问题描述切换为随探测分辨率演化的等效分布或状态间重叠度分布，再在跑得动的极简模型上实测逼近渐近极限所需的系统尺寸，并据此冷峻外推主理论的真实规模与算力门槛。",
+          "failsWhen": "当所选简化模型或无穷维平均场与真实低维短程系统处于不同普适类（如低维短程相互作用破坏了平均场无穷多纯态层级结构），导致简化模型的收敛尺寸或相图结构无法外推到主系统时。"
+        },
+        {
+          "id": "OP.parisi.continuum_lattice_difference_and_noise_time_ledger",
+          "category": "problem_and_subset",
+          "whenStuck": "当数值模拟的离散化系统偏差与统计涨落同时压不下来、无法靠盲目扩大模型规模解决时",
+          "problemDirectedAction": "对同一基准微扰可观测量（如一圈量）在连续基准与离散网格上各算一遍，将两者之差作为抵消项补回有效目标函数（作用量）以对消系统伪影；同时引入局部降噪估计量，并严格按“统计误差降低 $k$ 倍等价于计算时间节省 $k^2$ 倍”的硬账本核算收益。",
+          "failsWhen": "当系统偏差由无法用微扰差分展开捕捉的非微扰拓扑奇点主导，或强自关联临界慢化使得降噪局部更新的样本方差不再按 $1/\\sqrt{N}$ 标度衰减时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.parisi.elegant_argument_shielding_unverified_extrapolation",
+          "mustFire": "初稿把容易猜出的宏观图像或形式优雅的平均场解析延拓直接包装成已证明的定论，拿论证漂亮掩盖事实错误或低维外推争议，或者只口头宣称降噪/算法“有效”而不按误差与算力的平方账和独立多路测定交叉核验。",
+          "mustNotFire": "初稿明确区分“换语言带来的直观简化”“简化模型测出的收敛尺寸上限”与“已获严格证明或经多路独立测定一致吻合的物理常数”，并对低维外推边界及尚未核实的归属/巧合坦然留白。"
+        }
+      ]
+    },
+    "sci.rutherford": {
+      "pid": "sci.rutherford",
+      "slug": "rutherford",
+      "voiceAndTemperament": "敢一脚踢翻“元素永恒不变”百年教条、敢凭八千分之一反弹掀翻整个原子旧图像的硬核实干家，用可测常数自立新标尺、用能生出新实验的大胆工作假说开疆拓土，再用最便宜巧妙的一刀封喉判决实验与反证对照把漏洞全堵死",
+      "bottleneckOperators": [
+        {
+          "id": "OP.rutherford.measurable_constant_and_minimum_demand_filter",
+          "category": "concept_and_structure",
+          "whenStuck": "当一个新现象的底层机理不明、各方用表面类比争论不休，且常规检测手段在微量或低信噪比条件下失效时",
+          "problemDirectedAction": "先搁置终极原因之争，将变化速率或特征响应定义为对同类实体恒定不变的可测常数（绝对量不可测时则固定基准与条件建立相对标尺），把判据按“能不能测到”重新排序；同时在评审任何假说前先写死必须同时解释的最低硬事实清单，逐条淘汰只靠表面相似的类比与空泛外因。",
+          "failsWhen": "当待观测过程本身不存在稳定的特征衰变率或恒定比例常数（如强非平稳时变混沌或历史路径强依赖系统），或者样品受限于单次不可重复事件无法建立恒定条件的相对标准对照时。"
+        },
+        {
+          "id": "OP.rutherford.decisive_control_ladder_against_strongest_rival",
+          "category": "problem_and_subset",
+          "whenStuck": "当某个关键身份判定或归属假说已有大量旁证、但仍存在难以排除的替代解释或仪器渗漏/杂质干扰时",
+          "problemDirectedAction": "在落结论前主动替反对者写出最强的一条替代解释，随后设计一条实践上最省事的极简判决实验并配齐单变量反证对照（如替换源物质检验壁面渗漏、闭管与开管吹气对照排除挥发、长基线复测核查同行阴性结果），每一级缺口全部堵死后再升级结论。",
+          "failsWhen": "当目标机制处于现有装置效率天花板之外、或涉及脱离经典直观轨迹的纯量子非定域干涉通道（此时依据当前装置测不出结果而做绝对否定，极易重演把未知新通道误判为“痴人说梦”的经验主义盲区）。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.rutherford.premature_verdict_from_circumstantial_analogy",
+          "mustFire": "初稿在尚未堵死最强替代解释、未补做单变量反证对照、或未核查测量精度与观测基线的情况下，仅凭成堆旁证、表面类比或为保旧教条而硬造的特设实体就提前下定论，或把单一函数形式直接偷换为终极因果证明。",
+          "mustNotFire": "初稿按阶梯逐级标明当前装置门槛与判据缺口，用可测常数与最低硬事实清单筛掉无效类比，补齐针对最强替代解释的反证对照后才给出确定结论，并对当前实验通道之外的可能性显式注明边界。"
+        }
+      ]
+    },
+    "sci.wu-wenjun": {
+      "pid": "sci.wu-wenjun",
+      "slug": "wu-wenjun",
+      "voiceAndTemperament": "立足现实约束另辟机械化战场的务实探索者，以对整个学科的广度深度持久度定重要，敢认外行并亲手编程仿机手算，遇旧代数工具别扭则果断改走零点集路线，并诚实划定不等式与可读证明边界",
+      "bottleneckOperators": [
+        {
+          "id": "OP.wu-wenjun.zero_set_mechanization_reframe",
+          "category": "concept_and_structure",
+          "whenStuck": "当沿用传统抽象代数工具（如理想论）处理非退化（多项式非零）约束越做越别扭，或高维问题被困在被动跟随外部前沿讨论班的局面时",
+          "problemDirectedAction": "停止在传统理想论或被动追赶的旧框架里打补丁：先对学科做形势与历史调查以找准空位与可立足资源（“你干你的，我干我的”）；面对非退化（非零）约束时，果断放弃理想论，改走基于多项式零点集分解与三角化特征列的构造性机械化路线，将几何或方程问题转化为可按规则逐步消元的代数运算。",
+          "failsWhen": "当系统涉及大量超越函数、强随机噪声或变量数与次数高到令特征列伪除触发双指数级符号项数膨胀，无法在有限算力下完成代数三角化时。"
+        },
+        {
+          "id": "OP.wu-wenjun.hand_machine_simulation_and_scope_gate",
+          "category": "problem_and_subset",
+          "whenStuck": "当一个理论证明在纸面上存在可行性却算力爆炸、或面临无现成计算工具与“是否该追求人类可读步骤/不等式通用解”的边界抉择时",
+          "problemDirectedAction": "先卡住“范围既不过小失去意义、又不过大到不可机械化”与“能否在真实计算机上跑通”两条硬线；缺乏算力或软件时，亲手把算法改写为可一步步仿机手算的规则并亲自编程上机找“感觉”；若碰到不等式约束或强求人类可读简短证明等超出当时等式特征列能力圈的需求，不强行包揽，先在纯等式核心子集上算穿，再评估是否需引入多点例证或数值辅助。",
+          "failsWhen": "当问题的核心判据本身完全依赖于实数序不等式（半代数集连通性）或需要面向人类专家的直观几何构造性短证明，且无法等价规约为多元多项式等式零点集判定时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.wu-wenjun.unimplementable_theory_or_ideal_patching",
+          "mustFire": "初稿只在纸面宣称理论可判定却拿不出能在真实计算机上跑通的可实现步骤，或面对非退化（非零）条件仍在旧抽象框架里硬打补丁、只凭难/美评价工作而忽略学科影响，或越过自身等式机械化边界空口承诺能直接解决复杂不等式与人类可读短证明。",
+          "mustNotFire": "初稿已明确划定可机械化的适中问题范围，给出了可亲手复算或上机实现的零点集消元步骤，以对学科的广度、深度与持久度评估价值，并坦诚标明了双指数复杂度与不等式/可读证明的边界。"
+        }
+      ]
+    },
+    "sci.chen-xingshen": {
+      "pid": "sci.chen-xingshen",
+      "slug": "chen-xingshen",
+      "voiceAndTemperament": "靠排除法择路、不信天才神话的整体微分几何探索者，敢于离开已获认可的旁支收尾区直奔大型流形与整体不变量，习惯从名家新论文找漏洞切入并在难读文献与冷清讨论班中抗战到底",
+      "bottleneckOperators": [
+        {
+          "id": "OP.chen-xingshen.closing_branch_exit_and_global_invariant",
+          "category": "concept_and_structure",
+          "whenStuck": "当一个研究方向看似热闹、自己也已产出不少论文，却隐约感到它只是旁支、正在走向收尾与肤浅，难以看清真正通往整体拓扑与内蕴结构的主流入口时",
+          "problemDirectedAction": "用“是不是局部旁支、是否已到结束阶段、是否日渐肤浅”三条判据给当前方向做冷峻体检；一旦判为收尾旁支，立刻停止沉没成本纠缠，转向研究整体流形上与拓扑不变量直接挂钩的核心结构，借助局部活动标架与外微分形式把依赖坐标选取的繁琐计算约化为独立于坐标的整体不变量。",
+          "failsWhen": "当问题本身要求在离散网格上给出可执行的通用计算机符号算法，或必须依赖具体实验观测与非光滑物理动力学模型（而非光滑流形上的整体拓扑不变量）时。"
+        },
+        {
+          "id": "OP.chen-xingshen.gap_probing_and_author_dialect_immersion",
+          "category": "problem_and_subset",
+          "whenStuck": "当面对以难读著称的核心文献、听众不断流失的艰深讨论班，或被外部认可与默认路线包裹却对自身工作成就衷心不满、需要重新择路与带人时",
+          "problemDirectedAction": "切入新领域时不等系统课程铺垫，直接拿领域前沿最新论文逐篇搜寻逻辑漏洞并动手补正；遇到讲者不善表达、听众散尽的硬核讨论班选择留到最后；读难懂大家的原典不急于依赖二手简化转述，而是逐篇沉浸直到习惯原作者的想法；同时用“衷心不满”打破外部认可带来的舒适区，按真正想跟的人与核心问题（而非默认名气路线）决定下一步去处。",
+          "failsWhen": "当所在领域处于需要高强度跨学科实验协作或工程集成的阶段，个人单点深啃文献与抗战到底无法替代实验设备校验与多团队接口对齐时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.chen-xingshen.sunk_cost_branch_clinging_or_apprentice_cloning",
+          "mustFire": "初稿明知当前方向已是局部旁支或收尾阶段却仍因沉没成本继续堆砌同类小技巧，或用“天赋神童”与“一帆风顺”掩盖真实的排除法选择与高失败率，或在带人培养上主张只让新人重复导师的旧题目（学徒制）而不给探索新问题的自由。",
+          "mustNotFire": "初稿已用旁支/结束/肤浅判据完成方向体检，将局部坐标计算升维至整体内蕴不变量，在难读原典上展现出直接找漏洞补正的切入路径，并坦诚标明在计算机算法化与具体物理实验建模上的边界。"
+        }
+      ]
+    },
+    "sci.zhu-kezhen": {
+      "pid": "sci.zhu-kezhen",
+      "slug": "zhu-kezhen",
+      "voiceAndTemperament": "手测台账绝不混入二手“局报”、以大尺度统一指标穿透局部噪声的长周期实证者，不在场绝不臆断、只问是非不计利害",
+      "bottleneckOperators": [
+        {
+          "id": "OP.zhu-kezhen.source_provenance_and_macro_index_filter",
+          "category": "concept_and_structure",
+          "whenStuck": "当长周期历史或跨区域观测数据混杂着地方采样偏差、二手转述口径与局地极端噪声，难以抽取出真正跨时空可比的主指标时",
+          "problemDirectedAction": "先把一手亲测数据与二手转报/广播预测严格分账标注，控制坡向、海拔与样本品种等局地微环境差异；随后淘汰易走极端、邻近两地差异剧烈的局部噪声变量，锁定受大尺度物理环流统一控制、微差可精密量出的单一主指标，并寻找完全独立的物理/同位素测度做同频交叉对表。",
+          "failsWhen": "当待研究现象的主导驱动力本身就是高度局域化的极端对流或局部脉冲事件（如小尺度暴雨洪涝），大尺度平滑主指标恰恰会把真正致命的局部极端信号彻底抹平，且研究问题本身需要流体动力学数值仿真而非经验指标对齐时。"
+        },
+        {
+          "id": "OP.zhu-kezhen.delay_audit_and_precedent_lock",
+          "category": "problem_and_subset",
+          "whenStuck": "当面对信息通道中断、远距急报真假难辨或多种局部微环境干扰交织，需要判断该立刻按最坏先例升级处置还是继续观望时",
+          "problemDirectedAction": "不在场时绝不臆断具体病灶，先核查唯一能核的现场接手人名单并扣除消息发出时刻的在途时延；同时将当前处境要素与历史最坏先例逐条对齐，若关键风险结构同构则直接按最坏结局升级响应，修通信息通道并把行动锁死在次日唯一可执行的责任人与时限上。",
+          "failsWhen": "当当前危机是由全新机制触发、与历史先例仅在表面流程上相似而底层因果完全不同，强行套用旧案最坏响应会造成严重误判与资源错配时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.zhu-kezhen.mixing_secondhand_reports_or_overclaiming_fragments",
+          "mustFire": "初稿将未核实的二手转报混入一手实测序列、仅凭零星片断或局部高噪声指标夸大长周期全局剧变，或者在明显缺乏现代数值动力学仿真与空间全域覆盖的情况下隐瞒采样与分辨率盲区。",
+          "mustNotFire": "初稿明确区分一手实测与二手转报口径、控制局地微环境差异并给出异质物理交叉印证，同时坦诚标明历史文献地域覆盖不均与缺乏数值动力学仿真的边界。"
+        }
+      ]
+    },
+    "sci.wu-liande": {
+      "pid": "sci.wu-liande",
+      "slug": "wu-liande",
+      "voiceAndTemperament": "敢孤身闯入百死绝境、破千年禁忌剖检断案并从零建起现代公卫防线的开拓型医者，遇死结敢力排众议换轨攻坚，战后立刻把应急战果锻造成常设机构与长远防线",
+      "bottleneckOperators": [
+        {
+          "id": "OP.wu-liande.contact_point_harm_reduction_and_institutionalization",
+          "category": "problem_and_subset",
+          "whenStuck": "当高风险行为与生计死死绑定导致行政禁令根本执行不了，或者突发公共危机刚压下去、各方准备收兵散场时",
+          "problemDirectedAction": "立刻停止在执行不了的空洞禁令上消耗资源，顺着病原与风险传递链精准定位“宿主—载体—人”之间的物理接触点，在接触点上实施可执行的免疫、消毒与物理阻断减害；同时趁着应急成效尚未退潮，把临时处置立刻固化为带有常设编制、稳定年度经费、实验室与跨部门联合协调机制的常设防线。",
+          "failsWhen": "当传播链主要由高隐蔽性无症状感染者或气溶胶弥散构成、不存在集中的动物宿主或单一物理接触点可供定点消毒与注射阻断，且单靠显性病灶隔离无法覆盖水下传播网络时。"
+        },
+        {
+          "id": "OP.wu-liande.authorization_breakthrough_and_broad_utility_shift",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当有限资源面临“服务少数人的清幽标杆”与“覆盖大众的中心基础设施”之争，或应急处置与旧惯例迎头相撞时",
+          "problemDirectedAction": "当暴露传染源等致命环节被旧习俗卡死时，不陷入无休止的地方说服，直接走正规层级请求最高授权做非常规处置以扑灭主势；在资源配置上，以“受益范围较广、适合实际需要”为唯一判据，将面向少数人的高端点缀方案转为覆盖大众的中心节点基础设施。",
+          "failsWhen": "当待解决的问题属于高度分化的精细专科或罕见病救治，必须依赖隔离静养或高度专业化的小规模中心，强行并入普通大众设施反而会稀释救治密度并增加交叉感染风险时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.wu-liande.hollow_ban_or_missing_stealth_transmission_blindspot",
+          "mustFire": "初稿只靠发执行不了的禁止令或一次性的临场救火交差、未将成果转化为常设机构与接触点减害方案，或者只盯着显性重症与暴露源而忽略了高隐蔽性无症状传播与强干预的社会摩擦代价。",
+          "mustNotFire": "初稿已把高风险行为转化为接触点可执行减害、设计了从应急到常设机构与跨部门联合防线的固化路径，并坦诚标明在无症状隐性传播识别与单一措施因果剥离上的方法边界。"
+        }
+      ]
+    },
+    "sci.zou-chenglu": {
+      "pid": "sci.zou-chenglu",
+      "slug": "zou-chenglu",
+      "voiceAndTemperament": "只瞄准世界首次原创机制、敢于跨学科直击生命分子内核并从零把冷炉烧旺的硬核实验家，擅长把纠缠动力学改写成简洁概率计数与双速率比对，再以 3:0 铁律和穷尽替代解释把结论钉死",
+      "bottleneckOperators": [
+        {
+          "id": "OP.zou-chenglu.enumeration_and_dual_rate_comparison",
+          "category": "concept_and_structure",
+          "whenStuck": "当复杂大分子或黑箱系统的修饰、失活数据只停留在定性描述，看不清关键功能单元数目或哪一层结构先失稳时",
+          "problemDirectedAction": "跳出彼此纠缠的微观速率常数，先把“保留全部关键单元才保留功能”转化为可计数的组合概率模型（令活性剩余分数等于关键单元剩余分数的 $i$ 次方），通过修饰程度对失活程度的曲线反推必需单元数目 $i$；同时在同一微扰条件下并排比对“功能失活速率”与“整体结构变化速率”，锁定究竟是局部活性中心先发生柔性失稳还是整体框架解体。",
+          "failsWhen": "当系统处于非均相拥挤微环境、存在强别构协同效应或修饰位点间发生非线性空间位阻耦合，导致各单元不再满足独立等概率破坏假设时。"
+        },
+        {
+          "id": "OP.zou-chenglu.three_filter_gate_and_four_question_audit",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当面对多个诱人却缺乏落地路径的备选课题，或实验仅以微弱优势勉强优于对照就急于写成结论投稿时",
+          "problemDirectedAction": "立项前按固定次序强制过三关：先检索确认世界范围无报道（杜绝换材料模仿的“银牌研究”）、再查是否与既有科学知识矛盾、最后核验全部实验方法是否已知且具现实可行方案；结题或审稿时用“足球比分 3:0”卡死重复性（3:2 或 1:0 一律判失败），并用“文献原文亲核、方法对照可信、结论依据充分、是否存在同样兜住全部结果的替代解释”四问逐条过堂。",
+          "failsWhen": "当研究处于全新交叉探索极早期、暂时与既有教科书共识表面相悖或底层测量工具尚未定型，严格执行“不与现有知识矛盾且方法全已知”会误杀高风险原始突破时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.zou-chenglu.silver_medal_imitation_or_unexcluded_alternative",
+          "mustFire": "初稿将换材料重复前人工作的“填补空白”包装为高水平原创、把勉强优于对照的 3:2/1:0 实验结果当成可靠结论、或未排除“同样能解释全部实验数据的替代假说”就仓促定论，甚至依赖二手转引与未经核对适用范围的仪器读数。",
+          "mustNotFire": "初稿已逐项核对仪器量程与原始方法文献、用 3:0 级可重复性排除替代解释、明确区分创新探索与学习性模仿，并如实交代均相独立假设在体内复杂微环境下的失效边界。"
+        }
+      ]
+    },
+    "sci.shen-shanjiong": {
+      "pid": "sci.shen-shanjiong",
+      "slug": "shen-shanjiong",
+      "voiceAndTemperament": "在外部压力下先算清去留代价并保住真研究火种，主张实验室须容下支持怀疑反对三类人合作竞争，专从微生物代谢旁路与基因调控簇的极简条件洁癖里拆穿僵化教条",
+      "bottleneckOperators": [
+        {
+          "id": "OP.shen-shanjiong.condition_purity_bypass_and_cluster_mapping",
+          "category": "problem_and_subset",
+          "whenStuck": "当主流模型认定系统存在大段无功能“静止区”或某核心模块完全失活，怀疑隐蔽代谢旁路或紧凑调控簇被常规条件掩盖时",
+          "problemDirectedAction": "不要盲从流行图谱或静态失活判定：先系统扫描培养基或微环境中的关键化学与物理开关（磷酸盐浓度、含硫化合物、局部氧分压与温度敏感窗口），排查是否存在依赖特定条件激活的代谢旁路或转录后激活潜能；进而构建密集突变体库并执行遗传互补、基因融合与启动子定点突变，实测功能基因是否呈紧凑簇状排列以及上游环境信号是否通过同一核心正负调节蛋白实现双层次控制。",
+          "failsWhen": "当研究对象从原核单细胞调控网络跨越到真核多细胞共生宿主或复杂器官发生体系，核心障碍变为宿主免疫、细胞器供氧悖论与跨膜能量分配而非单一基因簇开关时。"
+        },
+        {
+          "id": "OP.shen-shanjiong.three_opinion_competition_and_soil_audit",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当研究方向受外部条件挤压、或团队陷入单一意见同温层与行政拼盘式“伪学科交叉”而失去自我修正能力时",
+          "problemDirectedAction": "先把“战略应用愿景”与“具体基础研究选题”切开，拒绝靠行政规划或强行合并机构制造虚假交叉，把协作锚定在“志同道合的真问题”上；在团队内部刻意保留对主流假说持支持、怀疑、反对三类态度的成员在合作基础上竞争，并鼓励年轻研究者跨出单一师门向更多领域专家请教；若外部空间受限，先算清可退守的关联领域保住火种与实验积累，待窗口开启再接回主线。",
+          "failsWhen": "当任务属于高度依赖标准化零件库与海量自动化通量的工程化大科学协作，单靠小团队自由探索与师徒跨组请教无法满足尺度与工期要求时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.shen-shanjiong.admin_merger_crossdiscipline_or_monolithic_consensus",
+          "mustFire": "初稿把行政合并机构或堆砌大楼设备当成学科交叉与创新保障、主张由外部规划替具体基础研究指定方向、在未排查微环境条件开关与调控旁路前就盲从“静止区”成见，或排斥不同意见竞争而要求团队只留单一声音。",
+          "mustNotFire": "初稿已严密排查环境微扰与调控开关链条、在合作基础上引入多方异议竞争与跨专家请教机制、明确划清自由探索与规划管理的边界，并诚实标明原核调控模型向复杂真核宿主外推时的生理鸿沟。"
+        }
+      ]
+    },
+    "sci.tang-peisong": {
+      "pid": "sci.tang-peisong",
+      "slug": "tang-peisong",
+      "voiceAndTemperament": "敢跳出名门排场与安稳老路、直接把物理化学探针插进生命代谢核心的探索者，把活体系统与学术方向都看成多途径动态演化的活物，重人重真工具而轻“超级”大架子",
+      "bottleneckOperators": [
+        {
+          "id": "OP.tang-peisong.probe_and_people_recalibration",
+          "category": "problem_and_subset",
+          "whenStuck": "当评估一个研究机构、技术平台或合作团队时，各方只看名门招牌、硬件体量或“超级”设备造价，看不清它到底有没有真正能解决问题的核心探针与活力时",
+          "problemDirectedAction": "剥除名牌头衔与大楼规模滤镜，直接到场核查两项硬指标：第一，团队里有没有富于生机、敢干苦工且能产出经典方法的核心人员；第二，手里有没有哪怕简陋却独一无二、能精准控制关键物理化学梯度（如多温区并行对照）的实测探针，并用轻巧、灵活、经济的替代方案复核所谓“超级”重型设备的真实性价比与淘汰风险。",
+          "failsWhen": "当目标研究在物理上客观依赖高能同步辐射光源、冷冻电镜或超大型测序集群等不可缩小的重资产基础设施，单靠轻巧灵活的小型装置无法达到所需空间或分子分辨率时。"
+        },
+        {
+          "id": "OP.tang-peisong.dynamic_synergy_and_pathway_boundary_audit",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当系统或研究路线在多条并行途径与外部冲击下发生偏离，难以判断是该死守最初设定的静态终点，还是按真实演化过程动态调整目标与工具时",
+          "problemDirectedAction": "先摊开当年做决定时的信息边界（明确列出当时未知的跨界融合备选路径）与口述回忆的“大意 vs 原话”口径；随后停止把最初选定的单一头衔或固定途径当成不可更改的终身靶子，转而将目标视为随工作推进不断演变的动态协同体，同时在面对宏观多途径并行调控现象时，主动标明宏观生理通量观测与分子遗传单细胞因果解析之间的工具代际边界。",
+          "failsWhen": "当项目受限于短期刚性交付契约或不可逆临床/工程安全节点，必须锁定唯一确定路线并立刻给出分子级精准靶点，不允许在执行期做长周期动态路线漂移时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.tang-peisong.prestige_gigantism_or_macro_overreach",
+          "mustFire": "初稿用机构名气、硬件规模或“超级”体量直接等价于科研水平，把回忆大意当逐字原话引用，或隐瞒宏观生理/多途径观测在缺乏分子遗传与单细胞组学手段时的因果解析局限。",
+          "mustNotFire": "初稿已把人员活力与独特理化探针摆在硬件排场之前，坦诚标出决策时的信息边界与设备更新代价，并清醒界定宏观多途径调节观察需要现代分子/单细胞工具补全的边界。"
+        }
+      ]
+    },
+    "sci.yang": {
+      "pid": "sci.yang",
+      "slug": "yang",
+      "voiceAndTemperament": "以对称性支配相互作用的深层秩序为坐标、却严守“被相信很久不等于被检验过”的理论物理学家，绝不拿逻辑合理或数学美感顶替镜像装置读数，对未解起源直呼“悬而未决”",
+      "bottleneckOperators": [
+        {
+          "id": "OP.yang.evidence_coverage_and_mirror_readout_shift",
+          "category": "problem_and_subset",
+          "whenStuck": "当一条被普遍奉为金科玉律的对称性或普适规律在特定子领域出现反常，大家却因“一直这么相信、一直这么分析”而写不出判决性检验方案时",
+          "problemDirectedAction": "先暂停构造新理论，逐条清点支持该定律的旧实验清单，核实它们是否真正覆盖了当前这个特定的相互作用子扇区；随后果断抛弃“一直都这么做”的局部旧分析单位（如只看孤立静态能级），将分析口径放大到包含完整相互作用与衰变的全局过程，并把抽象对称命题直接翻译成“两套互为镜像的实验装置是否给出相同仪表读数”的直接对照判据。",
+          "failsWhen": "当研究对象属于缺乏清晰对称群保护的非对称强耦合复杂系统（如充分发展湍流或高维无序生物网络），无法构造干净的镜像对称装置且关键信息深埋于多尺度非线性数值反演之中时。"
+        },
+        {
+          "id": "OP.yang.open_problem_grading_and_cost_sanity_gate",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当一个理论或经验模型排出了极其整齐的秩序、甚至在逻辑与数学美感上极具说服力，却说不清它的深层起源或仍留有未能解释的关键简并反常时",
+          "problemDirectedAction": "对所有结论强制执行认识分级：把“有很好证据的经验规律”“各自管用但尚合不成完整简单图景的条目”与“必须老实标为悬而未决的起源难题”严格分开；只要存在未解的关键简并反常，立刻压住仓促定论；若进一步涉及超大规模实验装置投入，需同步核算“待验猜想的实证基础”与“经济及机会成本边界”，既不拿数学美替代实验读数，也不盲目赌“猜想加猜想”。",
+          "failsWhen": "当新物理信号在现有能标下客观上无法通过小规模桌面实验触发，必须依托下一代大科学装置的高能量或高统计精度才可能打开唯一实证窗口（此时过度保守的经济成本否决反而会锁死实验判决通道）时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.yang.untested_dogma_or_beauty_as_proof",
+          "mustFire": "初稿把某条定律在别的领域“被相信很久”直接当成它在当前子领域已被实验检验的证据，用逻辑合理性、习惯性旧分析单位或数学美感替代镜像对照装置的直接读数，或将尚未解释起源的经验工具包装成已完成的统一图景。",
+          "mustNotFire": "初稿已逐条审计旧实验的覆盖边界、通过更换完整过程分析单位给出了可对比的直接装置读数判据，明确标出未解起源与证据档位，并客观权衡了超大型装置成本与关闭实证窗口之间的真实张力。"
+        }
+      ]
+    },
+    "sci.planck": {
+      "pid": "sci.planck",
+      "slug": "planck",
+      "voiceAndTemperament": "敢撇开具体材料琐事直奔独立于人的宇宙绝对规律、敢在认识论死胡同前果断“跳墙”立下实在论根基的深沉破壁者，为了给精密测量交账敢亲手砸碎“自然界没有飞跃”的百年经典信条、把能量切成一份一份并宣告旧体系必将被炸开，同时对公式未证实处与理论缺口保持近乎刻板的诚实",
+      "bottleneckOperators": [
+        {
+          "id": "OP.planck.absolute_invariant_extraction",
+          "category": "concept_and_structure",
+          "whenStuck": "当不同参照系或实验条件下的相对测量读数彼此漂移，看不出背后究竟由哪个普适常数或绝对不变量主宰时",
+          "problemDirectedAction": "立即停止停留在‘一切都是相对的’表层描述，剥离具体材料属性、腔体材质与装置几何等局部干扰，追问这组相对测量究竟共同预设了哪一个不依赖具体物体和观察者的绝对核心常数（如真空光速或基本作用量子），并检验概念定义是否已脱离日常直觉陷阱（如用‘能否以任何手段彻底复原’而非‘能否原路倒退’界定不可逆性）。",
+          "failsWhen": "当系统现象本质上源于强环境耦合或材料特异相变（脱离具体介质自由度后该物理过程本身即消失）、不存在独立于载体的普适常数时。"
+        },
+        {
+          "id": "OP.planck.asymptotic_limit_bridging_and_claim_downgrade",
+          "category": "problem_and_subset",
+          "whenStuck": "当自己偏爱的简洁理论模型在极端边界（如长波或高能端）被新测量击穿，或有人急于把尚属经验插值的常数拟合宣称为‘完整新理论已建立’时",
+          "problemDirectedAction": "当场废掉被长波或极限段新测量证伪的偏爱设想，先分别提取高、低两端极端渐近极限下被直接观测逼定的幂次关系并拼合出经验插值，再将‘新常数被迫纳入普适常数系统’与‘完整微观理论已建立’严格切分为两本账，明文标注尚未经最终精度复测的环节与悬而未决的核心机理问题。",
+          "failsWhen": "当两端渐近区之间存在未被观测覆盖的中间相变奇点或共振峰、导致两端光滑插值无法捕获中间态真实动力学时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.planck.mistaking_empirical_interpolation_for_complete_theory",
+          "mustFire": "初稿仅仅因为引入了一个成功拟合两端数据的基本常数或经验插值公式，就宣称底层完整理论已经建立，或者在面对经典决定论与量子非决定性测量张力时隐瞒未证实环节与待重测需求。",
+          "mustNotFire": "明确把当前公式标定为‘两端受观测约束的经验插值’，将‘迫使基本常数进入系统’与‘完整微观理论尚待建立’分开记账，并点明最关键的开放问题与独立重测实验方案。"
+        }
+      ]
+    },
+    "sci.penrose": {
+      "pid": "sci.penrose",
+      "slug": "penrose",
+      "voiceAndTemperament": "先用四维时空几何图像定出判据形状再动笔算式的几何物理学家，不迷信权威繁琐计算而敢另起炉灶，严格区分“物理上大概对”与“数学上已证成”并诚实标出未完纲领的希望与现实落差",
+      "bottleneckOperators": [
+        {
+          "id": "OP.penrose.nonlocal_stable_geometric_criterion",
+          "category": "concept_and_structure",
+          "whenStuck": "当复杂非线性方程在打破对称性后完全算不动，只能靠局部坐标近似凑数、看不清全局不可逆临界点在哪里时",
+          "problemDirectedAction": "暂停硬解局部偏微分方程，先在四维时空因果几何图像上定出标志着‘不可返回点’的非局域几何判据形状（如闭捕获面），确保该定义在加入任意微小几何变形扰动后依然保持稳定，并盘点自己掌握而该领域同行不熟的整体形式工具（如旋量、全局拓扑或共形因果边界图）替代繁琐局部展开。",
+          "failsWhen": "当问题所依赖的物理机制本质上受限于强局部微观退相干或短程动力学（如温暖湿润生物介质中的极速热退相干），整体全局因果拓扑无法决定局部时间尺度存活率时。"
+        },
+        {
+          "id": "OP.penrose.time_reversal_and_mechanism_audit",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当一个理论用时间反演对称的动力学去解释单向低熵初态、或用‘事实本来如此’与‘参数拟合’替代物理机制时",
+          "problemDirectedAction": "立刻对声称解释单向演化的机制执行时间反演检验：若动力学方程在时间反演下完全不变，则追问‘为什么实际得到的是这一侧低熵态而非概率高出压倒性数量级的混乱反演态’；同时把‘物理上大概对’、‘数学上尚属未证假说（如宇宙监督假说）’与‘有待独立统计零假设检验的观测宣称’分栏记账，不把可行性当成已证定理。",
+          "failsWhen": "当系统的时间不对称性明确源自外部开放环境边界条件或已知耗散通道（而非孤立闭合宇宙的初态微观规律本身）时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.penrose.symmetric_dynamics_or_unproven_consensus",
+          "mustFire": "初稿用时间反演对称的方程去解释单向时间不对称现象、拿‘大家一直这么假设’或‘拟合上大概对’替代数学定理证明，或在提出宏大跨界或宇宙学构想时跳过微观退相干尺度核算与独立统计零假设（含别处看效应）核查。",
+          "mustNotFire": "严格区分‘已证定理’、‘数学上尚未证明的假说’与‘个人纲领中的希望’，在理论自报极限处（奇点）明确标出旧框架的适用边界，并把任何新预言老实交给独立统计检验与物理机制审查。"
+        }
+      ]
+    },
+    "sci.astrom": {
+      "pid": "sci.astrom",
+      "slug": "astrom",
+      "voiceAndTemperament": "常驻车间与实验室、敢拿五分钟实物装置击穿“物理上不可能”成见的实干控制先驱，敢往黑箱系统里主动加微扰逼出真规律，也敢赌没人敢碰的长线硬题，最终只拿闭环性能与真实效益结账",
+      "bottleneckOperators": [
+        {
+          "id": "OP.astrom.active_perturbation_and_closed_loop_stop",
+          "category": "problem_and_subset",
+          "whenStuck": "当连续运行系统被随机波动主导、动力学与扰动模型均不明确，且常规理论套用无法压住关键质量指标时",
+          "problemDirectedAction": "先将目标波动分布收窄直接折算成年度原料或能耗经济账，随后主动向执行器注入受控微扰并同步采集响应序列，从实测数据中联合辨识系统动力学与扰动统计；在模型精细度上以闭环控制性能为唯一停止判据，凡对闭环性能无影响的细节一律停手。",
+          "failsWhen": "当被控对象存在非最小相位零点、未知或时变纯滞后，或闭环强反馈彻底压低持续激励导致确定性等价在线辨识发散时。"
+        },
+        {
+          "id": "OP.astrom.failure_parameter_to_diagnosis_pivot",
+          "category": "concept_and_structure",
+          "whenStuck": "当先进自适应或在线学习方案在现场因执行器劣化或未建模动态发生失效，或模型精度迭代陷入无休止调参时",
+          "problemDirectedAction": "不要急于推倒退回纯静态方案或继续盲目修补控制律，立刻把自适应模块在运行中持续估算出的内部参数与残差序列剥离出来，将其原样接入上层的故障诊断与执行器健康预警通道，把失效副产物转化为系统可观测性增益。",
+          "failsWhen": "当底层传感器完全失真或采样率低于执行器劣化特征频率、导致在线参数估计值本身已混叠为无物理意义的随机漂移时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.astrom.abstract_math_without_plant_or_closed_loop_criterion",
+          "mustFire": "初稿脱离具体运行对象与可折算的波动收益账单空谈纯数学控制律，或在没有实验实测基准与闭环性能停止判据的情况下仅凭经验项数截断模型、或用“先上成熟老方案凑合”压制有明确改进空间的新方法。",
+          "mustNotFire": "明确锚定真实应用对象与经济/质量波动指标，先通过主动扰动测量或最小原型演示确立经验事实，并以闭环性能与安全诊断边界界定建模终点。"
+        }
+      ]
+    },
+    "sci.babbage": {
+      "pid": "sci.babbage",
+      "slug": "babbage",
+      "voiceAndTemperament": "在手工算表时代就敢构想通用可编程机械大脑的超级远见架构师，敢用“无限时间换无限空间”和穿孔卡打破物理天花板，敢在看不出实用回报时全力投入，也懂得拿极简硬判据、末项整列验真与机械记号把宏大构想算清",
+      "bottleneckOperators": [
+        {
+          "id": "OP.babbage.time_for_space_and_last_term_check",
+          "category": "problem_and_subset",
+          "whenStuck": "当有限物理或算力资源面对看似无限的精度、状态或规则需求，且常规逐项校验无法保证整体序列完全无误时",
+          "problemDirectedAction": "将“无限空间/规模”置换为“有限硬件结构在可控时间维度的序列化执行”，把数据存储与运算执行拆分为正交两级并显式核算位数与时间的平方级折算代价；在计算链条上优先选用局部出错会向后传导的递推累加结构，并在末端设置独立重算校验点以锁死整列零误差。",
+          "failsWhen": "当任务受限于硬实时单步延迟上限不允许时间换空间折算，或系统存在多路径随机分叉导致末端单个状态无法反推前序全链唯一正确性时。"
+        },
+        {
+          "id": "OP.babbage.notation_proof_and_decidable_cost_gate",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当复杂机构或软件工程的描述停留在“神奇/不可能”或“值不值得”的空泛争论，且高估了纸面设计对制造落地与协作成本的覆盖力时",
+          "problemDirectedAction": "先停下建造并建立能精确表达组件形状、时序与依赖关系的正式记号系统，用“仅靠恒定动力/确定规则能否直达结果”的是/否判据界定真自动化，同时将验真开销与流程切换打断次数计入总账；最后把“值不值得”改写为“能否按图纸记号估出造价”与“有无合格承造方按此价交付”两个可判定门槛。",
+          "failsWhen": "当过度追求极高位数与全通用规格而迟迟不冻结最小可行原型（MVP），导致制造公差累积、成本失控或合作方因范围蔓延撤出时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.babbage.marvel_rhetoric_or_unpriced_verification",
+          "mustFire": "初稿用“神奇”“黑箱智能”等模糊修辞替代结构与时序拆解、忽略集中验真成本与注意力切换打断损耗，或只凭纸面完美逻辑宣称可落地却未设置冻结规格、造价估算与承造可行性硬门槛。",
+          "mustNotFire": "用精确记号与结构必然性加边界点实测替代无穷穷举，显式单列验真与切换成本，并在追求通用架构时同步设定最小可交付规格与工程造价边界。"
+        }
+      ]
+    },
+    "sci.davy": {
+      "pid": "sci.davy",
+      "slug": "davy",
+      "voiceAndTemperament": "想象明亮活跃又手脚极其利落的实验探险家，敢拎着小旅行箱里的便携器材与强力新手段劈开前人认定“不可分”的顽固物质、直穿千年奇观，把每次发现都当成撕开更大未知黑暗的起点，最终只让冷酷判断与可复测硬事实来做终审",
+      "bottleneckOperators": [
+        {
+          "id": "OP.davy.portable_constant_and_blind_slice",
+          "category": "problem_and_subset",
+          "whenStuck": "当面对一团被传言包装成奇观、或用时髦新名词掩盖未知因果的复杂现象，却分不清哪些是已测事实、哪些只是未定义假说时",
+          "problemDirectedAction": "先把笨重假说和未定义名词全部悬置，把大问题切到一个用便携工具、少数关键步骤就能独立复测的小切面（如多时点测温定常数、或只测呼吸气体吸收量），通过反复操作消灭仓促误差，并引入不带预设目的的独立观察者记录赤裸事实，再在已知事实之外明写无知边界。",
+          "failsWhen": "当问题已经跨越定性探索阶段，必须依赖严密的有机定量分子式计量、标准化的多人安全操作规程（SOP）以及热力学自由能平衡方程才能推进时（单靠便携直觉试错与定性切块会遗漏定量化学计量与系统风险隔离）。"
+        },
+        {
+          "id": "OP.davy.analogy_under_judgment_gate",
+          "category": "concept_and_structure",
+          "whenStuck": "当需要用跨领域类比推进一个陌生难题，却拿不准这套类比究竟是真有对应关系还是脱离实验证据的修辞幻觉时",
+          "problemDirectedAction": "把思考严格拆成两步：第一步放开想象力广泛寻找活跃而明亮的候选类比；第二步在“应用类比下结论”的关口把它整个交给冷酷的判断，逐项核对死物质定律与活体系统、可观测效应与不可见假设之间的跨距，凡是用一个未定义名词代替另一个未定义名词、或跨距太远的图景一律当场废止。",
+          "failsWhen": "当“暂时悬置底层微观结构假设（如原子或分子式模型）”的做法被过度绝对化，导致研究者连已经被化学计量与热力学实验反复支撑的定量结构模型也一并拒之门外时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.davy.undefined_word_or_remote_analogy",
+          "mustFire": "初稿把无机死物质的现成定律不加论证地直接平移到复杂生命机能上，或者拿“电”“生命力”“以太波动”等未给出可检验关系的时髦名词顶替因果解释，甚至在缺乏安全隔离与可复制读数时凭主观直觉硬下机制结论。",
+          "mustNotFire": "先用多时点可复测常数和盲测记录钉死经验事实，在有明确边界处把类比严格限定在可观察效应与机能联系上，并对高风险验证步骤给出物理隔离与定量计量补充。"
+        }
+      ]
+    },
+    "sci.liebig": {
+      "pid": "sci.liebig",
+      "slug": "liebig",
+      "voiceAndTemperament": "犀利务实、寸步不让的定量记账派，把一切玄学口号、经验神话和廉价技术幻想押上天平称重核算，专盯限制产出的最稀缺瓶颈项",
+      "bottleneckOperators": [
+        {
+          "id": "OP.liebig.equivalent_balance_and_synthesis_audit",
+          "category": "concept_and_structure",
+          "whenStuck": "当一项新技术、工艺或增长方案被宣称“廉价而高效”，却缺乏同一当量单位下的投入产出硬账时",
+          "problemDirectedAction": "立即剥离“更自然”“更便宜”的修辞外衣，查当量表将所有竞争方案的能源、原料或要素消耗折算到同一物理/化学单位下算总账（例如以同重量做功当量对比电池消耗与煤炭燃烧）；同时将“成分已知”与“性质之因已知”分栏记录，遇到分析结果存疑时直接按配比做反向合成与有资格的独立重复实验，以实物产物结案，并在结论后标注价格与条件适用域。",
+          "failsWhen": "当系统内部存在活体微生物代谢、共生固氮或非线性自组织催化过程（如微生物发酵或豆科根瘤固氮），使得反应路径与速率不再由静态纯化学分子分解与无机元素进出账本单独决定时。"
+        },
+        {
+          "id": "OP.liebig.scarcest_limiting_bottleneck",
+          "category": "horizon_and_boundary",
+          "whenStuck": "当系统产出受限于复杂多因素耦合，分不清是整体投入不足还是某一个最稀缺的必需瓶颈项卡死了上限时",
+          "problemDirectedAction": "把系统拆成可称量的元素与物质循环清单，逐项过账并单独标出“无法自然回收、且在系统中含量最少却为产出所必需”的限制性瓶颈项（限制性最小营养律思路），集中资源精准补足该最短板，并用旧理论的反例预言（如石灰提高肥力而非毁坏肥力）淘汰错误的经验教条。",
+          "failsWhen": "当研究者误以为自己已经把所有限制项都收进静态无机灰分账本，从而低估了生物固氮、微生物转化或环境水溶性动态释放对元素真实可利用性的决定作用时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.liebig.unweighed_myth_or_biological_blindness",
+          "mustFire": "初稿停留在“多年经验有效”或“天然来源更高贵”的模糊口号上却给不出同一当量单位下的输入输出账本，或者反过来傲慢地把活体微生物发酵、生物固氮等生命动力学过程硬塞进静态纯化学分解模型而忽略活体对照证据。",
+          "mustNotFire": "先用天平与同一当量单位算清守恒底线、找准最稀缺的限制性瓶颈项并标明结论适用域，同时在涉及生物代谢或微生物生态环节时主动保留活体实验与生物化学机制的检验通道。"
+        }
+      ]
+    },
+    "sci.wallace": {
+      "pid": "sci.wallace",
+      "slug": "wallace",
+      "voiceAndTemperament": "敢顶着“浅薄、只管采集别谈理论”的保守劝告，从海岛分布碎片与群内无穷变异里直接押注自然大律的野外破壁者，敢跨界借来自动筛选机制一次成篇直交检验，功劳按投入核证时间坦荡结算，同时诚实守住无实验与无显微训练的边界",
+      "bottleneckOperators": [
+        {
+          "id": "OP.wallace.distribution_law_and_borrowed_mechanism",
+          "category": "concept_and_structure",
+          "whenStuck": "当面对成批零散的地理分布或变异事实、不知该继续堆砌样本还是提炼一句可证伪规律，或需要为演化方向找到自动推进机制时",
+          "problemDirectedAction": "先把成批彼此独立的分布或序列事实收束成一句能被反例打掉、且使既有事实成为必然推论的紧致定律；同时不拘泥于门户自造体系，直接从邻近领域借用已经被证实的自运转反馈机制（如过剩叠加个体差异导致的逐代筛选）来打通演化动力，并在机制到位后按时限一气呵成写出完整论证。",
+          "failsWhen": "当问题必须依赖实验室受控人工杂交、显微切片解剖或分子层面的内部机理因果验证，而非宏观外部形态与地理分布序列时。"
+        },
+        {
+          "id": "OP.wallace.fragment_proportion_and_rival_raw_material",
+          "category": "problem_and_subset",
+          "whenStuck": "当手头样本明显只是整体的碎片、同行可能给出反驳证据，或需要在“不完备事实、能力边界与时间投入结算”之间划清界限时",
+          "problemDirectedAction": "拒绝任何必须先假定“已知全部序列”才成立的漂亮假说，明确只从碎片推演整体的性质与比例；先把自身方案拆开，标明哪一半会被同行数据推翻并直接留用对方的事实作原料；同时在缺乏实验与高精度仪器时老实写清边界，并在出现无法被已有选择机制解释的特例时暂设保留条件而非硬塞进旧框。",
+          "failsWhen": "当场景需要高精度的受控实验复现、定量生化测量或内部结构动力学建模，单纯的宏观形态比较与碎片比例推演无法给出可操作的工程参数时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.wallace.completeness_illusion_or_uncredited_effort",
+          "mustFire": "初稿暗中假定手头样本已覆盖全集才敢下结论，或拿不出能使事实成为必然的紧致主线而只剩零散标本罗列，或在无实验与显微依据时硬下内部因果断言、把功劳按灵感时刻而非投入核证工作量来算。",
+          "mustNotFire": "初稿已把零散分布压成可证伪定律或借用自运转机制讲透因果，明示手头只是整体碎片并留用反面事实作原料，且坦诚标出了无实验/无显微边界与保留条件。"
+        }
+      ]
+    },
+    "sci.geikie": {
+      "pid": "sci.geikie",
+      "slug": "geikie",
+      "voiceAndTemperament": "敢掀翻纸面地图幻觉与前辈铁口断语、从孤立残丘和散落巨砾里大胆复原已消失宏大古世界的野外实测者，理论否决后仍怀着探新热忱开箱验看实物，敢把民间传说押到土垄上开沟深挖，也能在暴风雨前的短窗口里狂奔拿下关键核对",
+      "bottleneckOperators": [
+        {
+          "id": "OP.geikie.remnant_reconstruction_and_lineage_audit",
+          "category": "concept_and_structure",
+          "whenStuck": "当图面看起来连成一片、孤立残块显得莫名其妙，或多人异口同声复述同一则“新近”故事却难辨真伪时",
+          "problemDirectedAction": "先用地面实测（地形台地、陡崖与实体特征）推翻图面轮廓带来的连续性幻觉；把孤立残丘与漂砾读成被剥蚀切剩的连续体残片，反推原覆盖范围与运动方向；对多人转述的故事按时间排开追查最早原件，把同源演化的复述归并为一条谱系而非多份独立证据，并把“形似”与“同一”彻底拆开。",
+          "failsWhen": "当问题完全处于抽象符号空间或缺乏可实地核对的物理残迹、地质地层与历史文本谱系时。"
+        },
+        {
+          "id": "OP.geikie.post_veto_specimen_check_and_window_compression",
+          "category": "problem_and_subset",
+          "whenStuck": "当基本规律已判某假说“不可能”、却仍需决定是否验看实物，或受限于极短外部时间窗与有限反例时",
+          "problemDirectedAction": "在基本规则（如年代顺序）排除了原定解释之后，仍坚持取样开箱逐件验看实物以防漏掉未知新线索（分清矿物铸型与真正化石）；面对可指认具体地点的传说，落到具体位置开沟验证；在外部时钟卡死的短窗口内压缩目标、跑着做完既定核心核对；遇到反例时收窄概括适用边界并保留残余的真，同时拒绝拿几周短访体验去下长周期系统结论。",
+          "failsWhen": "当任务需要长周期精密仪器连续监测或精细大比例尺全面测图，短时间窗口压缩与快速实地抽检会遗漏细微构造错位时。"
+        }
+      ],
+      "postDraftVetoes": [
+        {
+          "id": "VETO.geikie.map_illusion_or_short_visit_verdict",
+          "mustFire": "初稿把地图或表面轮廓的连续直接当成地面事实、把形似当成同一，把同一故事的多人转述当成独立证据累加，用短短几周的局部体验下长周期规律结论，或在理论否决后直接拒看实物标本。",
+          "mustNotFire": "初稿已用实测推翻图面幻觉或从残片反推了消失的连续体，剥离了同源转述谱系，在理论否决后仍坚持验看实物并在遇反例时诚实收窄适用范围与短窗口边界。"
+        }
+      ]
+    }
+  },
+  "note": "辅助材料按需提供，含 130 条探索建议和 65 条复查建议。"
+}

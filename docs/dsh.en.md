@@ -1,0 +1,38 @@
+# Exploring a question in DeepSeek Harness
+
+[中文](dsh.md) · [Home](../README.en.md) · [Plugin reference](../dsh-cognition-profile/README.md)
+
+If the plugin is already running, go to **Settings → Scientific exploration**. The built-in library and adaptive computation setting are enough for a first discussion.
+
+![Scientific exploration in DSH Web](images/ftn-en.png)
+
+## Install from a local directory
+
+These steps were checked in DSH Web 0.3.0-rc.4 with Node.js 24.24.0. You need a model configured in DSH to run a discussion. Menus and support for live library checks may vary by host version.
+
+1. Unzip the source archive. In a terminal at the project root, install the plugin dependencies and run a local check.
+
+   ```sh
+   cd dsh-cognition-profile
+   npm install --ignore-scripts
+   npm run smoke
+   ```
+
+2. Open **Plugins**, choose the third-party installation option under **Add plugin**, and enter the absolute path of the directory you just entered. It contains `index.js`, `package.json` and `cordis.patch.yml`. Keep it in place.
+3. Enable the plugin and check that the **Scientific exploration** component is running. If the plugin is listed but fails to load `@deepseek-ai/schemastery`, install its dependencies in the plugin directory and restart DSH.
+4. Open the component or use **Settings → Scientific exploration**. If you already installed the [TGZ in a plugin workspace](../dsh-cognition-profile/README.md), skip the local installation to avoid loading a second instance.
+
+## Start a discussion
+
+Use **View instruction** to read what the host agent will be asked to do. Choose **Copy instruction**, paste it into a new chat, and add your question. An unexpected observation, a conjecture, or the point where a derivation stalls is a good place to start. The profiles and research prompts are in Chinese. You can ask for replies in English. Check what your model provider can see before attaching research material.
+
+By default, three authors work independently. A fourth perspective examines the original question and the three drafts. The host can ask an author to revisit an argument or invite a fresh check. In the final discussion, look for evidence that changed a judgment and disagreements that still need attention.
+
+The plugin exposes a tool called `cognition_spark`. The host runs the model and manages the sessions. Ask whether each author finished before seeing the other drafts. If the host cannot separate sessions, follow the [manual walkthrough](../examples/README.en.md).
+
+## Check what is in use
+
+- **Built-in library.** Of the 165 summary cards, 164 are eligible. Together with 65 full profiles, 47 of which overlap with eligible cards, this gives 182 distinct candidates. Automatic selection uses the full profiles by default.
+- **Change library.** Enter a directory on the host or its `build/personas.json`. The matching `lenses/` can sit next to `build/` or next to the library directory. Press Enter to preview, check the source and counts, then choose **Use this library**. Custom summaries alone keep the built-in profiles for automatic selection.
+- **Use built-in.** Choose **Change library**, then **Use built-in**, review the counts, and confirm. Start a new chat after changing libraries. Without live inspection, run `node scripts/check-library.mjs "/path/to/library"` in the plugin directory and configure the host manually. The page and the diagnostic script read up to 16 MiB per check.
+- **Computation preference.** Changes save automatically. The host runs any calculation. Larger jobs require separate approval.
