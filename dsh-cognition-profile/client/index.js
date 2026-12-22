@@ -7,8 +7,9 @@ window.__ModuleLoader__.load({
     const NS = 'cognition-profile'
     const DICT = {
       "zh": {
-        "nav": "科研群像探索",
-        "title": "科研群像探索",
+        "nav": "科学家群像探索",
+        "kicker": "FORGET THE NAMES",
+        "title": "科学家群像探索",
         "intro": "让 AI 像科学家一样思考。",
         "start": "开始一次探索",
         "guide": "复制指令，粘贴到新会话，再写下你的问题或观察。",
@@ -61,8 +62,9 @@ window.__ModuleLoader__.load({
         "unchanged": "当前卡库未改变。"
       },
       "en": {
-        "nav": "Scientific exploration",
-        "title": "Scientific exploration",
+        "nav": "Forget the Names",
+        "kicker": "DSH PLUGIN",
+        "title": "Forget the Names",
         "intro": "Let AI think like a scientist.",
         "start": "Start an exploration",
         "guide": "Paste the instruction into a new chat and add your question or observation.",
@@ -253,7 +255,7 @@ window.__ModuleLoader__.load({
             sym && icon(sym),t(key))
           const error = (key, extra) => h('div',{role:'alert',className:'ftn-error'},t(key),extra ? ' '+extra : '')
           const wrap = (...children)=>h('section',{className:'ftn'},h('style',null,css),...children)
-          const hero = h('div',{className:'ftn-hero'},artwork(),h('div',{className:'ftn-kicker'},'Forget the Names'.toUpperCase()),h('h2',null,t('title')),desc(t('intro')))
+          const hero = h('div',{className:'ftn-hero'},artwork(),h('div',{className:'ftn-kicker'},t('kicker')),h('h2',null,t('title')),desc(t('intro')))
 
           async function check(path, candidate=false) {
             const id = ++sync.checking

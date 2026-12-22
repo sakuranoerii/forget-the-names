@@ -104,7 +104,7 @@ npm install --ignore-scripts --no-audit --no-fund ./dsh-cognition-profile-1.0.0.
 - 启动后确认工具列表中存在 `cognition_spark`，工具通过 `ctx.effect(() => ctx.tools.register(tool), 'cognition-profile: spark tool')` 注册，卸载时随 effect 自动注销（`index.js`）。
 - 若宿主提供设置服务，插件会以独立设置页形式挂载配置（`configure({ auto: false }, ctx.fiber)`，`index.js`），设置页注册失败只记录警告，不影响工具注册。没有专用设置页时，直接改宿主配置的 `cardsDir` / `exploreCompute` 即可。
 
-在支持可视化配置的 DSH Web 中打开“设置 → 科研群像探索”，也可从插件详情进入组件配置。算力建议在选定后自动保存。更换卡库时先输入宿主路径，按回车或点“检查卡库”查看摘要和完整画像的来源及数量，确认后再点“应用此卡库”。检查本身不会改动当前配置。在线检查不可用时，可在插件目录按 §6.4 运行只读检查，再通过宿主配置写入路径。
+在支持可视化配置的 DSH Web 中打开“设置 → 科学家群像探索”，也可从插件详情进入组件配置。算力建议在选定后自动保存。更换卡库时先输入宿主路径，按回车或点“检查卡库”查看摘要和完整画像的来源及数量，确认后再点“应用此卡库”。检查本身不会改动当前配置。在线检查不可用时，可在插件目录按 §6.4 运行只读检查，再通过宿主配置写入路径。
 
 **配置项**（`index.js`，`lib/exploration.js`）
 

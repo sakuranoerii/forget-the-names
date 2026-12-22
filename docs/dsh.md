@@ -1,16 +1,16 @@
-# 在 DeepSeek Harness 中开始一次群像探索
+# 在 DeepSeek Harness 中使用 Forget the Names
 
 [English](dsh.en.md) · [项目首页](../README.md) · [插件配置](../dsh-cognition-profile/README.md)
 
-如果你已经启用了插件，直接打开 **设置 → 科研群像探索**。第一次使用时保留内置卡库和自适应算力即可。
+如果你已经启用了插件，直接打开 **设置 → 科学家群像探索**。第一次使用时保留内置卡库和自适应算力即可。
 
-![DSH 中的科研群像探索设置页](images/ftn-zh.png)
+![DSH 中的科学家群像探索设置页](images/ftn-zh.png)
 
 ## 从本地安装
 
 以下路径在 DSH Web 0.3.0-rc.4、Node.js 24.24.0 下验证。实际讨论还需要在 DSH 配置模型。其他宿主版本的菜单和在线检查能力可能不同。
 
-1. 解压源码，在项目根目录打开终端。运行以下命令，准备插件依赖并检查能否加载工具。
+1. 从[仓库首页](https://github.com/sakuranoerii/forget-the-names)选择 **Code → Download ZIP**，解压后在项目根目录打开终端。运行以下命令安装插件依赖并检查工具能否加载。
 
    ```sh
    cd dsh-cognition-profile
@@ -18,9 +18,9 @@
    npm run smoke
    ```
 
-2. 在 DSH 网页进入 **插件 → 添加插件 → 安装第三方插件**。填写上一步进入的插件目录的绝对路径。它应直接包含 `index.js`、`package.json` 和 `cordis.patch.yml`。保留这个目录。
-3. 选择启用，查看“科学家群像探索”详情中的组件是否显示“运行中”。如果只显示“已安装”并提示缺少 `@deepseek-ai/schemastery`，请先在插件目录补装依赖，再重启 DSH。
-4. 从组件进入配置，或打开全局设置中的“科研群像探索”。如果你已经通过 [TGZ 和插件工作区](../dsh-cognition-profile/README.md) 接入，请跳过本地安装，避免重复加载。
+2. 在 DSH 网页进入 **插件**，打开“添加插件”旁的下拉菜单，选择 **安装第三方插件**。填写上一步进入的插件目录的绝对路径。它应直接包含 `index.js`、`package.json` 和 `cordis.patch.yml`。保留这个目录。
+3. 启用 **Forget the Names · 科学家群像探索**，确认插件详情中的组件显示“运行中”。如果只显示“已安装”并提示缺少 `@deepseek-ai/schemastery`，请先在插件目录补装依赖，再重启 DSH。
+4. 从组件进入配置，或打开全局设置中的“科学家群像探索”。如果你已经通过 [TGZ 和插件工作区](../dsh-cognition-profile/README.md) 接入，请跳过本地安装，避免重复加载。
 
 ## 与 AI 一起研究
 

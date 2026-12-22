@@ -1,16 +1,16 @@
-# Forget the Names · DSH 群像探索插件
+# Forget the Names · 科学家群像探索
 
 **让 AI 像科学家一样思考。**
 
-打开 **设置 → 科研群像探索**，点击 **复制指令**，在新会话中粘贴，再写下你的问题。你可以先点 **查看指令**。插件默认使用内置材料，不需要下载额外卡库。
+打开 **设置 → 科学家群像探索**，点击 **复制指令**，在新会话中粘贴，再写下你的问题。你可以先点 **查看指令**。插件默认使用内置材料，不需要下载额外卡库。
 
 **Let AI think like a scientist.**
 
 ## Quick start
 
-For a local installation, open the directory containing this README and run `npm install --ignore-scripts`, then `npm run smoke`. In the DSH plugin manager, install the local directory and enable it. Keep the directory in place. For a tarball install, run `npm install --ignore-scripts ./dsh-cognition-profile-1.0.0.tgz` in the host’s plugin workspace, then load the bundle or apply the Cordis configuration below once.
+For a local installation, open the directory containing this README and run `npm install --ignore-scripts`, then `npm run smoke`. In the DSH plugin manager, install the local directory and enable **Forget the Names**. Keep the directory in place. For a tarball install, run `npm install --ignore-scripts ./dsh-cognition-profile-1.0.0.tgz` in the host’s plugin workspace, then load the bundle or apply the Cordis configuration below once.
 
-In **Settings → Scientific exploration**, choose **Copy instruction**. Paste into a new chat and add your question. The host needs a configured model. FTN prepares prompts in Chinese. Ask the host to use separate sessions for the first drafts and to report any limitations. The computation menu saves automatically. To switch libraries, check the proposed path and confirm the preview. A custom summary without matching profiles still uses the built-in profiles for automatic selection.
+In **Settings → Forget the Names**, choose **Copy instruction**. Paste into a new chat and add your question. The host needs a configured model. FTN prepares prompts in Chinese. Ask the host to use separate sessions for the first drafts and to report any limitations. The computation menu saves automatically. To switch libraries, check the proposed path and confirm the preview. A custom summary without matching profiles still uses the built-in profiles for automatic selection.
 
 ## 安装与启用
 
@@ -20,7 +20,7 @@ In **Settings → Scientific exploration**, choose **Copy instruction**. Paste i
 
 1. 解压源码，进入含本文件、`package.json` 和 `index.js` 的 `dsh-cognition-profile/`。在此目录先运行 `npm install --ignore-scripts`，再运行 `npm run smoke`。后者用样稿检查工具注册、五个动作与卸载，不调用模型。
 2. 在 DSH 的“插件”页打开“添加插件”旁的菜单，选择“安装第三方插件”，输入上一步目录的绝对路径并启用。保留该目录。仅添加本地链接不会替你安装目录中的依赖。
-3. 确认“科学家群像探索”组件显示“运行中”，在新会话中检查 `cognition_spark` 是否可用。若显示“已安装”却提示缺少依赖，请回到插件目录执行第一步，再重启宿主。
+3. 打开 **Forget the Names · 科学家群像探索**，确认组件显示“运行中”，在新会话中检查 `cognition_spark` 是否可用。若显示“已安装”却提示缺少依赖，请回到插件目录执行第一步，再重启宿主。
 
 ### 在宿主工作区使用 TGZ
 
@@ -73,7 +73,7 @@ In **Settings → Scientific exploration**, choose **Copy instruction**. Paste i
 
 ## 材料与配置
 
-在 **设置 → 科研群像探索** 中查看当前材料。内置库包含 165 张摘要卡和 65 份完整画像。去除不可指定卡片、合并重叠身份后，共有 182 位可指定人选。默认从完整画像中选择三个起草视角与一个独立审视视角。
+在 **设置 → 科学家群像探索** 中查看当前材料。内置库包含 165 张摘要卡和 65 份完整画像。去除不可指定卡片、合并重叠身份后，共有 182 位可指定人选。默认从完整画像中选择三个起草视角与一个独立审视视角。
 
 - **算力建议** 选择后自动保存。实际资源安排由宿主决定。
 - **更换卡库** 填写宿主上的目录或文件路径，按回车或点击“检查卡库”预览实际来源与数量。核对后点“应用此卡库”。“恢复内置”也需确认。遇到其他页面同时编辑时，先核对重新读取的配置。

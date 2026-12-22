@@ -1,16 +1,16 @@
-# Exploring a question in DeepSeek Harness
+# Using Forget the Names in DeepSeek Harness
 
 [中文](dsh.md) · [Home](../README.en.md) · [Plugin reference](../dsh-cognition-profile/README.md)
 
-If the plugin is already running, go to **Settings → Scientific exploration**. The built-in library and adaptive computation setting are enough for a first discussion.
+If the plugin is already running, go to **Settings → Forget the Names**. The built-in library and adaptive computation setting are enough for a first discussion.
 
-![Scientific exploration in DSH Web](images/ftn-en.png)
+![Forget the Names in DSH Web](images/ftn-en.png)
 
 ## Install from a local directory
 
 These steps were checked in DSH Web 0.3.0-rc.4 with Node.js 24.24.0. You need a model configured in DSH to run a discussion. Menus and support for live library checks may vary by host version.
 
-1. Unzip the source archive. In a terminal at the project root, install the plugin dependencies and run a local check.
+1. On the [repository home page](https://github.com/sakuranoerii/forget-the-names), choose **Code → Download ZIP** and extract the archive. In a terminal at the project root, install the plugin dependencies and run a local check.
 
    ```sh
    cd dsh-cognition-profile
@@ -18,9 +18,9 @@ These steps were checked in DSH Web 0.3.0-rc.4 with Node.js 24.24.0. You need a 
    npm run smoke
    ```
 
-2. Open **Plugins**, choose the third-party installation option under **Add plugin**, and enter the absolute path of the directory you just entered. It contains `index.js`, `package.json` and `cordis.patch.yml`. Keep it in place.
-3. Enable the plugin and check that the **Scientific exploration** component is running. If the plugin is listed but fails to load `@deepseek-ai/schemastery`, install its dependencies in the plugin directory and restart DSH.
-4. Open the component or use **Settings → Scientific exploration**. If you already installed the [TGZ in a plugin workspace](../dsh-cognition-profile/README.md), skip the local installation to avoid loading a second instance.
+2. Open **Plugins**, use the arrow next to **Add plugin** to choose the third-party installation option, and enter the absolute path of the directory you just entered. It contains `index.js`, `package.json` and `cordis.patch.yml`. Keep it in place.
+3. Enable **Forget the Names** and check that the component is running. If the plugin is listed but fails to load `@deepseek-ai/schemastery`, install its dependencies in the plugin directory and restart DSH.
+4. Open the component or use **Settings → Forget the Names**. If you already installed the [TGZ in a plugin workspace](../dsh-cognition-profile/README.md), skip the local installation to avoid loading a second instance.
 
 ## Start a discussion
 

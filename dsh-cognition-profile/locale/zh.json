@@ -1,11 +1,12 @@
 {
   "meta": {
-    "title": "科学家群像探索",
+    "title": "Forget the Names · 科学家群像探索",
     "description": "让 AI 像科学家一样思考。"
   },
   "section": {
-    "nav": "科研群像探索",
-    "title": "科研群像探索",
+    "nav": "科学家群像探索",
+    "kicker": "FORGET THE NAMES",
+    "title": "科学家群像探索",
     "intro": "让 AI 像科学家一样思考。",
     "start": "开始一次探索",
     "guide": "复制指令，粘贴到新会话，再写下你的问题或观察。",
