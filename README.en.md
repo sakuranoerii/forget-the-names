@@ -48,9 +48,9 @@ Once you have all three drafts, run the `--resume` command shown in the terminal
 
 ### Have an agent run the discussion
 
-An agent with access to tools or a local shell can follow the [instructions for hosting a discussion](SKILL.md). Use the standalone core to integrate FTN into an existing application. For DeepSeek Harness, follow the [illustrated guide](docs/dsh.en.md) to install **Forget the Names** from source.
+An agent with access to tools or a local shell can follow the [instructions for hosting a discussion](SKILL.md). Use the standalone core to integrate FTN into an existing application. For DeepSeek Harness, follow the [illustrated guide](docs/dsh.en.md) to install **Forget the Names** from the project’s plugin index or a local directory.
 
-The source code is enough for a manual run. If you need installable packages, download `forget-the-names-1.0.0.zip` from GitHub Releases for both packages or choose an individual `.tgz` file. GitHub’s automatic `Source code` archives omit `dist/`.
+The source code is enough for a manual run. If you need installable packages, download `forget-the-names-1.0.1.zip` from [GitHub Releases](https://github.com/sakuranoerii/forget-the-names/releases) for both packages or choose an individual `.tgz` file. GitHub’s automatic `Source code` archives omit `dist/`.
 
 | Topic | Documentation |
 | --- | --- |

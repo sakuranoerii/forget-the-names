@@ -6,6 +6,20 @@
 
 ![DSH 中的科学家群像探索设置页](images/ftn-zh.png)
 
+## 从项目索引安装
+
+在支持自定义插件索引的 DSH 中，可以直接安装 FTN。若没有这个选项，按下一节从本地安装即可。两种方式任选一种。
+
+1. 在 **插件 → 实验性插件** 中启用 **自定义插件索引**。
+2. 打开 **发现 → 添加索引源**，粘贴以下地址。这个索引由 FTN 项目维护。
+
+   ```text
+   https://raw.githubusercontent.com/sakuranoerii/forget-the-names/dsh-index/index.json
+   ```
+
+3. 选择 **Forget the Names · 科学家群像探索**，在安装确认框中核对仓库 `sakuranoerii/forget-the-names` 和目录 `dsh-cognition-profile`，然后安装并启用。
+4. 打开 **设置 → 科学家群像探索**。开始讨论前，请先在 DSH 中配置模型。
+
 ## 从本地安装
 
 以下路径在 DSH Web 0.3.0-rc.4、Node.js 24.24.0 下验证。实际讨论还需要在 DSH 配置模型。其他宿主版本的菜单和在线检查能力可能不同。

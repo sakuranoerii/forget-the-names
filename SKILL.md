@@ -3,7 +3,7 @@ name: forget-the-names
 description: Use scientific research experiences to explore open questions, develop competing explanations, revisit assumptions and synthesize independent lines of reasoning. 适用于科研群像探索、寻找新问题、理论推演和实验构想。
 ---
 
-# Forget the Names, Keep the Mind · v1.0.0
+# Forget the Names, Keep the Mind · v1.0.1
 
 用户明确要求群像探索时使用完整流程。一般事实或一步可解的计算直接回答。局部科研取舍可以只展开最有价值的切入点。
 

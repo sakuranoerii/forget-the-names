@@ -6,6 +6,20 @@ If the plugin is already running, go to **Settings → Forget the Names**. The b
 
 ![Forget the Names in DSH Web](images/ftn-en.png)
 
+## Install from the FTN plugin index
+
+Choose one installation method. If your DSH version does not offer custom indexes, use the local installation instructions below.
+
+1. Under **Plugins → Experimental plugins**, enable **Custom plugin indexes**.
+2. Open **Discover → Add index source** and paste the following URL. The FTN project maintains this index.
+
+   ```text
+   https://raw.githubusercontent.com/sakuranoerii/forget-the-names/dsh-index/index.json
+   ```
+
+3. Select **Forget the Names**. Check that the installation prompt lists the repository `sakuranoerii/forget-the-names` and directory `dsh-cognition-profile`, then install and enable the plugin.
+4. Open **Settings → Forget the Names**. Make sure DSH has a model configured before you start a discussion.
+
 ## Install from a local directory
 
 These steps were checked in DSH Web 0.3.0-rc.4 with Node.js 24.24.0. You need a model configured in DSH to run a discussion. Menus and support for live library checks may vary by host version.

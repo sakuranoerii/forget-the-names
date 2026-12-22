@@ -8,13 +8,27 @@
 
 ## Quick start
 
-For a local installation, open the directory containing this README and run `npm install --ignore-scripts`, then `npm run smoke`. In the DSH plugin manager, install the local directory and enable **Forget the Names**. Keep the directory in place. For a tarball install, run `npm install --ignore-scripts ./dsh-cognition-profile-1.0.0.tgz` in the host’s plugin workspace, then load the bundle or apply the Cordis configuration below once.
+If your DSH version supports **Custom plugin indexes**, enable it under **Plugins → Experimental plugins**. In **Discover**, choose **Add index source** and paste the FTN index URL below. Check that the source is `sakuranoerii/forget-the-names` and install **Forget the Names**. Choose just one installation method.
+
+```text
+https://raw.githubusercontent.com/sakuranoerii/forget-the-names/dsh-index/index.json
+```
+
+For a local installation, open the directory containing this README and run `npm install --ignore-scripts`, then `npm run smoke`. In the DSH plugin manager, install the local directory and enable **Forget the Names**. Keep the directory in place. For a tarball install, run `npm install --ignore-scripts ./dsh-cognition-profile-1.0.1.tgz` in the host’s plugin workspace, then load the bundle or apply the Cordis configuration below once.
 
 In **Settings → Forget the Names**, choose **Copy instruction**. Paste into a new chat and add your question. The host needs a configured model. FTN prepares prompts in Chinese. Ask the host to use separate sessions for the first drafts and to report any limitations. The computation menu saves automatically. To switch libraries, check the proposed path and confirm the preview. A custom summary without matching profiles still uses the built-in profiles for automatic selection.
 
 ## 安装与启用
 
-插件包名为 `@local/dsh-cognition-profile`，版本为 **1.0.0**。需要 Node.js 22 以上（含 22），同时满足宿主自身要求。插件声明的 DSH 范围为 `>=0.2.3-alpha.4 <0.4.0-0`。本页操作在 DSH Web 0.3.0-rc.4 和 Node.js 24.24.0 下验证。离线安装前请准备 `@deepseek-ai/schemastery` 及其依赖的镜像或缓存。
+插件包名为 `@local/dsh-cognition-profile`，版本为 **1.0.1**。需要 Node.js 22 以上（含 22），同时满足宿主自身要求。插件声明的 DSH 范围为 `>=0.2.3-alpha.4 <0.4.0-0`。本页操作在 DSH Web 0.3.0-rc.4 和 Node.js 24.24.0 下验证。离线安装前请准备 `@deepseek-ai/schemastery` 及其依赖的镜像或缓存。
+
+### 从项目索引安装
+
+安装方式任选一种。打开 **插件 → 实验性插件 → 自定义插件索引**，在 **发现 → 添加索引源** 中粘贴以下地址。选择 **Forget the Names · 科学家群像探索**，确认来源为 `sakuranoerii/forget-the-names` 后安装并启用。此索引由 FTN 项目维护。若没有这个菜单，可按下文从本地安装。
+
+```text
+https://raw.githubusercontent.com/sakuranoerii/forget-the-names/dsh-index/index.json
+```
 
 ### 在网页中添加本地插件
 
@@ -24,7 +38,7 @@ In **Settings → Forget the Names**, choose **Copy instruction**. Paste into a 
 
 ### 在宿主工作区使用 TGZ
 
-已有可管理的插件工作区时也可选这条路径。核对发布文件的 `SHA256SUMS.txt`，在该工作区执行 `npm install --ignore-scripts ./dsh-cognition-profile-1.0.0.tgz`。确保宿主能从该处解析插件包。
+已有可管理的插件工作区时也可选这条路径。核对发布文件的 `SHA256SUMS.txt`，在该工作区执行 `npm install --ignore-scripts ./dsh-cognition-profile-1.0.1.tgz`。确保宿主能从该处解析插件包。
 
 本包自带 [Cordis 补丁](cordis.patch.yml)。使用支持 bundle 的宿主时，将包名加入配置的 `dsh.profile.bundles` 列表，保留原有项目。已通过网页启用或自动加载补丁时无需再次添加。手动配置 Cordis 的宿主可在插件列表中加入以下实例。
 

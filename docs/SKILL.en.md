@@ -1,4 +1,4 @@
-# Forget the Names, Keep the Mind · v1.0.0
+# Forget the Names, Keep the Mind · v1.0.1
 
 [Project home](../README.en.md) · [Original SKILL.md](../SKILL.md) · [Host guide and code](hosting.en.md)
 

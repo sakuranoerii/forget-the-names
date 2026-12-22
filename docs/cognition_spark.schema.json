@@ -1,5 +1,5 @@
 {
-  "$comment": "Forget the Names 1.0.0. Input schema at parameters. Output schema at output.schema. For each action and its response fields, see INTEGRATION.md.",
+  "$comment": "Forget the Names 1.0.1. Input schema at parameters. Output schema at output.schema. For each action and its response fields, see INTEGRATION.md.",
   "name": "cognition_spark",
   "description": "Scientific exploration with de-labeled research experiences (科学家群像探索). Pass the original question as brief. Render independent perspectives, then use their drafts for an independent critique, optional targeted revision and synthesis. The tool prepares prompts for the host model. Reuse the same brief and session_token between stages. Optional address mode uses five introducer categories.",
   "parameters": {

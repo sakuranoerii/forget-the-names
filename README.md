@@ -48,9 +48,9 @@ node examples/explore.mjs
 
 ### 让智能体主持
 
-如果你的智能体能调用工具或运行本地命令，可以让它按照[运行指令](SKILL.md)主持讨论。要在已有程序中使用 FTN，可以接入独立核心。在 DeepSeek Harness 中，可以按[图文指南](docs/dsh.md)从源码安装 **Forget the Names · 科学家群像探索**。
+如果你的智能体能调用工具或运行本地命令，可以让它按照[运行指令](SKILL.md)主持讨论。要在已有程序中使用 FTN，可以接入独立核心。在 DeepSeek Harness 中，可以按[图文指南](docs/dsh.md)通过项目索引或本地源码安装 **Forget the Names · 科学家群像探索**。
 
-两个安装包都可以从 GitHub Releases 下载。你可以选用包含源码和两个安装包的 `forget-the-names-1.0.0.zip`，或单独下载所需的 `.tgz` 文件。GitHub 自动生成的 `Source code` 压缩包不含 `dist/`。
+两个安装包都可以从 [GitHub Releases](https://github.com/sakuranoerii/forget-the-names/releases) 下载。你可以选用包含源码和两个安装包的 `forget-the-names-1.0.1.zip`，或单独下载所需的 `.tgz` 文件。GitHub 自动生成的 `Source code` 压缩包不含 `dist/`。
 
 | 想进一步了解 | 相关文档 |
 | --- | --- |

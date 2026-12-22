@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-cognition-profile",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "让 AI 像科学家一样思考。",
   "type": "module",
   "exports": {

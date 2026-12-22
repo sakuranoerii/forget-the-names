@@ -11,5 +11,5 @@ authors:
   - family-names: Li
     given-names: Tianyi
     email: "tyli25@stu.pku.edu.cn"
-version: "1.0.0"
+version: "1.0.1"
 repository-code: "https://github.com/sakuranoerii/forget-the-names"

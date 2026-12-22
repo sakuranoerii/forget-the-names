@@ -7,7 +7,7 @@ Your host keeps the research question, calls a model, and stores the replies. FT
 ## Choose an entry point
 
 - **Registered tool.** If your host provides `cognition_spark`, call it directly with the actions below. For DeepSeek Harness, follow the [plugin quick start](../dsh-cognition-profile/README.md).
-- **JavaScript.** Use Node.js 22 or later. Copy `forget-the-names-core-1.0.0.tgz` from the distribution’s `dist/` folder or the release assets to your application directory. Run `npm install --offline --ignore-scripts --no-audit ./forget-the-names-core-1.0.0.tgz`. No model client is included. If you already have the source tree, save the example below as `host.mjs` in its root and replace the package import with `import { createSparkTool } from './dsh-cognition-profile/lib/exploration.js'`. No installation is needed for this path.
+- **JavaScript.** Use Node.js 22 or later. Copy `forget-the-names-core-1.0.1.tgz` from the distribution’s `dist/` folder or the release assets to your application directory. Run `npm install --offline --ignore-scripts --no-audit ./forget-the-names-core-1.0.1.tgz`. No model client is included. If you already have the source tree, save the example below as `host.mjs` in its root and replace the package import with `import { createSparkTool } from './dsh-cognition-profile/lib/exploration.js'`. No installation is needed for this path.
 - **Command line.** From the source root run `node dsh-cognition-profile/scripts/explore.mjs < request.json`. Supply a UTF-8 JSON object with at least `brief`. Each call starts a new process. Repeat the exact question, seed, and selection settings on every call. Omit `session_token`. The separate [manual script](../examples/README.en.md) handles the files for you.
 
 ## Who sees which messages?

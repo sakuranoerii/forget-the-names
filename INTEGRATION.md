@@ -2,13 +2,13 @@
 
 [项目首页](README.md) · [英文主持示例](docs/hosting.en.md) · [独立核心](CORE.md) · [DSH 插件](dsh-cognition-profile/README.md) · [工具定义 JSON](docs/cognition_spark.schema.json)
 
-本文面向把 **Forget the Names 1.0.0** 接入现有科研工作流的开发者。假设你想让三个智能体分别研究同一个疑问，再请另一位审视它们的初稿。FTN 的 `cognition_spark` 工具在本地选取研究经历、组织每一轮提示。你的程序负责调用模型、安排会话与可见材料、保管各席草稿，以及执行和核验推导中用到的计算。
+本文面向把 **Forget the Names 1.0.1** 接入现有科研工作流的开发者。假设你想让三个智能体分别研究同一个疑问，再请另一位审视它们的初稿。FTN 的 `cognition_spark` 工具在本地选取研究经历、组织每一轮提示。你的程序负责调用模型、安排会话与可见材料、保管各席草稿，以及执行和核验推导中用到的计算。
 
 | 你想做什么 | 阅读位置 | 准备什么 |
 | --- | --- | --- |
 | 先看一份真实的输入和输出 | [命令行](#23-命令行) | 源码与 Node.js 22+ |
-| 在 DSH 内注册工具 | [插件](#21-dsh-插件) | `dsh-cognition-profile-1.0.0.tgz` 与 DSH 宿主 |
-| 在 Node 程序里调用 | [进程内 API](#22-node-api) | `forget-the-names-core-1.0.0.tgz` 或源码 |
+| 在 DSH 内注册工具 | [插件](#21-dsh-插件) | DSH 宿主与[项目索引](docs/dsh.md)，或 `dsh-cognition-profile-1.0.1.tgz` |
+| 在 Node 程序里调用 | [进程内 API](#22-node-api) | `forget-the-names-core-1.0.1.tgz` 或源码 |
 | 在 Python 等框架里调用 | [子进程](#92-python) | 能启动 Node 的运行环境 |
 | 联调五个动作 | [参数表](#32-参数表) · [请求示例](#94-五份-json-请求) · [验证清单](#10-快速验证清单) | 同一轮的原题、选人参数及各席输出 |
 
@@ -77,14 +77,14 @@ FTN 接受 JSON 请求，返回提示和结果元数据。执行过程中只读�
 | Node.js | 插件需要 22 或更新版本，同时满足所选 DSH 版本自身的要求 |
 | DSH | 插件声明 `>=0.2.3-alpha.4 <0.4.0-0`，宿主须提供工具注册服务。请在实际使用的版本上按 §10 复验 |
 | 运行依赖 | `@deepseek-ai/schemastery ^3.20.0-alpha.4` |
-| 本地包 | `@local/dsh-cognition-profile`，版本 `1.0.0` |
+| 本地包 | `@local/dsh-cognition-profile`，版本 `1.0.1` |
 
 **接入已有 DSH 宿主**
 
 在宿主工作区安装已核验的插件包。下例假定已将该 TGZ 复制到工作区当前目录。离线环境需预备 `@deepseek-ai/schemastery` 及其依赖的镜像或缓存。宿主若已自动加入实例，跳过手动添加配置。
 
 ```sh
-npm install --ignore-scripts --no-audit --no-fund ./dsh-cognition-profile-1.0.0.tgz
+npm install --ignore-scripts --no-audit --no-fund ./dsh-cognition-profile-1.0.1.tgz
 ```
 
 若通过 DSH 的“安装第三方插件”添加本地目录，先进入解压后的 `dsh-cognition-profile/` 运行 `npm install --ignore-scripts --no-audit --no-fund` 和 `npm run smoke`，再选择这个目录并启用插件。使用 `link:` 时宿主直接从该目录加载代码，需保留目录和依赖。请在组件详情确认状态为“运行中”。
@@ -148,7 +148,7 @@ npm install --ignore-scripts --no-audit --no-fund ./dsh-cognition-profile-1.0.0.
 mkdir try-core
 cd try-core
 npm init -y
-npm install --offline --ignore-scripts --no-audit --no-fund ../forget-the-names-core-1.0.0.tgz
+npm install --offline --ignore-scripts --no-audit --no-fund ../forget-the-names-core-1.0.1.tgz
 node --input-type=module -e "import {createSparkTool} from 'forget-the-names-core';const r=await createSparkTool().execute({brief:'两只钟如何对钟？'});console.log(r.ok,r.isolated_packets.length)"
 ```
 
@@ -653,7 +653,7 @@ node dsh-cognition-profile/scripts/explore.mjs --help
 | `visibility` | `hidden`/`labeled`/`named`，影响提示中的标签与响应字段 |
 | `seat_pids` / `critic_pid` | 如使用，必须来自同一份资产，给出后直接锁定具体席位/审视者 |
 | 数据资产 | `cardsDir`（或内置数据）与 `meta.cards_version`，复现时请使用相同的数据文件 |
-| 包版本 | 记录软件版本 `1.0.0` 与实际安装包的 SHA-256 |
+| 包版本 | 记录软件版本 `1.0.1` 与实际安装包的 SHA-256。内置卡库单独计版，`meta.cards_version` 仍为 `1.0.0` |
 
 > 改变 `hostCount` 可能改变名单。在默认正交模式下，`visibility` 影响提示和响应所显示的信息，不参与选人。要复现完整提示，请保存整份 `roster`。
 

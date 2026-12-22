@@ -1,4 +1,4 @@
-# Forget the Names · 独立探索核心 · 1.0.0
+# Forget the Names · 独立探索核心 · 1.0.1
 
 需要 Node.js 22 或更新版本。核心只使用 Node 内置模块和包内数据，支持命令行与 JavaScript 调用。它准备各阶段的研究材料，由使用者选择模型来阅读、推演和写作。核心不调用模型、不联网、不代为执行研究中的计算。
 
@@ -11,7 +11,7 @@ Use Node.js 22 or newer. Install the local archive and run the example below. Th
 将本地压缩包放入工作目录，运行以下命令。安装后包名为 `forget-the-names-core`。
 
 ```sh
-npm install --offline --ignore-scripts --no-audit ./forget-the-names-core-1.0.0.tgz
+npm install --offline --ignore-scripts --no-audit ./forget-the-names-core-1.0.1.tgz
 npx --offline ftn-explore "怎样区分测量漂移与真实信号？"
 ```
 
