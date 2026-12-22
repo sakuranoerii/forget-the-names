@@ -7,7 +7,9 @@ message: >-
 authors:
   - family-names: Liu
     given-names: Shengfan
+    email: "sakuranoerii@gmail.com"
   - family-names: Li
     given-names: Tianyi
+    email: "tianyi.li@ens-paris-saclay.fr"
 version: "1.0.0"
 repository-code: "https://github.com/sakuranoerii/forget-the-names"

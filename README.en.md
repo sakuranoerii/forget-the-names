@@ -2,7 +2,7 @@
 
 [中文](README.md) · **English**　|　[A note from the authors](FOREWORD.en.md) · [写在开源之际](FOREWORD.md)
 
-**Co-first authors**　Shengfan Liu · Tianyi Li　｜　[Cite this software](CITATION.cff)
+**Co-first authors**　[Shengfan Liu](mailto:sakuranoerii@gmail.com) · [Tianyi Li](mailto:tianyi.li@ens-paris-saclay.fr)　｜　[Cite this software](CITATION.cff)
 
 **Forget the Names (FTN) is an open-source project exploring how AI might think like a scientist.**
 
