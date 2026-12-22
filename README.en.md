@@ -82,6 +82,10 @@ Sometimes it takes an entire research project to find the question that opens th
 - **[What Gets Left Out of a Paper](FOREWORD.en.md#ii-what-gets-left-out-of-a-paper)** · Tianyi Li<br>
   If AI understood every paper ever written, what might it still miss about the judgments that shaped the research?
 
+## Acknowledgements
+
+We thank ZQuantum (Beijing) Technology Co., Ltd. for supporting this project.
+
 ## Sources and license
 
 The code is available under the [MIT License](LICENSE). Third-party material retains its own terms.
