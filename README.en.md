@@ -16,7 +16,7 @@ We’ve drawn on accounts of these experiences to write research profiles, leavi
 
 ## How a discussion works
 
-In a group exploration, AI draws on different scientists’ research experiences to work through the same problem independently in several sessions. The drafts then come together for review. We hope those experiences help the model decide which details matter and which ideas to test. A passing observation in one draft might help explain why an argument in another keeps breaking down.
+Each drafting session starts with your original question and a different research profile. The model decides independently which details to pursue and which ideas to test. When you read the drafts side by side, a passing observation in one may explain why an argument in another keeps breaking down.
 
 You can start with a tentative conjecture, a derivation you’re stuck on, or a few observations you can’t yet explain. If you’ve already tried a few approaches, it helps to mention which results surprised you.
 
@@ -78,9 +78,9 @@ We welcome examples in Issues that you can share publicly. We’re especially in
 Sometimes it takes an entire research project to find the question that opens the paper. A few lines of algebra we later cross out or a passing remark from a colleague can change the course of the work without leaving a trace on the page.
 
 - **[While the Question Is Still Taking Shape](FOREWORD.en.md#i-while-the-question-is-still-taking-shape)** · Shengfan Liu<br>
-  What might we discover with AI while we’re still figuring out what to ask?
+  Looking back, we sometimes realize that the connection we’d struggled to make was already there in the question we asked AI.
 - **[What Gets Left Out of a Paper](FOREWORD.en.md#ii-what-gets-left-out-of-a-paper)** · Tianyi Li<br>
-  If AI understood every paper ever written, what might it still miss about how the research was done?
+  If AI understood every paper ever written, what might it still miss about the judgments that shaped the research?
 
 ## Sources and license
 
