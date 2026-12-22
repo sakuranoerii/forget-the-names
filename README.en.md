@@ -73,6 +73,15 @@ The [paper companion](paper/README.en.md) includes numerical checks for the exam
 
 We welcome examples in Issues that you can share publicly. We’re especially interested in what happened next. Did a suggestion send you back to a step in a proof, change your experimental design, or open up a more interesting question? We’d also like to hear when a plausible suggestion led you astray.
 
+## A note from the authors
+
+Sometimes it takes an entire research project to find the question that opens the paper. A few lines of algebra we later cross out or a passing remark from a colleague can change the course of the work without leaving a trace on the page.
+
+- **[While the Question Is Still Taking Shape](FOREWORD.en.md#i-while-the-question-is-still-taking-shape)** · Shengfan Liu<br>
+  What might we discover with AI while we’re still figuring out what to ask?
+- **[What Gets Left Out of a Paper](FOREWORD.en.md#ii-what-gets-left-out-of-a-paper)** · Tianyi Li<br>
+  If AI understood every paper ever written, what might it still miss about how the research was done?
+
 ## Sources and license
 
 The code is available under the [MIT License](LICENSE). Third-party material retains its own terms.
