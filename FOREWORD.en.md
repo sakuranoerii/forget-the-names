@@ -30,7 +30,9 @@ We looked for traces of that influence in scientists’ autobiographies, intervi
 
 We drew on these accounts to write profiles of individual scientists. When we share a profile with AI, we leave out the scientist’s name. What we want to preserve is how that person approached a problem before they knew the answer. We hope that perspective can help AI find a way into a problem that didn’t even exist in the scientist’s day. That’s the idea behind the name *Forget the Names, Keep the Mind*.
 
-Even the most perceptive scientist has blind spots. We ask several AI agents to explore the same problem, each drawing on a different profile. Until the first drafts are complete, none of the agents can see how the others are approaching the problem. Only then do we bring the drafts together to see where the arguments challenge or complement one another. An unfinished derivation in one draft might supply the crucial step missing from another.
+Even after a good conversation with one colleague, we often wonder what another would make of the same problem. They might notice a detail we both missed. Or all three of us might agree on what the result means and walk away with three quite different questions on our minds.
+
+In this project, we ask several AI agents to explore the same problem, each drawing on a different profile. Until the first drafts are complete, none of the agents can see how the others are approaching the problem. Only then do we bring the drafts together to see where the arguments challenge or complement one another. An unfinished derivation in one draft might supply the crucial step missing from another.
 
 How far an idea goes often depends on who picks it up next. That’s also why we’re making this project open source.
 

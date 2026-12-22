@@ -8,7 +8,9 @@
 
 When we work with AI on an unsolved problem, we hope it can develop its own judgment, spot connections we’ve missed between familiar facts, and sometimes see what’s worth investigating before we do.
 
-What scientists notice in a new problem often owes something to the questions that fascinated them, the false starts they made, and the evidence that changed their minds. We’ve drawn on accounts of those experiences to write research profiles, leaving out the names. We want to see what AI can learn from the different ways scientists approach a problem.
+Two equally accomplished scientists can agree on what a result means and still have very different ideas about what to study next. A scientist’s intuition is shaped in part by the questions that fascinated them, the false starts they made, and the evidence that changed their mind.
+
+We’ve drawn on accounts of these experiences to write research profiles, leaving out the scientists’ names. We hope that seeing the same problem through different scientists’ eyes will help AI find and pursue new lines of inquiry.
 
 [Follow a research discussion](examples/tides.en.md) · [Paper companion](paper/README.en.md) · [Try your own question](examples/README.en.md) · [Connect an agent or application](docs/hosting.en.md)
 
