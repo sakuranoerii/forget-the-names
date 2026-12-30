@@ -1,6 +1,48 @@
-# 用聊天窗口完成一次群像探索
+# 复查一轮讨论，或用自己的问题开始
 
-[项目首页](../README.md) · [English](README.en.md) · [看不见的卫星](tides.md) · [两帧之间，微粒走了几圈？](ring.md)
+[项目首页](../README.md) · [English](README.en.md) · [智能体资料索引](../docs/agent-index.md) · [文件索引 JSON](../eval/evidence.json)
+
+| 想做什么 | 从哪里开始 |
+| --- | --- |
+| 查某句话最早出现在哪一稿 | [潮汐原题和六份中文答稿](tides-record.md)按顺序收录三份初稿、独立审视、第二稿的修订和综合稿。 |
+| 核对每个阶段会发出什么提示 | [在本地重建提示](#重建潮汐案例的提示)。只用现有答稿，不调用模型。 |
+| 读整理后的推导 | [潮汐](tides.md)明确了如何理解行星中心的引潮场。[圆环](ring.md)还介绍了另一次综合提出的密拍方案，未附逐轮原稿。 |
+| 接入宿主或开始一次新讨论 | [宿主自检](host-check.mjs)使用模拟答稿。[手动示例](#1-选择一个问题)由你提供模型回答。 |
+
+## 重建潮汐案例的提示
+
+在源码根目录使用 Bash 和 Node.js 22 或更高版本。下面的命令按[文件索引](../eval/evidence.json)从原文中提取六份答稿，用[示例脚本](explore.mjs)内置的原题和选人种子 `42` 逐轮重建提示，最后打印本次新建的目录。
+
+```sh
+node --input-type=module <<'JS'
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { basename, join } from 'node:path'
+
+const read = path => readFileSync(path, 'utf8')
+const { tides } = JSON.parse(read('eval/evidence.json'))
+const record = read(tides.path).replaceAll('\r\n', '\n')
+const replies = [...record.matchAll(/<summary>(.*?)<\/summary>\n([\s\S]*?)<\/details>/g)]
+assert.deepEqual(replies.map(r => r[1]), tides.replies.map(r => r.summary))
+const run = (...args) => execFileSync(process.execPath, ['examples/explore.mjs', ...args], { encoding: 'utf8' })
+const dir = run().split(/\r?\n/)[0]
+assert.equal(read(join(dir, 'question.txt')), record.match(/^> (.+)$/m)[1])
+for (const [i, { name }] of tides.replies.entries()) {
+  const path = join(dir, name + '.reply.md')
+  assert.equal(read(path), '')
+  writeFileSync(path, replies[i][2].trim())
+  if (i >= 2) run('--resume', basename(dir))
+}
+console.log(dir)
+JS
+```
+
+目录中应有 `question.txt` 和六对文件。**`.reply.md` 来自公开原文，`.prompt.md` 由当前版本生成。** 公开记录没有保存当时发出的全部提示、模型标识、采样参数和完整会话历史。原作者在原会话中修订第二稿，重建出的 `revision-2.prompt.md` 本身没有那段历史。索引中的画像编号仅用于核查本次重建，请勿一并发给各席。
+
+可以先对读 `draft-2.reply.md` 和 `review.reply.md` 的末行，看看为什么只生成了 `revision-2.prompt.md`。再比较 `revision-2.reply.md` 与 `synthesis.reply.md`，找找推导还依赖哪些条件。[算例核查](../paper/README.md)解释了单站读数可能怎样误导这项判断。
+
+## 用聊天窗口开始新讨论
 
 准备好 **Node.js 22 或更高版本**、一个能读中文的 AI 模型和一个文本编辑器。可以全程使用同一模型。
 
@@ -58,7 +100,7 @@ node examples/explore.mjs --resume run-Ab12Cd
 CHALK_RETURN_REQUIRED | 回传目标: 思维视角 2 | 结构依据: 需要核对固定背景在作差后是否真的抵消。
 ```
 
-请按本轮审视意见保留实际判定、目标和理由。判定单独占最后一行，用纯文本，不加反引号。要求原作者修订时请写明编号，三份都要修订可写 `回传目标: 全部`。续跑后按终端列出的文件处理。
+若直接合稿，判定为 `CONVERGED_AT_N_PLUS_1`，若需独立补验，判定为 `CLOSURE_SWAP_REQUIRED`。请按本轮审视意见保留实际判定、目标和理由。判定单独占最后一行，用纯文本，不加反引号。要求原作者修订时请写明编号，三份都要修订可写 `回传目标: 全部`。续跑后按终端列出的文件处理。
 
 | 看到的文件 | 交给哪个会话 |
 | --- | --- |
@@ -74,6 +116,6 @@ CHALK_RETURN_REQUIRED | 回传目标: 思维视角 2 | 结构依据: 需要核�
 
 ## 保留记录
 
-每一轮的题面、提示和答稿都保存在本机。对已有提示或已经进入下一步的答稿做改动，可能使后面的文件失去对应关系。遇到“已有提示与当前输入不一致”时，请保留原目录，重新开始一轮。
+每一轮的题面、提示和答稿都保存在本机。若要留下可复查的研究记录，请另记软件版本、模型与设置、工具权限、附件、是否沿用会话，以及发出前对消息做的改动。无法核实的项目标为未知。对已有提示或已经进入下一步的答稿做改动，可能使后面的文件失去对应关系。遇到“已有提示与当前输入不一致”时，请保留原目录，重新开始一轮。
 
 Git 默认忽略 `.ftn-runs/`。手动打包时请单独排除它，使用外部模型前也请确认可以分享的内容。要自动组织这些步骤，可以查看[主持说明](../SKILL.md)或[接入指南](../INTEGRATION.md)。

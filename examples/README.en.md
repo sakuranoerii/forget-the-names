@@ -1,6 +1,48 @@
-# Run a discussion in separate chats
+# Inspect a discussion or start one in separate chats
 
-[Project home](../README.en.md) · [中文](README.md) · [The unseen moon](tides.en.md) · [How many laps between frames?](ring.en.md)
+[Project home](../README.en.md) · [中文](README.md) · [Agent reference](../docs/agent-index.md) · [Evidence index (JSON)](../eval/evidence.json)
+
+| Task | Start here |
+| --- | --- |
+| Find the first appearance of a claim | [Original tide question and six replies in Chinese](tides-record.md), in order. Three drafts, a review, a revision of Draft 2 and the synthesis. |
+| Inspect the prompts at each stage | [Replay the discussion locally](#replay-the-tide-discussion) using the published replies. No model calls. |
+| Study the reasoning | [The unseen moon](tides.en.md) explains the reduction to the planet’s center. [How many laps between frames?](ring.en.md) includes a later suggestion about burst sampling. The ring case has no full transcript here. |
+| Connect a host or start a new discussion | The [host check](host-check.mjs) uses synthetic replies. In the [manual walkthrough](#1-pick-a-question) you supply the model responses. |
+
+## Replay the tide discussion
+
+Run this from the source root in Bash with Node.js 22 or later. It uses the [index](../eval/evidence.json) to extract the six published replies and the [manual script](explore.mjs) to reconstruct the prompts with the built-in question and selection seed `42`. It prints the new directory.
+
+```sh
+node --input-type=module <<'JS'
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { basename, join } from 'node:path'
+
+const read = path => readFileSync(path, 'utf8')
+const { tides } = JSON.parse(read('eval/evidence.json'))
+const record = read(tides.path).replaceAll('\r\n', '\n')
+const replies = [...record.matchAll(/<summary>(.*?)<\/summary>\n([\s\S]*?)<\/details>/g)]
+assert.deepEqual(replies.map(r => r[1]), tides.replies.map(r => r.summary))
+const run = (...args) => execFileSync(process.execPath, ['examples/explore.mjs', ...args], { encoding: 'utf8' })
+const dir = run().split(/\r?\n/)[0]
+assert.equal(read(join(dir, 'question.txt')), record.match(/^> (.+)$/m)[1])
+for (const [i, { name }] of tides.replies.entries()) {
+  const path = join(dir, name + '.reply.md')
+  assert.equal(read(path), '')
+  writeFileSync(path, replies[i][2].trim())
+  if (i >= 2) run('--resume', basename(dir))
+}
+console.log(dir)
+JS
+```
+
+Expect `question.txt` and six pairs of files. **The `.reply.md` files come from the published record. The current software generates the `.prompt.md` files.** The record omits the full set of prompts sent at the time, model IDs, sampling settings and chat histories. Draft 2’s author revised in the original chat. The reconstructed `revision-2.prompt.md` alone lacks that history. Keep the reconstructed profile IDs in the index separate from participant messages.
+
+Compare `draft-2.reply.md` with the last line of `review.reply.md`. Why did only Draft 2 receive a revision prompt? Then read `revision-2.reply.md` alongside `synthesis.reply.md`. Which assumptions does the conclusion still need? The [numerical checks](../paper/README.en.md) show how one station’s measurements could mislead an observer.
+
+## Start a new discussion
 
 You’ll need **Node.js 22 or later**, a text editor, and a model that can read Chinese. You can use one model throughout.
 
@@ -59,10 +101,10 @@ node examples/explore.mjs --resume run-Ab12Cd
 Give `review.prompt.md` to a fresh chat. It already includes all three drafts. Save the full response in `review.reply.md`. Check the final decision line before resuming. If the reviewer asks only the author of Draft 2 to revisit a point, the last line could look like this.
 
 ```text
-CHALK_RETURN_REQUIRED | 回传目标: 思维视角 2 | 结构依据: Check the effect of rotation.
+CHALK_RETURN_REQUIRED | 回传目标: 思维视角 2 | 结构依据: Check which background terms cancel when subtracting the tensors.
 ```
 
-Keep the actual decision, target and reason from your review. Put the decision on its own line at the end, in plain text without backticks. Keep the field labels in Chinese. For revisions, specify the draft numbers or use `回传目标: 全部` to request revisions from all three authors. Resume and follow the filenames printed in the terminal.
+The other decisions are `CONVERGED_AT_N_PLUS_1` for immediate synthesis and `CLOSURE_SWAP_REQUIRED` for an independent check. Keep the actual decision, target and reason from your review. Put the decision on its own line at the end, in plain text without backticks. Keep the field labels in Chinese. For revisions, specify the draft numbers or use `回传目标: 全部` to request revisions from all three authors. Resume and follow the filenames printed in the terminal.
 
 | File | Which chat to use |
 | --- | --- |
@@ -78,6 +120,6 @@ The synthesis prompt preserves the reviewer’s reasoning and labels each follow
 
 ## Keep your records
 
-The script saves your question, prompts, and replies locally. Editing a prompt or changing a reply after the next stage has begun can make later files inconsistent. If you see “Existing prompt differs,” keep your files and start a new run.
+The script saves your question, prompts, and replies locally. For a new study, also record the software revision, model and settings, tool access, attachments, chat reuse, and changes to messages such as a request for English. Record anything you cannot verify as unknown. Editing a prompt or changing a reply after the next stage has begun can make later files inconsistent. If you see “Existing prompt differs,” keep your files and start a new run.
 
 Git ignores `.ftn-runs/` by default. Exclude it from any archives you share, and check what you can send to an external model. For automation, see the [host guide](../docs/hosting.en.md).

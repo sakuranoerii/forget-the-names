@@ -1,95 +1,137 @@
 # Forget the Names, Keep the Mind
 
-[中文](README.md) · **English**　|　[A note from the authors](FOREWORD.en.md) · [写在开源之际](FOREWORD.md)
+[中文](README.md) · **English**　|　[From the authors](#from-the-authors) · [One exploration](#one-exploration) · [Ask your AI](#ask-your-ai-about-ftn) · [Get started](#get-started) · [Technical resources](#technical-resources)
 
-**Co-first authors**　[Shengfan Liu](mailto:liusf21@mails.tsinghua.edu.cn) · [Tianyi Li](mailto:tyli25@stu.pku.edu.cn)　｜　[Cite this software](CITATION.cff)
+**Let AI think like a scientist.**
 
-**Forget the Names (FTN) is an open-source project exploring how AI might think like a scientist.**
+Sometimes the most creative part of solving a problem is turning a vague idea into a question we can investigate. We want AI to join the discussion while the question is still taking shape, helping us find fresh ideas and frame the question more precisely.
 
-When we work with AI on an unsolved problem, we hope it can develop its own judgment, spot connections we’ve missed between familiar facts, and sometimes see what’s worth investigating before we do.
+We use accounts of scientists’ research to write [profiles that leave out their names](dsh-cards/README.en.md#from-a-historical-account-to-a-profile). In a Forget the Names (FTN) exploration, several AI agents tackle the same problem independently, each drawing on a different profile. Another agent reads the drafts side by side to see which claims deserve a closer look and where one line of reasoning might help another.
 
-Two equally accomplished scientists can agree on what a result means and still have very different ideas about what to study next. A scientist’s intuition is shaped in part by the questions that fascinated them, the false starts they made, and the evidence that changed their mind.
+FTN is available as a [DeepSeek Harness plugin](docs/dsh.en.md) and can also be used with agent harnesses such as Codex and Claude Code.
 
-We’ve drawn on accounts of these experiences to write research profiles, leaving out the scientists’ names. We hope that seeing the same problem through different scientists’ eyes will help AI find and pursue new lines of inquiry.
+## From the authors
 
-[Follow a research discussion](examples/tides.en.md) · [Paper companion](paper/README.en.md) · [Try your own question](examples/README.en.md) · [Connect an agent or application](docs/hosting.en.md)
+[While the Question Is Still Taking Shape](#while-the-question-is-still-taking-shape) · Shengfan Liu　|　[What Gets Left Out of a Paper](#what-gets-left-out-of-a-paper) · Tianyi Li
 
-## How a discussion works
+### While the Question Is Still Taking Shape
 
-Each drafting session starts with your original question and a different research profile. The model decides independently which details to pursue and which ideas to test. When you read the drafts side by side, a passing observation in one may explain why an argument in another keeps breaking down.
+*Shengfan Liu*
 
-You can start with a tentative conjecture, a derivation you’re stuck on, or a few observations you can’t yet explain. If you’ve already tried a few approaches, it helps to mention which results surprised you.
+We started this project because we want AI to think like a scientist. When we work with AI on an open problem, we hope it will develop a perspective of its own and a sense of which questions are worth pursuing. It might even recognize the next important question before we do.
 
-1. **Explore independently.** By default, FTN selects three of the 65 full profiles based on your question and pairs each one with the original question. Send each prompt to a separate session, or let an agent do this for you. All three can draw on the same background material you provide. Each works out where to start and develops an explanation, a derivation, or an experiment before seeing the other drafts.
-2. **Compare the drafts.** A fresh session reviews the question and all three drafts from a fourth perspective selected by FTN. It checks whether seemingly different arguments rest on the same untested assumption and tries to take unfinished ideas a step further.
-3. **Revisit and synthesize.** If a counterexample calls a conclusion into question, the original session can revisit its reasoning or a new session can check it independently. The session writing the final answer draws on the drafts and any follow-up work to explain which conclusions hold under which conditions and what evidence might resolve any remaining disagreements.
+In our research, we often work through a proof with AI or discuss how to design an experiment that could distinguish between two competing explanations. By the time we start those conversations, we usually know what we want to ask.
 
-## Why leave out the names?
+We can spend a long time puzzling over a problem before something we’ve known for years suddenly strikes us as relevant. When we mention it to the AI, we find that it knows the same fact and can sometimes take the idea further than we can.
 
-A familiar name tends to bring a scientist’s best-known discovery to mind. When we’re unsure how to approach a problem, we’re often more interested in the period before that discovery, when the outcome was still uncertain.
+Looking back at the exchange, we notice that the connection we’d struggled to make first appeared in our own question. What might we discover together while the question itself is still taking shape?
 
-In reading autobiographies, interviews, letters, and papers, we pay particular attention to what made an explanation convincing at the time and how its limits came to light. We leave out the names in the hope that AI can learn from those experiences and still reach a different conclusion when the evidence warrants it.
+Figuring out what to ask can be the hardest and most interesting part of research. Suppose we’re trying to prove a conjecture. At first, we just want to get past a difficult step. But when several approaches break down at the same point, our attention turns to the conjecture itself. We begin to wonder under what conditions it actually holds. The obstacle we’ve been trying to get around may be the very thing worth studying.
 
-## Getting started
+We’d like AI to take part in that exploration. Perhaps it finds a counterexample, and in trying to understand it we see how to revise the conjecture. With one additional assumption, the proof goes through. We’ve written the last line, but the discussion isn’t over. Do we need such a strong assumption for the result to hold, or only for this particular proof to work?
 
-FTN selects the material and prepares prompts locally at each stage. The model you choose does the reasoning and writing. You can pass the prompts and replies back and forth yourself or let an agent framework manage the sessions. A single model can handle every stage. Choose one that reads Chinese, the language of most profiles and prompts.
+An experiment can give us exactly the result we expected and still raise a new question. We might be explaining a curve on a graph to a colleague when they ask to see the curve we subtracted as background. They agree with our conclusion. They just want to know why those little peaks are so evenly spaced.
 
-### Try it in a chat interface
+Moments like these are part of why we love doing research. A question can stay with us long before we have any idea what use the answer might be. Sometimes we read a beautiful proof, turn the page, and find ourselves turning back. We already knew the result, but we’d never imagined that two seemingly unrelated ideas could fit together so naturally.
 
-Download and extract the source code. With Node.js 22 or later, run the following command from the project root. Generating the prompts requires no plugin, local model, or API key.
+Two people reading the same book may turn back to different pages. A reader might pause for just a moment over a detail they’ll later spend years trying to understand. What draws us back to a particular page says something about our scientific taste.
 
-```sh
-node examples/explore.mjs
+In a discussion about an experiment, we’d like AI to ask, unprompted, “Could I see the curve you subtracted?” That led us to wonder how scientists develop their intuition. An experiment our colleague did years ago may still shape the way they read a graph today.
+
+We looked for traces of that influence in scientists’ autobiographies, interviews, letters, and papers. When we know what a scientist eventually discovered, it’s easy to read that insight back into their earlier work. We wanted to know why a particular explanation seemed convincing to them at the time and what later changed their mind. To understand how someone came to see what others had missed, it can be just as revealing to learn why they, too, missed it at first.
+
+We drew on these accounts to write profiles of individual scientists. When we share a profile with AI, we leave out the scientist’s name. What we want to preserve is how that person approached a problem before they knew the answer. We hope that perspective can help AI find a way into a problem that didn’t even exist in the scientist’s day. That’s the idea behind the name *Forget the Names, Keep the Mind*.
+
+Even after a good conversation with one colleague, we often wonder what another would make of the same problem. They might notice a detail we both missed. Or all three of us might agree on what the result means and walk away with three quite different questions on our minds.
+
+In this project, we ask several AI agents to explore the same problem, each drawing on a different profile. Until the first drafts are complete, none of the agents can see how the others are approaching the problem. Only then do we bring the drafts together to see where the arguments challenge or complement one another. An unfinished derivation in one draft might supply the crucial step missing from another.
+
+How far an idea goes often depends on who picks it up next. That’s also why we’re making this project open source.
+
+We invite researchers in every field to try the project on a question they care about. We’d especially like to hear what happens after the conversation ends. You might come away without an answer, yet find yourself running an extra control in the lab the next day because of a single remark. We’d also like to know if a suggestion that sounded perfectly reasonable led you astray.
+
+If this project helps you make sense of a problem that’s puzzled you for a long time, we’ll be delighted. And if you come looking for an answer and leave with a question you can’t stop thinking about, we’ll be just as glad.
+
+### What Gets Left Out of a Paper
+
+*Tianyi Li*
+
+Looking at how serious-research is done today and how it is changing, I believe that outside highly formalized mathematics, [humans in the loop] remain unavoidable. This shows up in three places: (1) injecting and carrying through intuition, ideas, and research logic; (2) smooth, meaningful design and planning of experiments (numerical or real), rather than crude trial (3) organizing and polishing responsibly of high-level publications, at least at the final stage.
+
+On plugins that enhance research with arXiv data: I think arXiv (or other paper platforms') data is already in the model from post-training and has already received enough attention. Emphasizing it again at the plugin level or knowledge-base level may not fill the "missing piece." And if you believe that bringing more attention arXiv's detailed information in through plugins can effectively improve the ideas a LLM produces, many plugins have already been built along this line — just use them or combine them; they do not conflict with our plugin.
+
+As for plugins and agent frameworks for actually doing research job, there are already very many: running experiments, writing anlysis, diravate equations, literature review… These concrete tools for doing the work are not our purpose — as long as we have good ideas in mind, we can form clear, feasible, valuable research logic and let the do-job-AI-tools or our people carry it out. But the premise is there must be [good ideas]; our plugin focuses on humans taking part in discussing and arriving at good intuitions/ideas.
+
+For those recent cases that claim success on legendary mathematical problems, I believe the guidance of human intuition and thought — historically, and during the research — that they rely on is also essential.  
+
+Since ancient times, the world's legendary scientists have shown the ability to navigate intuitively toward unknown specific knowledge while holding only limited specific knowledge. Consider this image: on a complex research landscape, AI creates tens of thousands of sub-agents in the directions or regions guided or circled out by human experts. Each sub-agent follows a different research line — some strange/singular, some mediocre, some human-like, some not (for example, madly doing large-scale numerical fitting, or madly doing a huge number of tiny, fragmented formal verifications whose meaning few people can understand). In the end, this "ensemble" sweeps through and reaches the research goal (some call it "blasting" or "gacha pulls," etc.). Human scientists' research lines, by contrast, are smoother and few in number (they may send their collaborators or students to try, but in the end only a very limited number).
+
+On one hand, the human scientists who are thinking share a more similar structure with the scientists who historically provided intuition, thought, and navigation (the human body, brain, physiology and psychology, everything), which makes it easier to understand, continue, or meaningfully adjust their thinking lines. 
+
+On the other hand, when the object of study really physically exists, only humans have structures that truly interact with reality (limbs, senses, etc.), as well as the mechanisms built on those structures through adaptation and evolution (memory, instinct, desire, consciousness, habit, inclination, character… honestly, I am no expert on these; just take it lightly, try to get my idea).  
+
+Yet another side: when writing papers, human scientists try to present themselves as, or elevate themselves into, an extremely objective narrator, and try to wash away all the mechanisms above; yet when we look at how research results come about, those mechanisms undoubtedly had some effect — they were simply deliberately erased or hidden (I do not know when this tradition began, or what its original motive and main goal were (i guess is the limited scale of paper-printed pubilication and reader's limited attetion)). 
+
+And one more: an LLM's information comes largely from human retellings. Note that a scientist's full result (in his mind, not just those written on the paper) with data includes not only the data themselves, but also how the structures that scientist has feel about, perceive, and respond to the numbers — even including their filtering of the numbers (not meaning cherry-pick, but what a scientist finds "obviously meaningless" will not enter the manuscript). This is different from an instrument dryly handing out data. But in serious scientific texts, much information bearing a human mark — and negative results — is actively washed away, leaving only a few judgments of "what the scientist thinks is worth showing" and the corresponding data. The current physical AI (I'm not very professional on this) seems to be some independent models used to help robots work. They use instrument data more directly, but the physical rules involved are quite focused, and they seem to aim to be able to work in different scenarios under the same physical rules.
+
+Long live humanity — that is one side. On the other side, we can try to simulate and reconstruct everything with human nature that scientists wash out of serious literature . In fact, it is the combined effect of all this that leads him, behind the scenes, to make his scientific judgments — not the "very objective, rational self" he imagines in himself, in order to gain better intuitive inspiration.
+
+## One exploration
+
+In one exploration, we sent our agent just two messages. The first asked it to set up FTN. The second asked it to look through a collection of newly released research notes for a question worth pursuing.
+
+The agents chose [a note about covering the hypercube](https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000218-cube-essential-cover-size/README.md). In six dimensions, giving each coordinate a value of −1 or 1 yields 64 vertices. We want every vertex to satisfy at least one linear equation. Every coordinate must appear somewhere, and no equation can be redundant. The note shows that four equations are necessary and sufficient.
+
+One draft pointed out that some equations in the original construction use only two coordinates. **If we stick to four equations, must at least one of them be that simple?**
+
+When a fourth agent compared the three drafts, it spotted a counterexample in one of the other two. Following that line of reasoning led to a construction in which **all four equations use five coordinates each**. Each covers 16 vertices, and together they cover all 64 exactly once.
+
+![Each dot represents a vertex. The first four grids show the 16 vertices covered by each equation. The last grid shows how the four sets fit together without overlap.](examples/figures/cube-cover.svg)
+
+<details>
+<summary>See the four equations</summary>
+
+Write the six coordinates as x₁, x₂, x₃, z₁, z₂, z₃ and let S = x₁ + x₂ + x₃.
+
+```text
+S + 2z₁ + z₂ = 0
+S + 2z₁ − z₂ = 0
+S − 2z₁ + z₃ = 0
+S − 2z₁ − z₃ = 0
 ```
 
-The script loads [The unseen moon](examples/tides.en.md) and lists a working directory and three pairs of files. Send the full contents of `draft-1.prompt.md` to a new chat and save the complete reply in `draft-1.reply.md`. Repeat for the other two drafts, each in a fresh chat.
+Each column fixes the first three coordinates and each row fixes the last three. In any row, the four numbers added to S are a permutation of −3, −1, 1, 3. Exactly one of them cancels S, whatever its value. From one row to the next, only their order changes.
 
-Once you have all three drafts, run the `--resume` command shown in the terminal and follow the instructions through review and synthesis. A typical discussion takes five model replies, plus one for each revision or independent check. The [walkthrough](examples/README.en.md) covers using your own question, requesting replies in English, and saving the final answer.
+</details>
 
-### Have an agent run the discussion
+We had started with a question about how many equations we needed. Now we wanted to know how much freedom we had in choosing them. **In higher dimensions, if we keep the number of equations to a minimum and require each to use at least *k* coordinates, how large can *k* be?** We don’t know the general answer or whether others have already studied this question.
 
-An agent with access to tools or a local shell can follow the [instructions for hosting a discussion](SKILL.md). Use the standalone core to integrate FTN into an existing application. For DeepSeek Harness, follow the [illustrated guide](docs/dsh.en.md) to install **Forget the Names** from the project’s plugin index or a local directory.
+This is our account of how the question arose. To follow an idea as it passes from one draft to the next, see [The unseen moon](examples/tides.en.md) and the [six original replies in Chinese](examples/tides-record.md).
 
-The source code is enough for a manual run. If you need installable packages, download `forget-the-names-1.0.1.zip` from [GitHub Releases](https://github.com/sakuranoerii/forget-the-names/releases) for both packages or choose an individual `.tgz` file. GitHub’s automatic `Source code` archives omit `dist/`.
+## Ask your AI about FTN
 
-| Topic | Documentation |
-| --- | --- |
-| Running a discussion from an agent | [Original instructions](SKILL.md) · [English reference translation](docs/SKILL.en.md) · [Host guide and JavaScript example](docs/hosting.en.md) |
-| Calling FTN from your own program | [Standalone core](CORE.md) · [Integration reference in Chinese](INTEGRATION.md) · [Tool schema](docs/cognition_spark.schema.json) |
-| Using DeepSeek Harness | [Illustrated guide](docs/dsh.en.md) · [Plugin setup](dsh-cognition-profile/README.md) |
-| Browse the profiles and source cards in Chinese | [65 research profiles](dsh-cognition-profile/lenses/delabeled/) · [Collection guide](dsh-cards/README.md) · [165 source cards](dsh-cards/cards/00_索引.md) |
+> Read both authors’ forewords at <https://github.com/sakuranoerii/forget-the-names> and use `docs/agent-index.md` to find relevant technical material. Choose a research discussion from the project and walk me through it in a way that suits my background and how I like to learn. Why did the authors build FTN? How did the discussion work, and what changed the way the participants understood the problem?
+>
+> If you know what I’ve been working on, show me how we could try it on one of my questions. I’d also be interested in an idea I might otherwise overlook. Distinguish what the authors intended, what the record shows, and what you infer. Link to the passages you think I’d enjoy reading for myself.
 
-Check what you can share before sending unpublished research to an external model.
+## Get started
 
-## How useful was the discussion?
+You can start with a paper, a proof you’re stuck on, or a question you can’t quite put into words.
 
-After reading the final answer, it’s worth returning to the drafts. Sometimes the most useful idea is a conjecture that didn’t hold up. The counterexample that ruled it out may have revealed exactly which condition to test next.
+> Please set up <https://github.com/sakuranoerii/forget-the-names> and run an FTN exploration with me. Keep the drafts, review and revisions so we can come back to them.
 
-A model may recognize a scientist from a familiar episode, and several independent drafts can share a blind spot. Even when a discussion leads to a new idea, a single example tells us little about how much the profiles contributed.
+The reviewer can ask an author to revisit an argument or bring in another perspective to check it. Even if the idea that interests you most never makes it into the final answer, you can ask your agent to retrieve the [original draft](examples/README.en.md#keep-your-records) and explore that idea with you.
 
-In [How many laps between frames?](examples/ring.en.md), three kinds of motion with different currents produce statistically identical movies. The discussion turns from interpreting the recording to choosing when to take the next frame.
+One model can take part in all stages using separate sessions. FTN prepares the material for each round. Your agent framework calls the model, keeps sessions separate and saves the replies. [Host guide](docs/hosting.en.md) · [Try it in separate chats](examples/README.en.md#start-a-new-discussion)
 
-The [paper companion](paper/README.en.md) includes numerical checks for the examples and anonymized ratings from earlier studies. The [evaluation guide](eval/README.md#evaluation-guide) offers a way to reflect on your own discussion and a separate set of six questions for comparing direct answers and collaboration with or without profiles.
+## Technical resources
 
-We welcome examples in Issues that you can share publicly. We’re especially interested in what happened next. Did a suggestion send you back to a step in a proof, change your experimental design, or open up a more interesting question? We’d also like to hear when a plausible suggestion led you astray.
+[Agent reference](docs/agent-index.md) · [Design notes](DESIGN.en.md) · [Workflow](docs/SKILL.en.md) · [Integration](docs/hosting.en.md) · [Cases and research records](paper/README.en.md) · [Downloads](https://github.com/sakuranoerii/forget-the-names/releases)
 
-## A note from the authors
+## Authors and acknowledgements
 
-Sometimes it takes an entire research project to find the question that opens the paper. A few lines of algebra we later cross out or a passing remark from a colleague can change the course of the work without leaving a trace on the page.
-
-- **[While the Question Is Still Taking Shape](FOREWORD.en.md#i-while-the-question-is-still-taking-shape)** · Shengfan Liu<br>
-  Looking back, we sometimes realize that the connection we’d struggled to make was already there in the question we asked AI.
-- **[What Gets Left Out of a Paper](FOREWORD.en.md#ii-what-gets-left-out-of-a-paper)** · Tianyi Li<br>
-  If AI understood every paper ever written, what might it still miss about the judgments that shaped the research?
-
-## Acknowledgements
+**Co-first authors**　[Shengfan Liu](mailto:liusf21@mails.tsinghua.edu.cn) · [Tianyi Li](mailto:tyli25@stu.pku.edu.cn)　|　[Cite this software](CITATION.cff)
 
 We thank ZQuantum (Beijing) Technology Co., Ltd. for supporting this project.
 
-## Sources and license
-
-The code is available under the [MIT License](LICENSE). Third-party material retains its own terms.
-
-We wrote the profiles in the first person, drawing on historical accounts and our own interpretations of the scientists’ methods. Of the 65 full profiles, 47 have a matching source card. To trace an excerpt, find the card in the [index](dsh-cards/cards/00_索引.md) and follow the references under `sources`. These references may cover only part of the profile. Please check the original work before quoting a scientist.
-
-For some passages, the source card gives a location and a checksum in place of the excerpt. The corresponding quotation in the runtime summary is empty. Our accounts of the research and the judgments behind it remain available. See [credits and license terms](dsh-cards/ATTRIBUTION.md) for the editions and excerpts used under open licenses.
+The code is available under the [MIT License](LICENSE). We reconstructed the first-person profiles from historical accounts. Third-party excerpts retain their own terms. See [credits and license terms](dsh-cards/ATTRIBUTION.md).

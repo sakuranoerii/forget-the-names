@@ -47,7 +47,7 @@ A small moon nearby and a massive star far away could produce the same strength 
 
 Drafts 1 and 3 both looked for **a difference between opposite sides of the planet**. The near side should experience stronger stretching. Draft 1 proposed extracting that asymmetry from a global map of the gravitational potential. Draft 3 proposed comparing the stretching directly at opposite ends of the axis. The closer the body, the greater the relative difference, giving us a way to estimate distance.
 
-Draft 2 proposed subtracting readings taken at the same station at two different times to cancel the steady contribution from local geology. If the body is far enough away, the stretching should be nearly the same at every station. In that approximation, Draft 2 predicted that one quantity in the difference would be close to zero for a nearly circular orbit.
+Draft 2 proposed subtracting readings taken at the same station at two different times to cancel the steady contribution from local geology. The author noticed a direction perpendicular to the stretching axis at both times. In that direction, we measure compression on both occasions. If the body is far enough away and the orbit nearly circular, the two values should nearly agree. One eigenvalue of the difference matrix should then be close to zero.
 
 ## The reviewer looked for a clock
 
@@ -55,7 +55,7 @@ Draft 2 proposed subtracting readings taken at the same station at two different
 
 It’s tempting to count one orbit each time the axis of stretching returns to its original direction. But the ground beneath us is turning too. And an axis has no arrowhead. Turn it halfway around and it looks exactly the same.
 
-The reviewer suggested that even if we couldn’t resolve the difference between opposite sides of the planet, we might still track **changes in the strength of the stretching over time**. Where we measure that stretching matters. Even on a circular orbit, the distance from a surface station to the other body can change as the planet spins. The reviewer focused on the tidal field at the planet’s center. The argument below assumes we can recover that field from measurements at several stations.
+The reviewer suggested that even if we couldn’t resolve the difference between opposite sides of the planet, we might still track **changes in the strength of the stretching over time**. Where we measure that stretching matters. Even on a circular orbit, the distance from a surface station to the other body can change as the planet spins. The reviewer focused on the tidal field at the planet’s center.
 
 In an ideal two-body system on a slightly eccentric orbit, the bodies come closest once per orbit. The interval between successive peaks in tidal strength at the planet’s center gives the period.
 
@@ -65,14 +65,16 @@ There was a catch. The reviewer’s method for estimating the relative masses re
 
 > In my first draft I’d asked whether one eigenvalue was zero for a circular orbit. I hadn’t asked where that zero goes when the orbit is slightly eccentric.
 
-The author found a direction perpendicular to the stretching axis at both times. However far the axis has turned, the effect in that direction is pure compression on both occasions. The change in compression tells us exactly how much the tidal strength has changed.
+The author returned to the direction identified in Draft 2, perpendicular to both axes. This time they allowed the two compressions to differ. However far the axis has turned, the change in compression along that direction tells us exactly how much the tidal strength has changed.
 
 The quantity they’d been checking against zero became a way to measure that change. With enough detail in the waveform, the ideal model even lets us recover the absolute strength the reviewer thought we’d lost.
 
 <details>
 <summary>See how to separate changes in strength from rotation</summary>
 
-Estimate the gravity gradient by measuring the vector difference in acceleration per unit separation along three linearly independent directions. A surface station’s distance from the body can vary as the planet spins. Assume we’ve corrected for ocean and atmospheric loading and crustal deformation, combined the stations’ measurements in a planet-fixed frame, and isolated the common second-order tidal field referred to the planet’s center, up to an unknown constant background $B$.
+**An assumption made explicit in this account.** The [revision](tides-record.md) starts with two readings from a single station. To interpret the change in strength in terms of the orbit, we follow the reviewer in using the field at the planet’s center. We assume we can recover it from measurements at several stations. The original synthesis left this step implicit.
+
+Estimate the gravity gradient by measuring the vector difference in acceleration per unit separation along three linearly independent directions. Assume we’ve corrected for ocean and atmospheric loading and crustal deformation, combined the stations’ measurements in a planet-fixed frame, and isolated the common second-order tidal field referred to the planet’s center, up to an unknown constant background $B$.
 
 Let $u$ point from the center to a single distant point mass $m$ at distance $r$, with $|u|=1$. Write $k=Gm/r^3$. The relative acceleration per unit separation is $2k$ along the axis and $-k$ in each transverse direction. Thus
 

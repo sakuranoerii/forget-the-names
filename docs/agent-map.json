@@ -1,0 +1,48 @@
+{
+  "ftnVersion": "1.1.0",
+  "pathsRelativeTo": "repository root",
+  "purpose": "Choose references by task. This map is neither an execution sequence nor content for model packets.",
+  "tasks": {
+    "explain": {
+      "start": ["README.md", "README.en.md"],
+      "authors": ["FOREWORD.md", "FOREWORD.en.md"],
+      "design": ["DESIGN.md", "DESIGN.en.md", "docs/agent-index.md"],
+      "originalReplies": "examples/tides-record.md",
+      "examples": ["examples/tides.md", "examples/tides.en.md", "examples/ring.md", "examples/ring.en.md"]
+    },
+    "install": {
+      "plugin": ["docs/dsh.md", "docs/dsh.en.md", "dsh-cognition-profile/README.md"],
+      "core": ["CORE.md"],
+      "host": ["INTEGRATION.md", "docs/hosting.en.md"]
+    },
+    "explore": {
+      "hostWorkflow": "SKILL.md",
+      "translation": "docs/SKILL.en.md",
+      "manual": ["examples/README.md", "examples/README.en.md"],
+      "tool": "cognition_spark",
+      "toolDefinition": "docs/cognition_spark.schema.json",
+      "entryPoint": "dsh-cognition-profile/lib/exploration.js",
+      "cli": "dsh-cognition-profile/scripts/explore.mjs"
+    },
+    "checkHost": {
+      "example": "examples/host-check.mjs",
+      "command": ["node", "examples/host-check.mjs"],
+      "modelCalls": 0,
+      "scope": "Synthetic host handoffs, no scientific evaluation"
+    },
+    "profiles": {
+      "guide": ["dsh-cards/README.md", "dsh-cards/README.en.md"],
+      "catalogs": ["dsh-cards/PROFILES.md", "dsh-cards/SOURCES.md"],
+      "runtime": ["dsh-cognition-profile/lenses/manifest.json", "dsh-cognition-profile/dsh-cards/build/personas.json", "dsh-cognition-profile/lenses/auxiliary_bank.json"],
+      "selection": "dsh-cognition-profile/lib/troupe.js"
+    },
+    "inspectEvidence": {
+      "index": "eval/evidence.json",
+      "originalReplies": "examples/tides-record.md",
+      "analysis": ["paper/README.md", "paper/README.en.md", "paper/data/README.md"],
+      "evaluation": "eval/README.md",
+      "scope": "For organizers and readers. Keep archives and group mappings separate from new runs."
+    },
+    "cite": ["CITATION.cff", "LICENSE", "dsh-cards/ATTRIBUTION.md"]
+  }
+}

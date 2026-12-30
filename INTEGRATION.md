@@ -2,15 +2,21 @@
 
 [项目首页](README.md) · [英文主持示例](docs/hosting.en.md) · [独立核心](CORE.md) · [DSH 插件](dsh-cognition-profile/README.md) · [工具定义 JSON](docs/cognition_spark.schema.json)
 
-本文面向把 **Forget the Names 1.0.1** 接入现有科研工作流的开发者。假设你想让三个智能体分别研究同一个疑问，再请另一位审视它们的初稿。FTN 的 `cognition_spark` 工具在本地选取研究经历、组织每一轮提示。你的程序负责调用模型、安排会话与可见材料、保管各席草稿，以及执行和核验推导中用到的计算。
+**Forget the Names 1.1.0** 的 `cognition_spark` 在本地选取研究经历并生成提示。宿主负责调用模型、隔离会话、提供材料、保存各席回复和核验结果。只需主持一次探索时，可先看[操作说明](SKILL.md)。本文按接入任务列出请求、返回值和出错后的处理办法。
 
 | 你想做什么 | 阅读位置 | 准备什么 |
 | --- | --- | --- |
-| 先看一份真实的输入和输出 | [命令行](#23-命令行) | 源码与 Node.js 22+ |
-| 在 DSH 内注册工具 | [插件](#21-dsh-插件) | DSH 宿主与[项目索引](docs/dsh.md)，或 `dsh-cognition-profile-1.0.1.tgz` |
-| 在 Node 程序里调用 | [进程内 API](#22-node-api) | `forget-the-names-core-1.0.1.tgz` 或源码 |
+| 离线跑通一轮 | [可运行示例](examples/host-check.mjs) · [动作顺序](#0-一轮研究怎样进行) | 源码与 Node.js 22+，使用模拟回复 |
+| 查看一份真实的输入和输出 | [命令行](#23-命令行) | 源码与 Node.js 22+ |
+| 在 DSH 内注册工具 | [插件](#21-dsh-插件) | DSH 宿主与[项目索引](docs/dsh.md)，或 `dsh-cognition-profile-1.1.0.tgz` |
+| 在 Node 程序里调用 | [进程内 API](#22-node-api) | `forget-the-names-core-1.1.0.tgz` 或源码 |
 | 在 Python 等框架里调用 | [子进程](#92-python) | 能启动 Node 的运行环境 |
 | 联调五个动作 | [参数表](#32-参数表) · [请求示例](#94-五份-json-请求) · [验证清单](#10-快速验证清单) | 同一轮的原题、选人参数及各席输出 |
+| 确认谁能读到原稿和附件 | [会话隔离](#41-谁在什么阶段能看到哪些材料) · [材料上限和抽样](#71-附加材料-material) | 各席实际收到的上下文、`injection.dropped` |
+| 解析审视末行、决定回传或补验 | [审视](#act2) · [派发](#act3) · [合稿](#synthesize) | 审视全文、`host_warnings` 和实际 `packets` |
+| 跨进程续跑或恢复令牌 | [会话与重放](#5-会话与重放) · [复现参数](#62-完整复现需要固定) | 原题、种子、选人参数、卡库和分席记录 |
+| 处理失败或降档 | [错误码表](#82-错误码表) · [算力建议](#72-算力建议-compute) | `ok`、`code` 或 `kind`、`compute.tier` |
+| 核对工具定义与实际加载的材料 | [定义校验](#check-schema) · [自定义卡库](#64-cardsdir-解析与自定义数据) | 运行库、工具定义和卡库路径 |
 
 **第一次试用**　进入包含 `dsh-cognition-profile/` 的源码根目录，运行以下命令。无需安装插件依赖，也无需模型密钥。
 
@@ -20,19 +26,29 @@ node dsh-cognition-profile/scripts/explore.mjs "怎样区分测量漂移与真�
 
 检查返回值中 `ok` 为 `true`、`isolated_packets` 有 3 项、`receipt` 为 `null`。每次只把其中一项的 `prompt` 发给独立上下文。这里得到的是供模型阅读的研究材料，真正的初稿需要宿主调用模型后才会出现。
 
+要检查从起草到合稿的参数传递，运行 `node examples/host-check.mjs`。这项检查用预先写好的文本代替模型回复。要让模型实际作答，可接入 [Node](#91-node) 或 [Python](#92-python)，也可用[手动示例](examples/README.md)逐席保存回复。
+
 后文的命令从源码根目录运行，安装 TGZ 的命令另注工作目录。文中简写的 `lib/`、`scripts/`、`test/`、`index.js` 和 `package.json` 均位于 `dsh-cognition-profile/`。若自行打包，请以 `npm pack` 输出的实际文件名为准。
 
 ## 0. 一轮研究怎样进行
+
+每次调用都传原题 `brief`。同一进程和模块实例内，后续动作再传首轮的 `session_token`。跨进程或使用 CLI 时，省略令牌，逐次重传同一组选人参数。核心和 CLI 默认 `seed:0`，[手动示例](examples/explore.mjs)使用 `42`。选人种子不控制模型采样。
+
+**题面与附件怎样分？** 自动选人依据 `brief`。把同一句“请基于这份材料开展一次群像探索。”作为题面，只替换 `material`，在相同的库和选人参数下会选到同一组人。起草者仍会看到实际注入的附件内容。用户已经提出的疑问可以原样放在 `brief`，相关论文或数据另放在 `material`。如果用户想让研究者自己找问题，可以保留宽泛的题面，无需替用户先定下一个猜想。
+
+**想回头研究某份初稿怎么办？** 在宿主侧按实际派发记录保留原文，区分起草、审视、修订与定稿。能否找回原话取决于[答稿记录](examples/README.md#保留记录)。`session_token` 不能恢复对话，重新生成提示也不会找回当时的回答。
+
+每次先检查 `ok`。若为 `false`，按[错误码表](#82-错误码表)处理。成功也要检查 `host_warnings`，遇到 `confirm_targets` 先暂停派发，遇到 `missing_critique` 说明本次没有独立审视。
 
 一次默认调用会得到三份独立提示。完成一轮无修订的研究，宿主需要调用模型五次，分别起草三份、审视一次、定稿一次。每多派一份修订或补验，就多一次模型调用。`assist` 只调取辅助材料。
 
 | 次序 | 工具动作 | 宿主交给谁 | 将结果放在哪里 |
 | --- | --- | --- | --- |
-| 1 | `render` | 每份 `isolated_packets[i].prompt` 分别发给独立作者 | 按初始席次保存为 `act1_outputs` |
-| 2 | `act2` | 将 `prompt` 发给另一个独立审视者 | 完整保存 `act2_critique`，包含末行判定 |
-| 3 | `act3` | 只派发返回的 `packets`，可能有新补验席。已收敛时跳过修订 | 按返回顺序保存 `act3_outputs` |
-| 4 | `synthesize` | 把 `prompt` 发给主持模型 | 汇总全部材料，核对主持模型的答复后再展示给用户 |
-| 按需 | `assist` | 指定席位的辅助条目只给对应上下文 | 不替代该席的初稿或审视稿 |
+| 1 | [`render`](#render) | 每份 `isolated_packets[i].prompt` 分别发给独立作者 | 按初始席次保存为 `act1_outputs` |
+| 2 | [`act2`](#act2) | 将 `prompt` 发给另一个独立审视者 | 完整保存 `act2_critique`，包含末行判定 |
+| 3 | [`act3`](#act3) | 只派发返回的 `packets`，可能有新补验席。已收敛时跳过修订 | 按返回顺序保存 `act3_outputs` |
+| 4 | [`synthesize`](#synthesize) | 把 `prompt` 发给主持模型 | 核对答复和证据后再展示给用户，首轮附件不会自动随稿传入 |
+| 按需 | [`assist`](#assist) | 指定席位的辅助条目只给对应上下文 | 保存该席采纳后的完整回复 |
 
 **宿主负责将每份回复与原席次对应。** 并行起草时，请用 `slot` 记录结果，集齐后按原席次排列。第三幕不会自动附上作者的第一幕全文。若要核查原稿，由宿主保留各席的草稿和原材料，只向该席提供自己的原稿。
 
@@ -77,14 +93,14 @@ FTN 接受 JSON 请求，返回提示和结果元数据。执行过程中只读�
 | Node.js | 插件需要 22 或更新版本，同时满足所选 DSH 版本自身的要求 |
 | DSH | 插件声明 `>=0.2.3-alpha.4 <0.4.0-0`，宿主须提供工具注册服务。请在实际使用的版本上按 §10 复验 |
 | 运行依赖 | `@deepseek-ai/schemastery ^3.20.0-alpha.4` |
-| 本地包 | `@local/dsh-cognition-profile`，版本 `1.0.1` |
+| 本地包 | `@local/dsh-cognition-profile`，版本 `1.1.0` |
 
 **接入已有 DSH 宿主**
 
 在宿主工作区安装已核验的插件包。下例假定已将该 TGZ 复制到工作区当前目录。离线环境需预备 `@deepseek-ai/schemastery` 及其依赖的镜像或缓存。宿主若已自动加入实例，跳过手动添加配置。
 
 ```sh
-npm install --ignore-scripts --no-audit --no-fund ./dsh-cognition-profile-1.0.1.tgz
+npm install --ignore-scripts --no-audit --no-fund ./dsh-cognition-profile-1.1.0.tgz
 ```
 
 若通过 DSH 的“安装第三方插件”添加本地目录，先进入解压后的 `dsh-cognition-profile/` 运行 `npm install --ignore-scripts --no-audit --no-fund` 和 `npm run smoke`，再选择这个目录并启用插件。使用 `link:` 时宿主直接从该目录加载代码，需保留目录和依赖。请在组件详情确认状态为“运行中”。
@@ -148,11 +164,11 @@ npm install --ignore-scripts --no-audit --no-fund ./dsh-cognition-profile-1.0.1.
 mkdir try-core
 cd try-core
 npm init -y
-npm install --offline --ignore-scripts --no-audit --no-fund ../forget-the-names-core-1.0.1.tgz
+npm install --offline --ignore-scripts --no-audit --no-fund ../forget-the-names-core-1.1.0.tgz
 node --input-type=module -e "import {createSparkTool} from 'forget-the-names-core';const r=await createSparkTool().execute({brief:'两只钟如何对钟？'});console.log(r.ok,r.isolated_packets.length)"
 ```
 
-终端应打印 `true 3`。后面的 Node 示例默认使用独立核心。
+终端应打印 `true 3`。后面的 Node 示例默认使用独立核心。独立核心公开导出 `createSparkTool`。不需要从内部模块另行导入选人、判定解析或提示生成函数。
 
 **三种导入方式**　按实际安装方式选其中一行。
 
@@ -171,10 +187,10 @@ import { createSparkTool } from 'forget-the-names-core'
 
 `createSparkTool(readConfig = () => ({}), warn = () => {})`
 
-- `readConfig` 返回 `{ cardsDir, exploreCompute }`。已有配置对象 `cfg` 时可传入 `() => cfg`。`cardsDir` 默认为空，`exploreCompute` 默认为 `'adaptive'`。每次调用都会读取当前配置。
+- `readConfig` 返回 `{ cardsDir, exploreCompute }`。已有配置对象 `cfg` 时可传入 `() => cfg`。`cardsDir` 默认为空，`exploreCompute` 默认为 `'adaptive'`。通过动作、题面与令牌检查后读取当前配置。请在一轮内保持卡库不变。
 - `warn` 是可选的失败告警回调。传入宿主的日志函数时请检查是否需要绑定接收对象。
 - 工厂返回 `{ name, description, parameters, output, execute }`。
-- `execute(args)` 是异步函数，成功返回 `{ ok: true, ... }`，业务失败返回 `{ ok: false, ... }`（不抛异常，仍建议宿主对未预期异常做兜底）。
+- `execute(args)` 是异步函数，成功返回 `{ ok: true, ... }`，业务失败返回 `{ ok: false, ... }`。请另行捕获宿主配置或日志回调自身抛出的异常。
 
 **最小示例**
 
@@ -192,7 +208,7 @@ const first = await spark.execute({
 })
 
 if (!first.ok) {
-  throw new Error(`${first.code || first.kind}: ${first.error || first.message}`)
+  throw new Error(`${first.code || first.kind}: ${first.message || first.error}`)
 }
 
 // 先不做模型调用，仅查看将要分派给各独立上下文的提示
@@ -244,7 +260,7 @@ node dsh-cognition-profile/scripts/explore.mjs --help
 }
 ```
 
-**CLI 输出节选**（省去提示正文、路径及较长说明）
+**CLI 输出节选**（上面的 JSON 请求使用 `seed:42`，与只传位置参数的默认种子不同。下文省去提示正文、路径及较长说明。）
 
 ```json
 {
@@ -312,7 +328,7 @@ node dsh-cognition-profile/scripts/explore.mjs --help
 | `text` | 供单窗口阅读。`render` 及 `act3` 的 `text` 汇总多个席位的提示，`assist` 的 `text` 是包含 `items` 等字段的 JSON 字符串。独立派发请读取各席的 `prompt` |
 | `compute` | 算力档建议对象（`troupe-compute/1`），`compute_warnings` 为字符串数组 |
 | `host_warnings` | 仅在需要主持端处理时出现。`act3` 的 `confirm_targets` 提醒先核对回传对象，`synthesize` 的 `missing_critique` 提醒披露本次缺少独立审视。两者均不写入科研提示 |
-| `session_token` | 仅正交模式、同进程，CLI 输出不含 |
+| `session_token` | 正交模式返回同进程令牌，点名模式为 `null`，CLI 输出不含 |
 | `receipt` | 正交模式默认隐名时为 `null`。`include_receipt:true` 或非隐藏可见度时可读回执。`assist` 仅在有补验映射且回执可见时带此字段，点名模式不提供回执 |
 | `mode` / `schema` | 动作标识，`act3` 为 `troupe-act3/1`，`synthesize` 为 `troupe-synthesis/1`，`assist` 为 `troupe-assist/1` |
 
@@ -320,7 +336,9 @@ node dsh-cognition-profile/scripts/explore.mjs --help
 
 ### 3.2 参数表
 
-`brief` 是 27 个参数中唯一在输入 schema 中必填的字段。`parameters.properties` 的 6 项静态 `default` 为 `k`、`seed`、`approved`、`action`、`phase` 和 `include_receipt`。下表的缺省栏还列出未传参数时的运行行为。先检查返回的 `ok`，再按动作读取相应字段。
+`brief` 是 27 个参数中唯一在输入 schema 中必填的字段。`parameters.properties` 的 6 项静态 `default` 为 `k`、`seed`、`approved`、`action`、`phase` 和 `include_receipt`。下表的默认栏还列出未传参数时的运行行为。先检查返回的 `ok`，再按动作读取相应字段。
+
+**旧参数与无画像对照。** 公开接口没有调节画像长度或关闭画像的开关。传入 `lens_density: "none"`、`lensDensity: "none"` 或 `poolStrategy` 不会改变 `execute()` 的选人和画像注入。工具不会把这些字段转交给内部函数。请按 [`parameters.properties`](docs/cognition_spark.schema.json) 核对字段，未知键可能被忽略。隐名仍会注入研究经历。进行[无画像对照](eval/README.md)时请单独准备提示，隔离各组的会话、文件、检索和记忆，空白组不注入画像、研究记忆或其他组的成果。
 
 **保留四个字段的省略状态。** 模式和可见度取决于其他输入。只给非空 `hosts` 时进入点名，自动补入普通模式会改变选人，补入隐名会使点名被拒绝。显式点名可传 `mode:"address"` 与 `visibility:"named"`。首轮省略材料选项时按 16,000 码元直传且不自动抽样。显式传入 `material_max_chars` 或 `allow_sampling` 会请求额外的材料注入明细，即使给的是 16,000 或 `false`。因此四项均未声明静态 `default`。
 
@@ -354,7 +372,9 @@ node dsh-cognition-profile/scripts/explore.mjs --help
 | `budget` | string | — | 算力备注（如 `"≤2 次调用"`），见 `compute.budget_note` 和起草、审视、修订的合并 `text`。不会自动写进分席 `prompt`，由宿主执行限制 |
 | `escalation_request` | object | — | 升档请求 `{to:"L1", hypothesis:"..."}`，也可指定 `to:"L2"`，L0→L1 需可检验假设（去标点空白后 ≥8 字符） |
 
-> `parameters.required` 只含 `brief`。宿主仍需按 §3.1 准备每个动作的输入。工具不会逐份验证初稿是否齐全、是否来自同一轮。
+> `parameters.required` 只含 `brief`。宿主仍需按 §3.1 准备每个动作的输入。正交模式的 `act2` 和 `synthesize` 会核对初稿数量，再逐份检查类型和非空性。即使检查通过，仍须核对顺序、作者和轮次。
+
+<a id="render" name="render"></a>
 
 ### 3.3 `render`　第一幕
 
@@ -399,7 +419,9 @@ node dsh-cognition-profile/scripts/explore.mjs --help
 
 显式传 `mode:"address"` 或在省略 `mode` 时提供非空 `hosts`，可查看具名介绍人和被提名人。此时 `text` 给出点名汇总，`hosts` 与 `guests` 分别记录两类人，`isolated_packets` 为空。未指定名单时默认选取五类介绍人。
 
-点名模式只接受 `visibility:"named"`。传入其他可见度或非空材料会分别触发 `unsupported_visibility_for_mode`、`unsupported_material_for_mode`。`act2`、`act3` 和 `assist` 均不支持点名模式。需要独立起草和交叉审视时，使用默认的 `orthogonal_with_quota`。
+点名模式只接受 `visibility:"named"`。传入其他可见度或非空材料会分别触发 `unsupported_visibility_for_mode`、`unsupported_material_for_mode`。`act2`、`act3` 和 `assist` 均不支持点名模式。1.1.0 的 `synthesize` 仍可在点名模式下生成通用合稿提示，但不执行正交模式的初稿校验，也没有独立审视记录。需要独立起草和交叉审视时，使用默认的 `orthogonal_with_quota`。
+
+<a id="act2" name="act2"></a>
 
 ### 3.4 `act2`　第二幕（独立审视）
 
@@ -431,7 +453,7 @@ node dsh-cognition-profile/scripts/explore.mjs --help
 【粉笔回传判定】: CHALK_RETURN_REQUIRED | 回传目标: 思维视角 2 | 结构依据: 需核对两组读数是否使用同一参考点。
 ```
 
-- 判定前缀也可以写为 `ACT2_VERDICT:`。`CHALK_RETURN_REQUIRED` 的目标可写 `思维视角 2`，也可写 `全部`、`所有` 或 `all`（映射到全部 N 席）。
+- 判定前缀可以省略，也可以写为 `ACT2_VERDICT:`。提示里的反引号用于展示格式。可将返回的 `verdict_format` 另附在审视提示末尾，提醒模型用纯文本作答。`CHALK_RETURN_REQUIRED` 的目标可写 `思维视角 2`，也可写 `全部`、`所有` 或 `all`（映射到全部 N 席）。
 - 若末行同时出现互相冲突的判定字段，`act3` 会以 `ambiguous_verdict` 拒绝（除非显式给出合法 `target_slots`）。审视稿正文里同时出现"收敛"与"回传"关键词是正常的讨论内容，不能替代末行判定。
 - 保留含判定的完整审视稿，再传给 `act3` 和 `synthesize`。定稿提示会移除有效判定的控制标记，保留其中的科学依据。若另行展示审视稿，只在展示副本中隐藏标记。源码里的 `stripAct2VerdictLine` 位于 `lib/troupe.js`，未通过已安装核心包的入口导出。
 - 若 `verdict.status` 为 `unspecified`，或为 `chalk_return_required` 却没有指明目标，请暂停派发，检查末行是否被截断或误加了格式。确需全员重推时写明 `回传目标: 全部`。
@@ -440,9 +462,13 @@ node dsh-cognition-profile/scripts/explore.mjs --help
 
 **错误**　按本轮实际起草席位提交初稿。缺稿、多稿或未传数组会返回 `draft_count_mismatch`，空白或非字符串稿件会返回 `invalid_draft`。无独立审视者时返回 `unsupported_action_for_mode`。
 
+<a id="act3" name="act3"></a>
+
 ### 3.5 `act3`　第三幕（定向修订，可选）
 
 **请求**　`action:'act3'`、`brief`、`act2_critique`（含末行判定的完整审视稿）、可选 `target_slots`、`session_token` 或重放参数。
+
+**先看返回值。** 只有 `ok:true` 且已处理 `host_warnings` 时才考虑派发。顶层 `converged` 和 `packets` 表示实际安排。`verdict.converged` 和 `verdict.target_slots` 仅表示从审视稿解析出的决定。显式请求可以改变安排。
 
 **路由**（`lib/troupe.js`）
 
@@ -451,11 +477,11 @@ node dsh-cognition-profile/scripts/explore.mjs --help
 | `CONVERGED_AT_N_PLUS_1`（且未显式传 `target_slots`） | 返回 `converged:true`、`packets:[]`、`target_slots:[]`，`text` 说明无需第三幕。**可直接进入 `synthesize`**。若显式传非空合法 `target_slots`，仍按目标出包 |
 | `CHALK_RETURN_REQUIRED` 且末行有目标 | 只给这些目标席次出包 |
 | 审视稿非空，但 `CHALK_RETURN_REQUIRED` 无目标或无判定（`unspecified`） | 未显式指定席次时仍生成全部 N 席的候选包，`host_warnings` 含 `confirm_targets`。先核对回传对象，再决定是否派发 |
-| `CLOSURE_SWAP_REQUIRED` | 默认只在 `slot = N+1` 生成补验包，标记 `is_closure_swap:true`。若还需原作者重推，请在请求对象中单独传 `target_slots`。在这条判定末行写“回传目标”会导致 `invalid_target_slots` |
-| 显式 `target_slots` | 非空且合法时覆盖初稿席目标。空数组沿用默认路由。补验判定仍可另出 N+1 席 |
+| `CLOSURE_SWAP_REQUIRED` | 默认只在 `slot = N+1` 生成补验包，标记 `is_closure_swap:true`。若还需原作者重推，请在请求对象中单独传 `target_slots`。默认路由下在这条判定末行写“回传目标”会导致 `invalid_target_slots` |
+| 显式 `target_slots` | 非空且合法时覆盖原作者目标，去重后升序出包。空数组沿用默认路由。有效的补验判定仍会另出 N+1 席 |
 | 未指定合法非空席次，且末行含互相冲突的判定或非法席次 | `ambiguous_verdict` / `invalid_target_slots`，`ok:false` |
 
-在默认三席的情况下，审视稿以 `【粉笔回传判定】: CLOSURE_SWAP_REQUIRED` 结尾，另传 `target_slots:[2]`，就会收到第 2 席和第 4 席两个包。其中第 4 席是新补验者。
+在默认三席的情况下，审视稿以 `【粉笔回传判定】: CLOSURE_SWAP_REQUIRED` 结尾，另传 `target_slots:[2]`，就会收到第 2 席和第 4 席两个包。其中第 4 席是新补验者。返回的 `target_slots` 是 `[2,4]`，而跨进程合稿的请求仍用 `[2]`。
 
 **响应**
 
@@ -465,8 +491,8 @@ node dsh-cognition-profile/scripts/explore.mjs --help
 | `mode` | `'act3'` |
 | `schema` | `'troupe-act3/1'` |
 | `converged` | 是否已收敛，收敛时 `packets:[]` |
-| `closure_swap` | 是否发生了补验席换入（收敛响应中可能没有该字段） |
-| `verdict` | 解析出的判定对象：`status`（`converged` / `chalk_return_required` / `closure_swap_required` / `invalid_target_slots` / `unspecified`）、`converged`、`target_slots`、`reason`、`needs_closure_swap`、`verdict_source`（`field`/`heuristic`）、`ambiguous_verdict` 等 |
+| `closure_swap` | 是否发生了补验席换入（收敛响应中省略该字段） |
+| `verdict` | 解析出的判定对象：`status`（`converged` / `chalk_return_required` / `closure_swap_required` / `invalid_target_slots` / `unspecified`）、`converged`、`target_slots`、`reason`、`needs_closure_swap`、`verdict_source`（公开接口接收审视字符串，值为 `heuristic`）、`ambiguous_verdict` 等。正文讨论过多种判定也可能使该标志为真，是否报错以顶层 `ok` 和 `code` 为准 |
 | `target_slots` | 本幕实际出包的席次数组（升序） |
 | `packets` | 每项 `{ slot, role_label, prompt, pid_hidden }`，补验包额外含 `is_closure_swap: true` |
 | `text` | 各包 `prompt` 以 `\n\n---\n\n` 拼接成的单窗口视图，另附算力说明 |
@@ -477,8 +503,8 @@ node dsh-cognition-profile/scripts/explore.mjs --help
 **错误**
 
 - 若审视全文缺失、为空白或类型不对，返回 `missing_critique`，不出包。显式填写 `target_slots` 也需要审视稿。
-- 未指定合法非空回传席次且末行判定冲突 → `{ ok:false, code:'ambiguous_verdict', error:'末行含多条判定，请指定本轮唯一判定。', ... }`，
-- `target_slots` 显式非法 → `{ ok:false, code:'invalid_target_slots', error:'回传目标须为 1..N 内的整数席次。', ... }`，
+- 未指定合法非空回传席次且末行判定冲突 → `{ ok:false, code:'ambiguous_verdict', error:'末行含多条判定，请指定本轮唯一判定。', ... }`。
+- `target_slots` 显式非法 → `{ ok:false, code:'invalid_target_slots', error:'回传目标须为 1..N 内的整数席次。', ... }`。
 - 找不到独立补验席时返回 `ok:false, code:'missing_closure_seat'`。请检查候选池是否还有未参与起草和审视的人选。
 - 未显式指定席次时，末行整条判定或判定词本身包在反引号中可能触发 `invalid_verdict_format`。请先确认这确是审视者的最终判定，保留审视全文并将末行改为唯一的纯文本判定，再重试。
 - 这些错误响应均含 `schema`、`converged:false`、`target_slots:[]`、`packets:[]`、`verdict`、`text`。
@@ -488,8 +514,10 @@ node dsh-cognition-profile/scripts/explore.mjs --help
 **补验会话语义**（`lib/exploration.js`，`CORE.md`）
 
 - 成功换入补验者后，`assist` 对 N+1 席的请求会交给补验者。请检查 `closure_swap` 和实际返回的 `packets`。
-- 再次调用 `act2` 会清除这一映射，恢复原审视者。
+- 同一令牌再次成功执行 `render` 或 `act2` 会清除补验映射和派发记录。再次成功执行 `act3` 会替换上次派发，未触发补验时恢复原审视者。
 - 映射只存在于签发令牌的进程内（WeakMap `closureBySession`），跨进程时通过重放参数重新判定。
+
+<a id="synthesize" name="synthesize"></a>
 
 ### 3.6 `synthesize`　联合定稿
 
@@ -497,7 +525,7 @@ node dsh-cognition-profile/scripts/explore.mjs --help
 
 **修订来源**　按 `act3.packets` 顺序提交回稿。复用令牌且有本轮派发记录时，提交修订稿会触发核对。工具按最近一次 `act3` 检查题面、审视全文和回稿数量，在定稿提示中标明原稿席号或独立补验身份。请按席号保存稿件，数量相同的错排无法自动识别。
 
-用 CLI 或跨进程合稿时，如果 `act3` 请求显式指定过 `target_slots`，请在 `synthesize` 重复同一设置。比如第二席修订并另请一人补验，传 `target_slots:[2]`，再按顺序提交两份回稿。补验由审视判定追加，不要把返回列表里的 `N+1` 填进请求。无派发记录时，工具只能重建预期来源，主持端应检查返回值中的 `revision_routing`。显式指定过回传目标的，合稿时会检查稿件数量。未指定且无法从判定确定各稿来源时，提示会标明来源未确认。
+用 CLI 或跨进程合稿时，如果 `act3` 请求显式指定过 `target_slots`，请在 `synthesize` 重复同一设置。比如第二席修订并另请一人补验，传 `target_slots:[2]`，再按顺序提交两份回稿。补验由审视判定追加，不要把返回列表里的 `N+1` 填进请求。无派发记录时，工具只能重建预期来源，主持端应检查返回值中的 `revision_routing`。显式指定过回传目标的，合稿时会检查稿件数量。未指定且根据判定推断的席数与回稿数不符时，响应可能仍为 `ok:true`，但 `revision_routing:"unknown"`。这时先核对派发记录，再将提示交给主持模型。
 
 **响应**
 
@@ -516,6 +544,8 @@ node dsh-cognition-profile/scripts/explore.mjs --help
 **宿主执行**　把 `prompt` 交给主持模型/最终写作 Agent，得到面向用户的科学回答。提示要求去重、单声线、保留推导、事实与适用条件，不编造历史人物姓名，宿主仍应对最终科学内容负责（`SKILL.md`）。
 
 **降级处理**　正交模式下合稿也要提交全部 N 份非空白初稿。若独立审视未完成，可省略 `act2_critique` 和修订稿，仅用初稿合稿。未提供审视或只提供空白时，返回的 `host_warnings` 含 `missing_critique`，提示中审视段落只含占位文字。请向读者说明缺少独立审视。把对象、数组等当作审视正文提交会得到 `ok:false` 和 `missing_critique`。
+
+<a id="assist" name="assist"></a>
 
 ### 3.7 `assist`　按需辅助
 
@@ -594,7 +624,7 @@ node dsh-cognition-profile/scripts/explore.mjs --help
 - `session_token` 由当前模块实例签发并保存在内存中。其他进程、工作线程或独立安装的另一份模块无法复用它。
 - **存储**：进程内 `Map`，最多 512 条，超出时淘汰最旧一条。
 - **锁定字段**：`seat_pids`、`critic_pid`、`mode`、`visibility`、`seed`、`count`（席位数）。带令牌调用时，这些字段以令牌内为准，调用方在后续步骤再传不会改变名单（`lib/exploration.js`），`hosts` 在有令牌时被忽略（`lib/exploration.js`）。
-- **不锁定**：`brief`、`material`、`material_max_chars`、`allow_sampling`、`target_slots`、`include_receipt`、`k`。签发令牌时不绑定题面。宿主仍需把原题与令牌一起保存，合稿时对修订稿的核对范围见 §3.6。
+- **不锁定**：`brief`、`material`、`material_max_chars`、`allow_sampling`、`target_slots`、`include_receipt`、`k`。签发令牌时不绑定题面。宿主仍需把原题与令牌一起保存，算力配置、审批和 `cardsDir` 也不会随令牌保存。合稿时对修订稿的核对范围见 §3.6。
 - **进程内状态**：除名单和补验映射外，工具还按令牌保存最近一次 `act3` 的派发席位与题面、审视稿的校验值，供 `synthesize` 核对。工具不保存稿件正文。再次成功调用 `render` 或 `act2` 会清除派发记录和补验映射，恢复原审视者。
 - 令牌失效后，可按 §5.3 保存的选人参数重放。
 
@@ -608,7 +638,7 @@ node dsh-cognition-profile/scripts/explore.mjs --help
 
 1. `render` 成功后保存 `{ brief, session_token, roster }`，`roster` 为所有选人参数（`seed`、`hostCount`、`mode`、`visibility`、`seat_pids`、`critic_pid`）。
 2. `act2`/`act3`/`synthesize`/`assist` 都传**同一个 `brief`** 与 `session_token`，可以省略已锁定字段（传了也不会改变名单）。
-3. 如果宿主进程重启，或本轮之外需要继续，就回到重放模式。
+3. 每轮单独保存令牌。并行调用各席模型时按席号收稿。同一令牌的编排动作按顺序执行，以免覆盖派发记录。若宿主重启，按下一节重放。
 
 ### 5.3 无状态重放（跨进程、CLI、重启后）
 
@@ -616,7 +646,7 @@ node dsh-cognition-profile/scripts/explore.mjs --help
 
 - 第一次调用使用的 `brief`、`seed`、`hostCount`、`mode`、`visibility`、`seat_pids` 和 `critic_pid`。如果使用点名模式，另存 `hosts` 与 `k`。
 - 固定版本的数据资产和 `meta.cards_version`。若使用自建库，另存 `cardsDir` 和文件校验值。
-- 模型生成的初稿、审视稿和修订稿。各动作按需读取 `act1_outputs`、`act2_critique`、`act3_outputs`。
+- 首轮 `material` 原文、直传上限、抽样许可、各席实际收到的附件，以及模型生成的初稿、审视稿和修订稿。各动作按需读取 `act1_outputs`、`act2_critique`、`act3_outputs`。
 - 若 `act3` 请求指定了 `target_slots`，请保存该请求值并在合稿时重传，详见 §3.6。
 - 若触发过补验，请向跨进程的 `assist` 和 `synthesize` 传入完整的 `act2_critique`，让工具重新选择同一补验席。
 
@@ -647,15 +677,16 @@ node dsh-cognition-profile/scripts/explore.mjs --help
 | 必须固定 | 说明 |
 | --- | --- |
 | `brief` | 原文措辞与标点，工具会去掉首尾空白，正文内标点也可能改变人选 |
-| `seed` | 整数，非有限数值/无效值按 0 处理，带令牌时被锁定 |
+| `seed` | 传整数，默认 0，带令牌时锁定。排序键对种子执行 JS 的 `seed \| 0`，相差 2³² 的整数可能对应同一排序键 |
 | `hostCount` | 正交 1–8（默认 3），越界夹到边界 |
 | `mode` | 非空 `hosts` 隐式点名，否则默认 `orthogonal_with_quota`。点名模式还要固定 `hosts`/`k` |
 | `visibility` | `hidden`/`labeled`/`named`，影响提示中的标签与响应字段 |
 | `seat_pids` / `critic_pid` | 如使用，必须来自同一份资产，给出后直接锁定具体席位/审视者 |
 | 数据资产 | `cardsDir`（或内置数据）与 `meta.cards_version`，复现时请使用相同的数据文件 |
-| 包版本 | 记录软件版本 `1.0.1` 与实际安装包的 SHA-256。内置卡库单独计版，`meta.cards_version` 仍为 `1.0.0` |
+| 包版本 | 记录软件版本 `1.1.0` 与实际安装包的 SHA-256。内置卡库单独计版，`meta.cards_version` 仍为 `1.0.0` |
+| 原文和派发记录 | 复现提示时也要保存 `material`、`material_max_chars`、`allow_sampling`、稿件全文、`target_slots` 及 `max_chars` 等实际使用的参数。复现算力建议时还需记录配置及本次算力请求 |
 
-> 改变 `hostCount` 可能改变名单。在默认正交模式下，`visibility` 影响提示和响应所显示的信息，不参与选人。要复现完整提示，请保存整份 `roster`。
+> 改变 `hostCount` 可能改变名单。在默认正交模式下，`visibility` 影响提示和响应所显示的信息，不参与选人。只保存 `roster` 无法还原稿件内容或模型上下文。
 
 ### 6.3 可观测的复现信息
 
@@ -691,14 +722,14 @@ node dsh-cognition-profile/scripts/explore.mjs --help
 
 ### 7.1 附加材料 `material`
 
-`material` 仅在默认模式的 `render` 中注入。`act2`、`act3`、`synthesize` 与 `assist` 均忽略该参数。点名模式的 `render` 拒绝非空材料。回执中可检查 `material_scope:"act1_only"`、`act2_reads_material:false` 和 `act3_reads_material:false`。
+`material` 仅在默认模式的 `render` 中注入。`act2`、`act3`、`synthesize` 与 `assist` 均忽略该参数。点名模式的 `render` 拒绝非空材料。在 `render` 时保存 `injection` 或 `receipt.injection`。后续动作即使沿用令牌，也不会恢复首轮的材料注入记录。回执中可检查 `material_scope:"act1_only"`、`act2_reads_material:false` 和 `act3_reads_material:false`。
 
 | 项 | 行为 |
 | --- | --- |
 | 原文直传上限 | `material_max_chars` 默认 `16000`，小于 `1200` 按 `1200`，按 JS 字符串长度（UTF-16 码元）计 |
 | 不超限 | 原文整体注入各视角提示，`injection.mode: 'verbatim'`，`chars_included = chars_total` |
 | 超限且未显式 `allow_sampling:true` | `ok:false`、`kind/error:"material_too_large"`、`material_read:false`。顶层 `dropped` 只给出超限区间，`injection.dropped` 覆盖整份材料，因为没有生成起草提示 |
-| 超限且 `allow_sampling:true` | 走本地关节抽取（最多 120 个关节），`injection.mode: 'sampled'`，`landing:null`，返回 `landing_summary`，提示中声明"探索性抽样"与未读区间 |
+| 超限且 `allow_sampling:true` | 走本地关节抽取（最多 120 个关节），`injection.mode: 'sampled'`，`landing:null`，返回 `landing_summary`，提示中标明探索性抽样。有遗漏时提示给出未读区间数量和总长度，具体范围见 `injection.dropped` |
 | 超限抽样但找不到可追溯的原文片段 | `ok:false`、`kind/error:"material_unlanded"`、`landed:false`、`injection.mode:"unlanded"`。不会静默丢弃材料继续运行 |
 | 抽样时单个不可拆片段超过直传上限 | `ok:false`、`kind/error: 'sample_unit_too_large'`，提示检查分隔符或提高 `material_max_chars` |
 
@@ -726,14 +757,14 @@ FTN 会给出 `troupe-compute/1` 档位建议。工具调用、资源限制、�
 
 **选择规则**
 
-单次请求中有效的 `compute` 优先于配置项 `exploreCompute`。未指定时默认使用 `adaptive`。
+每次调用都重新计算建议。单次请求中有效的 `compute` 优先于配置项 `exploreCompute`，两者都未指定时默认使用 `adaptive`。首轮材料中的量化片段只参与首轮判断，后续建议可能改变。
 
 - `off` 或显式 `tier:"L0"` 会采用 `L0`。
 - `on` 采用 `L1`，除非显式降到 `L0` 或请求并获准进入 `L2`。
-- `adaptive` 结合题面中的计算线索和首轮材料中的量化片段，选取 `L0` 或 `L1`。从 `L0` 申请 `L1` 时需要在 `escalation_request.hypothesis` 中说明要检验的假设。去掉标点、符号和空白后至少要有 8 个 UTF-16 码元。
+- `adaptive` 结合题面中的计算线索和首轮材料中的量化片段，选取 `L0` 或 `L1`。从 `L0` 申请 `L1` 时需要将 `escalation_request.to` 设为 `"L1"`，并在 `escalation_request.hypothesis` 中说明要检验的假设。去掉标点、符号和空白后至少要有 8 个 UTF-16 码元。
 - 请求 `tier:"L2"` 或 `escalation_request.to:"L2"` 时还需 `approved:true`。单传 `approved:true` 不会自动升档。`caller_claimed_unverified` 表示调用方声称已批准，宿主仍需核对授权。
 
-每次调用都检查 `compute.tier`、`compute.caps` 和 `compute_warnings`。`budget` 与 `cluster_hint` 都是给宿主的说明。需要集群时请使用已获授权的计算资源，未配置时暂停并询问用户。不要把提示文本直接转成调度命令。
+降档时仍可返回 `ok:true`。每次都检查 `compute.tier`、`compute.caps`、`compute.downgraded` 和 `compute_warnings`。`budget` 与 `cluster_hint` 都是给宿主的说明。需要集群时请使用已获授权的计算资源，未配置时暂停并询问用户。不要把提示文本直接转成调度命令。
 
 ## 8. 错误处理与降级
 
@@ -789,7 +820,7 @@ FTN 会给出 `troupe-compute/1` 档位建议。工具调用、资源限制、�
 5. **材料无法注入。** 请检查材料长度、分段方式与抽样许可。避免在无提示的情况下截断或丢弃材料。
 6. **无法使用本地工具。** 宿主可以沿用自己的研究流程，并说明哪些步骤实际完成，哪些未运行。
 
-CLI 以退出码 0 或 1 结束时，请从 stdout 读取 JSON，先检查 `ok`。退出码 2 表示入口处理失败，请读取 stderr。
+CLI 提交研究请求并以退出码 0 或 1 结束时，请从 stdout 读取 JSON，先检查 `ok`。退出码 2 表示入口处理失败，请读取 stderr。
 
 ## 9. 接入示例
 
@@ -822,7 +853,7 @@ async function runHost(prompt) { return runPerspective(prompt) }
 
 function assertOk(step, res) {
   if (!res || res.ok !== true) {
-    throw new Error(`[${step}] ${res?.code || res?.kind || 'error'}: ${res?.error || res?.message || 'unknown'}`)
+    throw new Error(`[${step}] ${res?.code || res?.kind || 'error'}: ${res?.message || res?.error || 'unknown'}`)
   }
   return res
 }
@@ -830,8 +861,8 @@ function assertOk(step, res) {
 // 1) render
 const first = assertOk('render', await spark.execute({ ...roster, action: 'render' }))
 const token = first.session_token
-const packets = first.isolated_packets
-if (!packets || packets.length !== roster.hostCount) throw new Error('视角数量与 hostCount 不一致')
+const packets = [...first.isolated_packets].sort((a, b) => a.slot - b.slot)
+if (!packets.length) throw new Error('未取得起草提示')
 
 // 2) 分派 N 个独立上下文（此处串行仅为示意，可 Promise.all）
 const drafts = []
@@ -843,7 +874,7 @@ for (const p of packets) {
 const a2 = assertOk('act2', await spark.execute({
   ...roster, action: 'act2', session_token: token, act1_outputs: drafts,
 }))
-const critique = await runCritic(a2.prompt)           // 完整保留末行判定
+const critique = await runCritic(a2.prompt + '\n\n' + a2.verdict_format)           // 完整保留末行判定
 
 // 4) act3（可选）
 const a3res = assertOk('act3', await spark.execute({
@@ -862,6 +893,9 @@ const syn = assertOk('synthesize', await spark.execute({
   ...(revised.length ? { act3_outputs: revised } : {}),
   max_chars: 1200,
 }))
+if (syn.host_warnings?.length || (revised.length && syn.revision_routing !== 'dispatched')) {
+  throw new Error('请核对审视稿和实际派发记录')
+}
 const answer = await runHost(syn.prompt)
 
 console.log(answer)
@@ -893,7 +927,7 @@ def call_spark(request: dict) -> dict:
     """返回 JSON 结果，退出码 1 也带 JSON，退出码 2 表示参数/进程错误。"""
     p = subprocess.run(EXPLORE, input=json.dumps(request, ensure_ascii=False),
                        text=True, capture_output=True, encoding="utf-8")
-    if p.returncode == 2:
+    if p.returncode not in (0, 1):
         raise RuntimeError(f"spark CLI error: {p.stderr.strip()}")
     try:
         out = json.loads(p.stdout)
@@ -901,7 +935,7 @@ def call_spark(request: dict) -> dict:
         raise RuntimeError(f"non-JSON output (exit {p.returncode}): {p.stdout[:500]}") from e
     if not out.get("ok"):
         raise RuntimeError(f"spark failed: {out.get('code') or out.get('kind')}: "
-                           f"{out.get('error') or out.get('message')}")
+                           f"{out.get('message') or out.get('error')}")
     return out
 
 def run_independent(prompt: str) -> str:
@@ -910,8 +944,9 @@ def run_independent(prompt: str) -> str:
 
 # 1) render
 first = call_spark({**ROSTER, "action": "render"})
-packets = first["isolated_packets"]
-assert len(packets) == ROSTER["hostCount"], "unexpected packet count"
+packets = sorted(first["isolated_packets"], key=lambda pkt: pkt["slot"])
+if not packets:
+    raise RuntimeError("未取得起草提示")
 
 # 2) 独立派发（可并行）
 with ThreadPoolExecutor(max_workers=len(packets)) as pool:
@@ -920,7 +955,7 @@ with ThreadPoolExecutor(max_workers=len(packets)) as pool:
 
 # 3) act2（同一 roster 重放，CLI 不能带 session_token）
 a2 = call_spark({**ROSTER, "action": "act2", "act1_outputs": drafts})
-critique = run_independent(a2["prompt"])     # 保留完整末行判定
+critique = run_independent(a2["prompt"] + "\n\n" + a2["verdict_format"])     # 保留完整末行判定
 
 # 4) act3（可选）
 a3 = call_spark({**ROSTER, "action": "act3", "act2_critique": critique})
@@ -937,6 +972,8 @@ req = {**ROSTER, "action": "synthesize",
 if revised:
     req["act3_outputs"] = revised
 syn = call_spark(req)
+if syn.get("host_warnings") or (revised and syn.get("revision_routing") != "expected"):
+    raise RuntimeError("请核对审视稿和重放参数")
 answer = run_independent(syn["prompt"])
 print(answer)
 
@@ -967,7 +1004,7 @@ print(assist["available"], len(assist["items"]), assist["items"][:1])
 }
 ```
 
-调用后从工具结果的第二个文本块（`json` 代码块）解析 `isolated_packets`，把每份 `prompt` 作为独立子任务派发，后续步骤在同进程内传 `session_token`（或改用重放参数）。
+调用后从工具结果的最后一个文本块（`json` 代码块）解析 `isolated_packets`，把每份 `prompt` 作为独立子任务派发，后续步骤在同进程内传 `session_token`（或改用重放参数）。
 
 ### 9.4 五份 JSON 请求
 
@@ -1003,7 +1040,7 @@ node dsh-cognition-profile/scripts/explore.mjs < request.json
   "seed": 42,
   "hostCount": 3,
   "visibility": "hidden",
-  "act1_outputs": ["（思维视角 1 的真实初稿）", "（思维视角 2 的真实初稿）", "（思维视角 3 的真实初稿）"]
+  "act1_outputs": ["先约定如何定义同时。", "比较往返传播时间。", "把钟自身的漂移与信号延迟分开。"]
 }
 ```
 
@@ -1016,7 +1053,7 @@ node dsh-cognition-profile/scripts/explore.mjs < request.json
   "seed": 42,
   "hostCount": 3,
   "visibility": "hidden",
-  "act2_critique": "（审视正文）……\n【粉笔回传判定】: CHALK_RETURN_REQUIRED | 回传目标: 思维视角 2"
+  "act2_critique": "请第二席区分往返测量与单程推断。\nCHALK_RETURN_REQUIRED | 回传目标: 思维视角 2 | 结构依据: 单程用时是否另有假设？"
 }
 ```
 
@@ -1029,9 +1066,9 @@ node dsh-cognition-profile/scripts/explore.mjs < request.json
   "seed": 42,
   "hostCount": 3,
   "visibility": "hidden",
-  "act1_outputs": ["（思维视角 1 的真实初稿）", "（思维视角 2 的真实初稿）", "（思维视角 3 的真实初稿）"],
-  "act2_critique": "（审视正文）……\n【粉笔回传判定】: CHALK_RETURN_REQUIRED | 回传目标: 思维视角 2",
-  "act3_outputs": ["（思维视角 2 的定向修订稿）"],
+  "act1_outputs": ["先约定如何定义同时。", "比较往返传播时间。", "把钟自身的漂移与信号延迟分开。"],
+  "act2_critique": "请第二席区分往返测量与单程推断。\nCHALK_RETURN_REQUIRED | 回传目标: 思维视角 2 | 结构依据: 单程用时是否另有假设？",
+  "act3_outputs": ["若把往返时间均分，就已采用去程与回程等时的约定。"],
   "max_chars": 1200
 }
 ```
@@ -1114,7 +1151,7 @@ npm test
 
 ## 附录 A　字段速查
 
-下面的 YAML 便于浏览字段。`requires` 表示完整工作流需要的输入，`?` 表示可能省略。接入时请优先使用 [工具定义 JSON](docs/cognition_spark.schema.json) 中的 `parameters` 或直接读取 `createSparkTool().parameters`。
+下面的 YAML 列出两种模式的默认值，以及正交模式进程内调用的主要字段。CLI 始终去掉 `session_token`。`requires` 表示完整工作流需要的输入，`?` 表示可能省略。接入时请优先使用 [工具定义 JSON](docs/cognition_spark.schema.json) 中的 `parameters` 或直接读取 `createSparkTool().parameters`。
 
 ```yaml
 tool: cognition_spark
@@ -1131,37 +1168,43 @@ material_when_omitted: {material_max_chars: 16000, allow_sampling: false}
 mode_defaults:
   orthogonal_with_quota: {hostCount: 3, visibility: hidden}
   address: {hostCount: 5, visibility: named}
-  assist: {slot: 1}
+assist_defaults: {slot: 1}
 render:
   returns: [ok, mode, visibility, text, isolated_packets, session_token, receipt, 'injection?', landing, 'landing_summary?', compute, compute_warnings, hosts, guests, cards, meta]
   packet: [slot, role_label, prompt, pid_hidden]
 act2:
   requires: [act1_outputs]
-  roster: [session_token, replay]
-  returns: [ok, mode='act2', role_label, prompt, verdict_format, pid_hidden, visibility, session_token, text, compute, compute_warnings, receipt]
+  mode: act2
+  returns: [ok, mode, role_label, prompt, verdict_format, pid_hidden, visibility, session_token, text, compute, compute_warnings, receipt]
 act3:
   requires: [act2_critique]
   optional: [target_slots]
-  returns: [ok, mode='act3', schema='troupe-act3/1', converged, 'closure_swap?', verdict, target_slots, packets, text, session_token, compute, compute_warnings, receipt, 'host_warnings?']
+  mode: act3
+  schema: troupe-act3/1
+  returns: [ok, mode, schema, converged, 'closure_swap?', verdict, target_slots, packets, text, session_token, compute, compute_warnings, receipt, 'host_warnings?']
   packet: [slot, role_label, prompt, pid_hidden, 'is_closure_swap?']
 synthesize:
   requires: [act1_outputs, act2_critique]
   optional: [act3_outputs, target_slots, max_chars]
-  returns: [ok, mode='synthesize', schema='troupe-synthesis/1', brief, has_act3, 'revision_routing?', prompt, session_token, text, compute, compute_warnings, receipt, 'host_warnings?']
+  mode: synthesize
+  schema: troupe-synthesis/1
+  returns: [ok, mode, schema, brief, has_act3, 'revision_routing?', prompt, session_token, text, compute, compute_warnings, receipt, 'host_warnings?']
 assist:
-  optional: [slot, phase]
-  returns: [ok, mode='assist', schema='troupe-assist/1', slot, role, phase, available, pid_hidden, 'count?', items, session_token, compute, compute_warnings, text, 'receipt?']
+  optional: [slot, phase, act2_critique]
+  mode: assist
+  schema: troupe-assist/1
+  returns: [ok, mode, schema, slot, role, phase, available, pid_hidden, 'count?', items, session_token, compute, compute_warnings, text, 'receipt?']
 errors: [unsupported_action, empty_brief, invalid_session_token, expired_session_token, missing_digest, invalid_digest, invalid_lenses, empty_digest, unsupported_action_for_mode, unsupported_visibility_for_mode, unsupported_material_for_mode, invalid_seat_pids, invalid_critic_pid, material_too_large, material_unlanded, sample_unit_too_large, invalid_slot, invalid_phase, invalid_target_slots, draft_count_mismatch, invalid_draft, missing_critique, invalid_verdict_format, ambiguous_verdict, revision_route_mismatch, revision_count_mismatch, missing_closure_seat, spark_digest, spark_failed]
 material_modes: [none, verbatim, sampled, rejected, unlanded]
 verdict_statuses: [converged, chalk_return_required, closure_swap_required, invalid_target_slots, unspecified]
 cli:
   exit_0: ok true
   exit_1: ok false
-  exit_2: exception / session_token present
+  exit_2: exception / nonempty session_token
   strips: session_token
 token:
   format: 'tok1.<16>.<16>'
-  scope: 同进程
+  scope: 同进程同模块实例
   max_entries: 512
   locks: [seat_pids, critic_pid, mode, visibility, seed, count]
   does_not_lock: [brief, material, material_max_chars, allow_sampling, target_slots, include_receipt, k, compute, tier, approved, budget, escalation_request]
@@ -1170,6 +1213,8 @@ visibility:
   labeled: 视角标签，身份字段与 receipt 自动返回
   named: 正交模式显示姓名和回执。点名模式默认无回执
 ```
+
+<a id="check-schema" name="check-schema"></a>
 
 ## 附录 B　检查工具定义
 

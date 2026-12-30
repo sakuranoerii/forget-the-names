@@ -1,0 +1,76 @@
+{
+  "pathsRelativeTo": "repository root",
+  "audience": "Readers and organizers. Keep this index outside participant and judge contexts.",
+  "tides": {
+    "kind": "original_question_and_replies",
+    "path": "examples/tides-record.md",
+    "language": "zh",
+    "questionHeading": "原题",
+    "selectionSeed": 42,
+    "replies": [
+      {"name": "draft-1", "summary": "初稿一 · Draft 1", "session": "author-1"},
+      {"name": "draft-2", "summary": "初稿二 · Draft 2", "session": "author-2"},
+      {"name": "draft-3", "summary": "初稿三 · Draft 3", "session": "author-3"},
+      {"name": "review", "summary": "独立审视 · Review", "session": "reviewer"},
+      {"name": "revision-2", "summary": "第二稿的修订 · Revision of Draft 2", "session": "author-2"},
+      {"name": "synthesis", "summary": "联合定稿 · Synthesis", "session": "synthesizer"}
+    ],
+    "unavailable": ["original rendered prompts", "model identifiers and sampling settings", "complete chat histories"],
+    "promptReconstruction": {
+      "release": "1.0.1",
+      "script": "examples/explore.mjs",
+      "instructions": ["examples/README.md#重建潮汐案例的提示", "examples/README.en.md#replay-the-tide-discussion"],
+      "mode": "orthogonal_with_quota",
+      "visibility": "hidden",
+      "seat_pids": ["sci.wang-xuan", "sci.kolmogorov", "sci.geikie"],
+      "critic_pid": "sci.chen-xingshen",
+      "profileDirectory": "dsh-cognition-profile/lenses/delabeled",
+      "modelCalls": 0
+    }
+  },
+  "workedExamples": [
+    {
+      "id": "tides",
+      "paths": ["examples/tides.md", "examples/tides.en.md"],
+      "scope": "Edited discussion. The derivation requires a single external source reduced to the planet's center and a fixed background. No field data."
+    },
+    {
+      "id": "ring",
+      "paths": ["examples/ring.md", "examples/ring.en.md"],
+      "scope": "Worked thought experiment. The burst proposal came from another synthesis of the same upstream material. No full transcript or observations."
+    }
+  ],
+  "historicalAssessments": {
+    "kind": "coded_model_judgments",
+    "guides": ["paper/data/README.md", "paper/additional/README.md"],
+    "summaries": ["paper/data/summary.json", "paper/additional/summary.json"],
+    "recount": "python3 -B paper/verify.py",
+    "scope": "Recount within each study. Model IDs, prompts, answer texts and reader rationales are absent from these tables.",
+    "tables": [
+      {"study": "H08", "path": "paper/data/h08_ranks.csv", "rows": 40, "unit": "ranked final"},
+      {"study": "H08", "path": "paper/data/h08_tracking.csv", "rows": 96, "unit": "selected proposal"},
+      {"study": "H08", "path": "paper/data/h08_rewrites.csv", "rows": 24, "unit": "final in a separate rewrite comparison"},
+      {"study": "H24", "path": "paper/data/h24_ranks.csv", "rows": 384, "unit": "target draft, redraft or final, by pool"},
+      {"study": "H24", "path": "paper/data/h24_tracking.csv", "rows": 120, "unit": "opportunity to select a proposal", "include": "selected=1", "includedRows": 84},
+      {"study": "H24", "path": "paper/data/h24_deletion.csv", "rows": 24, "unit": "question in both rounds"},
+      {"study": "S08", "path": "paper/additional/s08.csv", "rows": 20, "unit": "nomination ballot", "include": "pilot=0", "includedRows": 16},
+      {"study": "H09", "path": "paper/additional/h09.csv", "rows": 108, "unit": "assessment of initial answer and follow-up"},
+      {"study": "H06", "path": "paper/additional/h06.csv", "rows": 96, "unit": "reading of a final answer"}
+    ]
+  },
+  "numericalChecks": {
+    "command": "python3 -B paper/checks/verify_science.py",
+    "reference": "paper/checks/numerical.json",
+    "notes": "paper/figures/README.md",
+    "keys": ["TIDE", "RING", "SURVEY", "H24_rank_advantage_bootstrap"]
+  },
+  "newComparison": {
+    "kind": "optional_protocol",
+    "protocolVersion": "1.3.1",
+    "guide": "eval/README.md",
+    "packet": "python3 -B eval/run_eval_gate.py --mode release",
+    "questionField": "problems[].prompt",
+    "scorer": "eval/taste_bench.py",
+    "scope": "Six new questions. The packet contains no participant replies or results. H06 is a separate study."
+  }
+}

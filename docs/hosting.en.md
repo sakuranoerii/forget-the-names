@@ -2,77 +2,121 @@
 
 [Project home](../README.en.md) · [Manual walkthrough](../examples/README.en.md) · [Agent instructions](../SKILL.md) · [English translation](SKILL.en.md) · [Tool schema](cognition_spark.schema.json)
 
-Your host keeps the research question, calls a model, and stores the replies. FTN selects research material and prepares the prompts for each stage. A model that reads Chinese can respond in English. If you ask for English, keep the review’s final decision line in its requested format.
+FTN 1.1.0 selects research material and prepares prompts locally. Your host calls a model, controls the context for each reply, stores the drafts and verifies the result. The default run needs five model replies, plus one per revision or independent check. The same model can handle all stages if it reads Chinese.
+
+To test the handoffs without a model, run [the offline example](../examples/host-check.mjs) from the source root with Node.js 22 or later. It uses synthetic replies.
+
+```sh
+node examples/host-check.mjs
+```
 
 ## Choose an entry point
 
-- **Registered tool.** If your host provides `cognition_spark`, call it directly with the actions below. For DeepSeek Harness, follow the [plugin quick start](../dsh-cognition-profile/README.md).
-- **JavaScript.** Use Node.js 22 or later. Copy `forget-the-names-core-1.0.1.tgz` from the distribution’s `dist/` folder or the release assets to your application directory. Run `npm install --offline --ignore-scripts --no-audit ./forget-the-names-core-1.0.1.tgz`. No model client is included. If you already have the source tree, save the example below as `host.mjs` in its root and replace the package import with `import { createSparkTool } from './dsh-cognition-profile/lib/exploration.js'`. No installation is needed for this path.
-- **Command line.** From the source root run `node dsh-cognition-profile/scripts/explore.mjs < request.json`. Supply a UTF-8 JSON object with at least `brief`. Each call starts a new process. Repeat the exact question, seed, and selection settings on every call. Omit `session_token`. The separate [manual script](../examples/README.en.md) handles the files for you.
+| Environment | How to call FTN | How to continue a run |
+| --- | --- | --- |
+| Registered tool | Call `cognition_spark`. For DeepSeek Harness, see the [plugin quick start](../dsh-cognition-profile/README.md). If you receive rendered text blocks, parse the JSON in the last block. | In the same process and module instance, send the original `brief` and the `session_token` from `render` on later calls. |
+| JavaScript | Call `await createSparkTool().execute(request)`. The [host example](#a-minimal-javascript-host) below reuses the tool. | Keep a separate token per run. Parallelize model calls within a stage. Finish one stage before starting the next. |
+| Command line | From the source root, run `node dsh-cognition-profile/scripts/explore.mjs < request.json`. Send one UTF-8 JSON object per invocation. | Each call starts a new process. Omit `session_token`. Repeat the exact `brief`, seed and selection settings, using the same version and assets. The [manual script](../examples/README.en.md) manages files for you. |
 
-## Who sees which messages?
+With only the source tree, save the JavaScript example as `host.mjs` in its root and use `import { createSparkTool } from './dsh-cognition-profile/lib/exploration.js'`. No installation is needed. To use the package import as written, copy the core archive from the release assets to your application directory and run the following command.
 
-FTN returns separate prompts. Your host decides which messages, attachments, and earlier conversations each model call can see. The `session_token` keeps the selected team and related settings available within the process. Save the exact question, attachments and drafts yourself. Even punctuation can change the selection on replay. The token does not restore chats or check that the drafts are complete.
-
-In an ongoing project, common observations and earlier attempts can help all authors. To get independent first impressions, withhold the other drafts until review. With one shared chat, disclose that later authors could read earlier work. For a [controlled comparison](../eval/README.md#evaluation-guide), isolate groups and agree on the same revision policy for both teams in advance.
+```sh
+npm install --offline --ignore-scripts --no-audit ./forget-the-names-core-1.1.0.tgz
+```
 
 ## Instructions for the host
 
-Use the user’s original wording as `brief`. Preserve uncertainty in the question. If you have supporting text, pass it as `material` at the first stage and keep a copy. Only the first round receives it automatically. Supply any evidence needed later to the relevant chats, subject to sharing permissions. If you enable sampling, check `injection.dropped` for missing passages, including any exceptions in the appendices. Use the default hidden identities and automatic selection unless the user asks otherwise. With the bundled materials, automatic selection draws on 65 full profiles. The 182 candidates available for manual selection also include 117 represented by source cards alone. A missing quotation in the runtime summary leaves `quote` empty. Use `eid` to find the corresponding entry on the source card before citing it.
+Pass the user’s question unchanged as `brief` on every call. Start with the default hidden identities and automatic selection. The core and CLI default to seed `0`. The manual walkthrough and the example below use `42`. Punctuation can change the selection. A seed controls FTN’s selection, independently of model sampling.
 
-1. **Draft.** Call `render`. Give each item in `isolated_packets` its own context. Send only its `prompt` to that context. Keep the full answer and its `slot` number. If your host cannot isolate contexts, tell the reader that the drafts shared a context.
-2. **Review.** Call `act2` with `act1_outputs` in slot order, even if replies arrived out of order. Give the returned `prompt` to a fresh context and save its entire response, including the last line.
-3. **Revisit.** Call `act3` with that response as `act2_critique`. Follow the returned `packets`. Check the decision before dispatch. A successful `converged: true` means no revision is needed. To check an earlier argument, return the prompt to the original author’s chat. If the history is missing or truncated, supply that author’s draft and any necessary source material. The revision prompt omits both. For a fresh attempt, you can send the prompt alone to a new chat, though the author then cannot verify the original wording. For an independent check, give a packet marked `is_closure_swap` a new chat, even though it uses the same slot number as the reviewer.
-4. **Synthesize.** Call `synthesize` with the drafts, complete review, and any revisions in packet order. If you set `target_slots` in a command-line request for revisions, repeat the same author slots here. An independent check follows the author replies and is selected by the review decision. Give the final `prompt` to a fresh context. Check claims against the evidence before using the answer. Save the original drafts so that useful leads omitted from the summary remain accessible.
+**Question and attachment.** Automatic selection uses `brief`. If the brief and selection settings stay the same, changing only `material` changes what the authors can read while leaving the selection unchanged. Put the user's own question in `brief` and supporting material in `material`. A broad brief is appropriate when the user wants the participants to choose a question. See the [two-attachment example](agent-index.md#when-the-question-comes-with-an-attachment).
 
-Within a single process, reuse the tool instance, original `brief` and token from `render`. When you submit revisions, FTN checks the question, review and reply count against the latest `act3` dispatch for that token, if available. This lets it label each revision by its assigned slot. For revisions, check `revision_routing` in the response. A label can come from the dispatch record (`dispatched`) or the expected route (`expected`). If the source is `unknown`, check your records before submitting the prompt. It cannot detect replies in the wrong order. Keep routing metadata and receipts out of the authors’ contexts. If a call returns `ok: false`, inspect `code` and `error` before continuing.
+**Back to a draft.** Keep each reply with the job that produced it, including its round and slot where applicable. If the user wants to pick up an idea that the synthesis dropped, look in the [saved replies](../examples/README.en.md#keep-your-records). Neither replaying the prompts nor reusing a selection token recovers the original replies.
+
+Check `ok` before using any output. On failure read `code` or `kind` and the explanation in `message` or `error`. The CLI writes JSON to stdout on success (exit 0) and tool failure (exit 1). For an invalid JSON request or a nonempty token, read stderr (exit 2).
+
+| Action | What to send with the question and session or replay settings | What the host does with the result |
+| --- | --- | --- |
+| `render` | Optional source text in `material` | Send each `isolated_packets[i].prompt` to a separate author. Save the full answer by `slot`, starting at 1. Use the actual packet count as N. |
+| `act2` | `act1_outputs` with exactly N nonblank strings in slot order | Give `prompt` to a fresh reviewer. Keep the complete reply, including its final decision line. |
+| `act3` | The complete review as `act2_critique` | Check the [decision](#review-decisions) before sending any `packets[i].prompt`. Keep every reply in packet order, including any independent check. |
+| `synthesize` | The same drafts and review, plus `act3_outputs` if the assigned replies are complete | Check `host_warnings` and, for revisions, `revision_routing`. Give `prompt` to a fresh writer. Check claims against the evidence and retain the original drafts. |
+| `assist` (optional) | A `slot` and `phase` of `bottleneck` or `review` | If `available` is true, send `items` to that context alone. After an independent check, include `act2_critique` on stateless calls to restore the checker at N+1. |
+
+## Review decisions
+
+Ask the reviewer to finish with **one plain text line** outside quotations and code fences. The backticks in the review prompt illustrate the choices. Omit them from the reply. Here are three alternatives.
+
+```text
+CONVERGED_AT_N_PLUS_1
+CHALK_RETURN_REQUIRED | 回传目标: 思维视角 2 | 结构依据: Check whether the fixed background cancels.
+CLOSURE_SWAP_REQUIRED | 结构依据: The two readings use different time units.
+```
+
+- **Convergence.** If the top-level `act3.converged` is true, go straight to synthesis. The review decision alone does not establish that a claim is correct.
+- **Author revision.** The second example returns Draft 2. Use `全部` in place of `思维视角 2` to ask every author. Return the prompt to the corresponding author’s chat to check the original draft. If history is unavailable, supply that author’s draft and the relevant evidence. The revision prompt includes the review and omits the draft and first-round attachment.
+- **Independent check.** Use a fresh chat for `is_closure_swap: true`. It reuses slot N+1 but has a different researcher. To also request an author revision, set e.g. `target_slots: [2]` in the request. Keep the check decision line free of author targets.
+- **Unclear decision.** Stop if `host_warnings` contains `confirm_targets`, even if FTN returned N packets. Have the reviewer clarify the decision or targets, then resubmit the entire review. For `invalid_verdict_format`, confirm the intended decision before removing any enclosing backticks.
+
+An explicit nonempty `target_slots` overrides the author list, even after a convergence decision. Use only original author slots 1 through N. For stateless synthesis, repeat the **request** value. The returned `target_slots` can include N+1, which FTN adds separately.
+
+When revisions are present, `revision_routing` reports how FTN labeled them. `dispatched` uses the latest successful `act3` for this token and checks the question, review and reply count. `expected` reconstructs a route from the review or explicit targets. For `unknown`, check your dispatch record before using the prompt. No route detects swapped replies of the same count. A new successful `render` or `act2` on the token clears the dispatch and checker. If you intentionally synthesize from drafts alone, disclose the missing review flagged by `host_warnings: ["missing_critique"]`.
+
+## Who sees which messages?
+
+The token keeps the team, seed, mode and visibility in memory. Save the original question, attachments, drafts, review, packet order and replies yourself. FTN does not restore chat history. Give an author only the assigned prompt and authorized context. The combined `text`, receipts, token and routing data belong in the host. If all authors share a chat, disclose that they can see earlier replies.
+
+**Source text.** Only `render` includes `material` automatically. Supply relevant evidence separately at later stages if permitted. The default verbatim limit is 16,000 UTF-16 code units. Oversized input fails unless you explicitly allow sampling. To inspect coverage, pass `allow_sampling: false` for a full-text run or `true` for permitted sampling. Check `injection.dropped` for omitted ranges, especially exceptions and appendices. The limit applies to verbatim material, so measure the full prompt against the model’s context budget.
+
+**Profiles and controls.** With the bundled assets, automatic selection draws from 65 full profiles. The 182 candidates available for manual selection include 117 represented by cards alone. To check a missing quotation, follow the runtime entry’s `eid` to its [source card](../dsh-cards/cards/00_索引.md). Hidden mode removes explicit labels while retaining the research experiences. The public API has no profile density switch. Passing `lens_density: "none"` or `lensDensity: "none"` does not disable profiles. For a [controlled comparison](../eval/README.md#evaluation-guide), prepare profile-free prompts separately. Isolate chats, files, memory and retrieval across groups. Keep profiles and research memories out of the blank and profile-free groups, and use the same revision policy for both collaboration groups.
 
 ## A minimal JavaScript host
 
-This example returns revisions to the original authors’ chats. Implement `ask(key, prompt)` as an asynchronous function that returns the full reply as a string. Create a chat for each new key and reuse it when the key repeats. Each run has its own tool instance and uses seed `42` to match the manual walkthrough. The core defaults to `0` when the seed is omitted.
-
-By default the example sends each prompt unchanged. For English replies, `await explore(question, ask, { english: true })` appends a language request to each message. The example stops before dispatch if the review has no recognizable decision or requests revisions without naming the authors. Ask the reviewer to end with one plain line, without backticks. For example, to return only Draft 2, use a line like this. To return all drafts, replace `思维视角 2` with `全部`. If `act3` reports `invalid_verdict_format`, check that the reviewer intended the decision, then remove the enclosing backticks and retry.
-
-```text
-CHALK_RETURN_REQUIRED | 回传目标: 思维视角 2 | 结构依据: Check whether the fixed background cancels.
-```
+Implement `ask(key, prompt)` as an asynchronous function that returns the full reply as a string. Create a chat for each new key and reuse it when the key repeats. This example returns ordinary revisions to their original authors. It accepts optional first-round material without sampling and adds the tool’s formatting reminder to the reviewer’s prompt. For English replies call `await explore(question, ask, { english: true })`.
 
 ```js
 import { createSparkTool } from 'forget-the-names-core'
 
-export async function explore(brief, ask, { english = false } = {}) {
+export async function explore(brief, ask, { english = false, seed = 42, material } = {}) {
   const tool = createSparkTool()
   const run = crypto.randomUUID()
-  const instruction = 'Write your response in English. If the prompt asks for a final decision line, keep that line in the exact format requested, including its Chinese field labels, decision code, and any required slot numbers.'
-  const send = (key, prompt) =>
-    ask(run + '/' + key, english ? prompt + '\n\n' + instruction : prompt)
+  const language = english
+    ? '\n\nWrite in English. Keep any final decision code, Chinese field labels and slot numbers in the requested format.'
+    : ''
+  async function send(key, prompt) {
+    const reply = await ask(run + '/' + key, prompt + language)
+    if (typeof reply !== 'string' || !reply.trim()) throw new Error('Empty reply for ' + key)
+    return reply
+  }
+
   let token
   async function call(action, inputs = {}) {
-    const response = await tool.execute({ brief, seed: 42, action, ...inputs,
-      ...(token ? { session_token: token } : {}) })
-    if (!response.ok) throw new Error(response.error || response.code)
+    const response = await tool.execute({ brief, action, ...inputs,
+      ...(token ? { session_token: token } : { seed }) })
+    if (!response.ok) {
+      throw new Error(`${response.code ?? response.kind}: ${response.message ?? response.error}`)
+    }
+    if (response.host_warnings?.length) throw new Error(response.host_warnings.join(', '))
     return response
   }
 
-  const first = await call('render')
+  const first = await call('render', material === undefined ? {} : { material })
   token = first.session_token
   const slots = [...first.isolated_packets].sort((a, b) => a.slot - b.slot)
   const drafts = await Promise.all(slots.map(p => send('draft-' + p.slot, p.prompt)))
   const review = await call('act2', { act1_outputs: drafts })
-  const critique = await send('review', review.prompt)
+  const critique = await send('review', review.prompt + '\n\n' + review.verdict_format)
   const next = await call('act3', { act2_critique: critique })
-  if (next.verdict.status === 'unspecified' ||
-      (next.verdict.status === 'chalk_return_required' && !next.verdict.target_slots.length)) {
-    throw new Error('Check the final decision line in the review chat.')
-  }
   const revisions = await Promise.all(next.packets.map(p =>
     send((p.is_closure_swap ? 'check-' : 'draft-') + p.slot, p.prompt)))
   const final = await call('synthesize', {
     act1_outputs: drafts, act2_critique: critique, act3_outputs: revisions
   })
+  if (revisions.length && final.revision_routing !== 'dispatched') {
+    throw new Error('Check the revision assignment before synthesis.')
+  }
   const answer = await send('synthesis', final.prompt)
   return { drafts, critique, revisions, answer }
 }
 ```
 
-The default round takes five model replies plus one per revision or additional check. FTN does not run the proposed experiments or verify proofs. For optional assistance, context limits, errors, and replay, see the [core reference](../CORE.md) or [integration guide](../INTEGRATION.md), both primarily in Chinese.
+This in-memory example stops on a failed call, a blank reply or an unresolved host warning. For recovery, save each reply and its assignment in your host as it arrives. FTN’s `compute` field recommends a budget. The host controls actual tool use, permissions and verification. See the [core reference](../CORE.md) and [integration guide](../INTEGRATION.md) for details, primarily in Chinese.

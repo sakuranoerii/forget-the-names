@@ -22,7 +22,7 @@ Choose one installation method. If your DSH version does not offer custom indexe
 
 ## Install from a local directory
 
-These steps were checked in DSH Web 0.3.0-rc.4 with Node.js 24.24.0. You need a model configured in DSH to run a discussion. Menus and support for live library checks may vary by host version.
+These steps were checked with FTN 1.0.1 in DSH Web 0.3.0-rc.4 with Node.js 24.24.0. You need a model configured in DSH to run a discussion. Menus and support for live library checks may vary by host version.
 
 1. On the [repository home page](https://github.com/sakuranoerii/forget-the-names), choose **Code → Download ZIP** and extract the archive. In a terminal at the project root, install the plugin dependencies and run a local check.
 
@@ -43,6 +43,16 @@ Use **View instruction** to read what the host agent will be asked to do. Choose
 By default, three authors work independently. A fourth perspective examines the original question and the three drafts. The host can ask an author to revisit an argument or invite a fresh check. In the final discussion, look for evidence that changed a judgment and disagreements that still need attention.
 
 The plugin exposes a tool called `cognition_spark`. The host runs the model and manages the sessions. Ask whether each author finished before seeing the other drafts. If the host cannot separate sessions, follow the [manual walkthrough](../examples/README.en.md).
+
+## What you can check after installation
+
+| Check | What it establishes |
+| --- | --- |
+| Run [`node examples/host-check.mjs`](../examples/host-check.mjs) from a full source checkout | The prompts and routing match the example with fixed replies. This runs without DSH or a model. |
+| Run `npm run smoke` in the plugin directory | The plugin registers, handles calls and unloads in a test host. |
+| Run an exploration in your own DSH session | Look for `cognition_spark` calls, dispatches and replies in the available logs. A final answer alone cannot establish that the drafts were written in separate contexts. |
+
+If a review depends on an attachment or an earlier argument, ask the host to check what the reviewer or author actually received. In 1.1.0 the tool inserts `material` automatically only when rendering the initial drafts. A request for revision does not automatically contain that author’s draft. See the [host guide](hosting.en.md).
 
 ## Check what is in use
 
