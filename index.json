@@ -23,6 +23,19 @@
       },
       "versions": [
         {
+          "version": "1.1.0",
+          "publishTimestamp": 1798636775,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/sakuranoerii/forget-the-names",
+            "commit": "022c5c187ef1f4e29e9b2bebd726b9874e2c2d21",
+            "path": "dsh-cognition-profile"
+          },
+          "engines": {
+            "dsh": ">=0.2.3-alpha.4 <0.4.0-0"
+          }
+        },
+        {
           "version": "1.0.1",
           "publishTimestamp": 1797919629,
           "source": {
